@@ -70,7 +70,7 @@ built with `Section` from `src/ui/Section.tsx`.
 | `hero` | `HeroCompany` | product counterfeiting, for brand owners | type + fact dock | cream |
 | `solutions` | `SolutionsSection` | the two marking services | two linked rows, real icons | paper |
 | `technology` | `SecurityLayersSection` | five layers, one system | five stacked bands, `L01`–`L05` | cream |
-| `company` | `CompanySection` | eight years of authenticity | mission / vision text | paper |
+| `company` | `CompanySection` | eight years of authenticity | three timeline milestones | paper |
 | `proof` | `TrustSection` | real brand partners | four name tiles | cream |
 | `contact-cta` | `ContactCtaSection` | one action: consultation | one outlined button | ink |
 
@@ -163,3 +163,4 @@ this contract would still fail it.
 - [0004 — Legacy hero archive](docs/design/decisions/0004-legacy-hero-archive.md)
 - [0005 — Pending moment](docs/design/decisions/0005-pending-moment.md)
 - [0006 — Intentional copy warnings](docs/design/decisions/0006-copy-warnings.md)
+- [0007 — Home content overhaul](docs/design/decisions/0007-home-content-overhaul.md)

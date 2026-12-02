@@ -29,7 +29,7 @@ export default function SolutionsSection() {
       eyebrow={t('servicesSection.eyebrow')}
       index="01"
       title={`${t('servicesSection.titlePre')} ${t('servicesSection.titleHighlight')} ${t('servicesSection.titlePost')}`.trim()}
-      lead={t('servicesSection.subtitle')}
+      lead={t('homeContent.solutionsLead')}
     >
       <div className="grid gap-4 md:gap-6">
         {services.map(({ to, icon: Icon, subtitle, title, desc }) => (

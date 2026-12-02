@@ -110,6 +110,11 @@
   "ctaSection": {
     "title": "Authentication Consultation"
   },
+  "homeContent": {
+    "solutionsLead": "Two marking services fully integrated with the AuthenticGuards system.",
+    "proofLead": "Brands that trust us with product protection.",
+    "ctaLead": "Need the right marking solution? Talk to our team."
+  },
   "aboutSection": {
     "eyebrow": "About Us",
     "titleTop": "Eight Years",

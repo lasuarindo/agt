@@ -110,6 +110,11 @@
   "ctaSection": {
     "title": "Konsultasi Autentikasi"
   },
+  "homeContent": {
+    "solutionsLead": "Dua layanan marking yang terintegrasi penuh dengan sistem AuthenticGuards.",
+    "proofLead": "Brand yang mempercayakan perlindungan produknya kepada kami.",
+    "ctaLead": "Butuh solusi marking untuk brand Anda? Konsultasikan kebutuhan Anda."
+  },
   "aboutSection": {
     "eyebrow": "Tentang Kami",
     "titleTop": "Delapan Tahun",

@@ -13,7 +13,7 @@ export default function TrustSection() {
       eyebrow={t('overview:clients.badge')}
       index="04"
       title={`${t('overview:clients.titlePre')} ${t('overview:clients.titleHighlight')} ${t('overview:clients.titlePost')}`}
-      lead={t('overview:clients.desc')}
+      lead={t('homeContent.proofLead')}
       tone="cream"
     >
       <ul className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-4">
