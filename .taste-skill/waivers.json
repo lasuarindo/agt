@@ -1,0 +1,27 @@
+[
+  {
+    "check": "street-number",
+    "target": "2 Venture Drive",
+    "reason": "client data."
+  },
+  {
+    "check": "phone-number",
+    "target": "+62 21 3950 6110",
+    "reason": "client data."
+  },
+  {
+    "check": "phone-number",
+    "target": "+62 22 4204 029",
+    "reason": "client data."
+  },
+  {
+    "check": "phone-number",
+    "target": "+65 6914 9000",
+    "reason": "client data."
+  },
+  {
+    "check": "copy-slop-word",
+    "target": "game-changer",
+    "reason": "existing client copy in about.story.p3, rendered verbatim; no invented claim"
+  }
+]

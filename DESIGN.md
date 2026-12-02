@@ -78,6 +78,29 @@ Keep the hero alone on the first screen. Do not add a section between these, and
 neighbour's heading peek into the current screen. Supporters, investors, media coverage and the
 timeline belong on `/about`, not here.
 
+### `/about` grammar (see `0010`)
+
+Statement hero `AG` + eight numbered sections in fixed order; one idea per screen; `Section`
+with `screens` 1 or 2 only; no new sections inserted. `data-enter` on the hero only.
+
+| `id` | Component | One idea | Visual | Tone | Index |
+| --- | --- | --- | --- | --- | --- |
+| `about-hero` | `AboutHeroSection` | eight years protecting authenticity | `about.hero`, "Since 2017", one CTA `/contact` | cream | `AG` |
+| `story` | `StorySection` | it began with concern | `about.story` p1–p3 + type-led quote | paper | `01` |
+| `conviction` | `ConvictionSection` | mission, vision, values | `about.missionVision` + `about.coreValues` 3×2 | cream | `02` |
+| `timeline` | `TimelineSection` | nine events, six highlights | Tier B `ScrollRail` `getHighlightedMilestones(t)` + year groups; no filters | paper | `03` |
+| `impact` | `ImpactSection` | numbers that speak | six `about.impact` facts, static, no counters | cream | `04` |
+| `people` | `PeopleSection` | led by experts | `team` 4 leadership + `overview:team`; link `/about/our-team` | paper | `05` |
+| `offices` | `OfficesSection` | three offices, one reach | `offices` + hours + maps | cream | `06` |
+| `recognition` | `RecognitionSection` | recognised by industry | awards + certifications + supporters + media; link `/about/awards` | paper | `07` |
+| `contact-cta` | `AboutContactCtaSection` | one action: consultation | one outlined button `/contact` | ink | `08` |
+
+New components live in `src/components/about/company/`. Old `src/components/about/*` are kept on
+disk untouched as an archive (ADR 0004 pattern). `/about/our-team` and `/about/awards` remain
+standalone routes (not anchors), rebuilt with `Section`/`Button`, richer than the `/about`
+summaries, no filters. No photographs exist; icons stand in; photo slots are documented in `0010`.
+Photo slots are filled later with real client assets; nothing invented.
+
 Section indices are fixed: hero `AG`, solutions `01`, technology `02`, company `03`, proof `04`,
 CTA `05`. The hero repeats the motif as `AG / Sejak 2017 / Asia Pasifik` above its fact dock.
 
@@ -165,8 +188,8 @@ Allowed behaviour:
 - Implement once in `src/ui/ScrollRail.tsx`; do not hand-roll a rail per page.
 
 A rail may make the skill gate report a carousel-like FAIL. Record one waiver per finding with ADR
-0008 as its reason; never hide the finding or waive without that reason. The policy is accepted but
-**no rail is implemented yet**; the first intended use is the `/about` timeline, not Home.
+0008 as its reason; never hide the finding or waive without that reason. The policy is accepted; the rail is implemented once in `src/ui/ScrollRail.tsx`, first used on
+`/about` timeline `03`, not Home.
 
 ## Verification
 
@@ -197,3 +220,4 @@ this contract would still fail it.
 - [0007 — Home content overhaul](docs/design/decisions/0007-home-content-overhaul.md)
 - [0008 — Manual scroll rail exception](docs/design/decisions/0008-manual-scroll-rail.md)
 - [0009 — Home content depth](docs/design/decisions/0009-home-content-depth.md)
+- [0010 — `/about` redesign](docs/design/decisions/0010-about-redesign.md)

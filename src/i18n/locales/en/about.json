@@ -84,7 +84,9 @@
     "titlePre": "The Journey of",
     "titleHighlight": "Eight Years",
     "subtitle": "From a small startup to becoming the anti-counterfeit market leader in Asia Pacific.",
-    "milestone": "Milestone"
+    "milestone": "Milestone",
+    "prev": "Previous events",
+    "next": "Next events"
   },
   "impact": {
     "eyebrow": "Our Impact",
@@ -113,6 +115,7 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "mapTitle": "Head Office",
-    "mapLink": "View on Google Maps"
+    "mapLink": "View on Google Maps",
+    "hoursLabel": "Opening hours"
   }
 }

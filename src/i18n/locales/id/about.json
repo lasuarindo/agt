@@ -84,7 +84,9 @@
     "titlePre": "Perjalanan",
     "titleHighlight": "Delapan Tahun",
     "subtitle": "Dari startup kecil hingga menjadi pemimpin pasar anti-counterfeit di Asia Pasifik.",
-    "milestone": "Milestone"
+    "milestone": "Milestone",
+    "prev": "Peristiwa sebelumnya",
+    "next": "Peristiwa berikutnya"
   },
   "impact": {
     "eyebrow": "Dampak Kami",
@@ -113,6 +115,7 @@
     "phoneLabel": "Telepon",
     "emailLabel": "Email",
     "mapTitle": "Kantor Pusat",
-    "mapLink": "Lihat di Google Maps"
+    "mapLink": "Lihat di Google Maps",
+    "hoursLabel": "Jam operasional"
   }
 }

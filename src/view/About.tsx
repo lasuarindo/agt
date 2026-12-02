@@ -1,29 +1,32 @@
-import HeroAbout from '@/components/about/HeroAbout'
-import OurStorySection from '@/components/about/OurStorySection'
-import MissionVisionSection from '@/components/about/MissionVisionSection'
-import CoreValuesSection from '@/components/about/CoreValuesSection'
-import DetailedTimelineSection from '@/components/about/DetailedTimelineSection'
-import ImpactSection from '@/components/about/ImpactSection'
-import OfficeSection from '@/components/about/OfficeSection'
-import { TeamOverviewSection } from '@/components/OverviewTeamSection'
-import AwardsCertificationsOverviewSection from '@/components/OverviewAwardsCertification'
-import { MediaCoverageSimpleOverviewSection } from '@/components/OverviewMediaCoverageSection'
-import AboutJoinUsCTA from '@/components/AboutJoinUs'
+import AboutHeroSection from '@/components/about/company/AboutHeroSection'
+import StorySection from '@/components/about/company/StorySection'
+import ConvictionSection from '@/components/about/company/ConvictionSection'
+import TimelineSection from '@/components/about/company/TimelineSection'
+import ImpactSection from '@/components/about/company/ImpactSection'
+import PeopleSection from '@/components/about/company/PeopleSection'
+import OfficesSection from '@/components/about/company/OfficesSection'
+import RecognitionSection from '@/components/about/company/RecognitionSection'
+import AboutContactCtaSection from '@/components/about/company/AboutContactCtaSection'
 
+/**
+ * `/about` — statement hero (`AG`) + 8 numbered sections in fixed order
+ * (`01`–`08`), one idea per screen, built with `Section`/`Button`/`ScrollRail`.
+ * Old components under `src/components/about/` are kept on disk untouched as
+ * an archive (ADR 0004 pattern); `/about/our-team` and `/about/awards` remain
+ * standalone routes linked from sections 05 and 07.
+ */
 export default function AboutPage() {
   return (
     <>
-      <HeroAbout />
-      <OurStorySection />
-      <MissionVisionSection />
-      <CoreValuesSection />
-      <DetailedTimelineSection />
+      <AboutHeroSection />
+      <StorySection />
+      <ConvictionSection />
+      <TimelineSection />
       <ImpactSection />
-      <TeamOverviewSection />
-      <OfficeSection />
-      <AwardsCertificationsOverviewSection navigateDetail={true} />
-      <MediaCoverageSimpleOverviewSection />
-      <AboutJoinUsCTA variant='home' />
+      <PeopleSection />
+      <OfficesSection />
+      <RecognitionSection />
+      <AboutContactCtaSection />
     </>
   )
 }
