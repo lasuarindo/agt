@@ -7,19 +7,27 @@ function ClientMark({ client, since }: { client: Client; since: string }) {
   const [logoFailed, setLogoFailed] = useState(false)
 
   return (
-    <li className="flex min-h-28 flex-col items-center justify-center bg-paper p-6 text-center">
-      {client.logo && !logoFailed ? (
-        <img
-          src={client.logo}
-          alt={client.name}
-          decoding="async"
-          onError={() => setLogoFailed(true)}
-          className="max-h-12 w-full object-contain"
-        />
-      ) : (
-        <span className="text-lg font-medium tracking-tight md:text-xl">{client.name}</span>
-      )}
-      <span className="mt-2 text-xs text-muted">
+    <li className="flex min-h-32 flex-col items-center justify-center gap-3 bg-paper p-6 text-center">
+      <span className="flex h-12 w-full items-center justify-center">
+        {client.logo && !logoFailed ? (
+          <img
+            src={client.logo}
+            alt={client.name}
+            decoding="async"
+            onError={() => setLogoFailed(true)}
+            className="max-h-12 max-w-full object-contain"
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-line text-lg font-medium text-gold-deep"
+          >
+            {client.name.charAt(0)}
+          </span>
+        )}
+      </span>
+      <span className="text-base font-medium tracking-tight md:text-lg">{client.name}</span>
+      <span className="text-xs text-muted">
         {since} {client.since}
       </span>
     </li>
