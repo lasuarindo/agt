@@ -29,7 +29,10 @@ function ClientMark({ client, since }: { client: Client; since: string }) {
 export default function TrustSection() {
   const { t } = useTranslation(['home', 'overview'])
 
-  const clients = getClientsData(t).slice(0, 4)
+  const unique = Array.from(new Map(getClientsData(t).map((client) => [client.name, client])).values())
+  const clients = [...unique]
+    .sort((a, b) => Number(Boolean(b.logo)) - Number(Boolean(a.logo)))
+    .slice(0, 4)
   const since = t('overview:clients.since')
 
   return (

@@ -115,10 +115,11 @@ existing `src/i18n/locales/{id,en}/*.json` data — nothing may be invented ther
   hero and cards are type-led — **do not substitute unrelated stock photography**.
 - Wikimedia stand-in searches were rejected: results showed third-party logos or security keys,
   not our subject. Search history is internal, under `.opencode/`.
-- `logo.dev` currently returns **404** even for a known domain with the token in `.env`, so the
-  token is invalid or expired. `TrustSection` still requests the real logo and falls back to a
-  client-name tile on `onError`; a valid `VITE_API_LOGO_DEV` (local and in the `logodev` deploy
-  environment) makes the logos appear without a code change. Keep real `alt` text.
+- The `VITE_API_LOGO_DEV` token is valid (`GET https://img.logo.dev/<domain>?token=…` returns 200;
+  a `HEAD` request returns 404 and is not a valid check). `TrustSection` deduplicates clients and
+  puts logo-bearing ones first, then requests the real logo and falls back to a client-name tile on
+  `onError`. Keep the token in `.env` and in the `logodev` deploy environment, and keep real `alt`
+  text.
 - `share.jpg` and the canonical domain are still to be supplied.
 
 ## Frozen decisions (do not re-deal)
