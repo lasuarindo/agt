@@ -1,0 +1,60 @@
+{
+  "$source": "src/index.css @theme",
+  "$check": "node .opencode/scripts/qa/check-tokens.mjs",
+  "$checkNote": "The helper lives in the uncommitted .opencode workspace; on a fresh clone compare these values with the @theme block in src/index.css.",
+  "colors": {
+    "ink": { "value": "#1a1a1a", "cssVar": "--color-ink", "use": "text, solid button, dark closing section" },
+    "ink-soft": { "value": "#2a2a2a", "cssVar": "--color-ink-soft", "use": "reserved" },
+    "gold": { "value": "#c5a059", "cssVar": "--color-gold", "use": "hairlines, diagram ticks" },
+    "gold-deep": { "value": "#8c6f3d", "cssVar": "--color-gold-deep", "use": "highlights, labels, links" },
+    "cream": { "value": "#faf8f5", "cssVar": "--color-cream", "use": "hero and calm grounds" },
+    "sand": { "value": "#e8d09e", "cssVar": "--color-sand", "use": "borders, text on dark ground" },
+    "paper": { "value": "#ffffff", "cssVar": "--color-paper", "use": "default ground" },
+    "muted": { "value": "#6b6b6b", "cssVar": "--color-muted", "use": "secondary copy" },
+    "line": { "value": "#e8d09e", "cssVar": "--color-line", "use": "all hairlines and borders" }
+  },
+  "font": {
+    "family": {
+      "value": "\"Inter\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "cssVar": "--font-sans"
+    },
+    "displayDealt": "Onest",
+    "displayStatus": "pending wiring",
+    "displayWeight": 400,
+    "textWeight": 400,
+    "labelWeight": 500
+  },
+  "radius": {
+    "card": { "value": "1rem", "cssVar": "--radius-card" }
+  },
+  "shadow": {
+    "card": {
+      "value": "0 1px 2px rgb(26 26 26 / 0.05), 0 12px 30px rgb(26 26 26 / 0.07)",
+      "cssVar": "--shadow-card"
+    }
+  },
+  "layout": {
+    "wrapMax": "80rem",
+    "gutter": "1rem / 2rem from 768px",
+    "sectionHeight": "calc(var(--h) * 100svh)",
+    "screens": [1, 2],
+    "tapTargetMin": "44px"
+  },
+  "motion": {
+    "heroEnter": "u-enter on #hero only, once on load",
+    "hover": ["u-lift", "u-step", "u-zoom", "u-underline"],
+    "scrollLinked": false,
+    "reducedMotion": "everything visible and still"
+  },
+  "frozenDeals": {
+    "pageType": "service",
+    "siteKind": "other",
+    "hero": "statement",
+    "type": "onest",
+    "palette": "client-brand",
+    "rejectedPalette": "card-pastels",
+    "moment": "pinned-chapters",
+    "momentStatus": "pending",
+    "seed": "80ff0461"
+  }
+}

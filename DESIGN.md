@@ -1,0 +1,158 @@
+# AuthenticGuards — design contract
+
+This file is the authority for UI work on this repository. Random deals, history files and
+trend-following do not override it. Read it before editing any component under `src/ui/`,
+`src/components/home/company/` or `src/layout/`.
+
+Decisions and their reasons live in [`docs/design/decisions/`](docs/design/decisions/).
+Machine-readable token values live in [`design.tokens.json`](design.tokens.json).
+
+## For agents
+
+1. Read this file and the decision records before changing UI.
+2. Do not re-deal the palette, hero, type pairing or moment — they are frozen below.
+3. Check that `design.tokens.json` still matches the `@theme` block in `src/index.css` (the table
+   below is the human-readable form). When the local workspace exists, run
+   `node .opencode/scripts/qa/check-tokens.mjs`; `.opencode/` is intentionally not committed, so a
+   fresh clone compares the values manually.
+4. After a UI change, regenerate browser evidence with
+   `.opencode/scripts/qa/capture-home.ps1` and keep the criteria in **Verification** below.
+
+## Identity anchor
+
+The site is a company profile for a B2B anti-counterfeit platform, not a self-serve SaaS and not a
+place. Its recognisable features are deliberately few:
+
+- a **statement hero**: one calm sentence over a flat cream ground, facts docked under a hairline;
+- the **five security layers** as a repeating spine (a still, labelled row — never an animated diagram);
+- **gold hairline rules and small caps labels** on flat paper/cream surfaces;
+- the hard fact **"Since 2017"** on the first screen, in the same wording in both languages;
+- real brand/client names, never invented quotes or stock photography.
+
+There is no gradient, glow, blur, glass panel, tilted card, carousel or scroll-driven reveal.
+Those are not "missing polish"; they are excluded by kind (`service`, site-kind `other`).
+
+## Tokens
+
+`src/index.css` `@theme` is the single source of truth. `design.tokens.json` mirrors it for tools
+and is verified by `check-tokens.mjs`. Do not add a third copy.
+
+| Token | Value | CSS variable | Use |
+| --- | --- | --- | --- |
+| ink | `#1a1a1a` | `--color-ink` | primary text, solid button, dark closing section |
+| ink-soft | `#2a2a2a` | `--color-ink-soft` | reserved |
+| gold | `#c5a059` | `--color-gold` | hairlines, diagram ticks |
+| gold-deep | `#8c6f3d` | `--color-gold-deep` | highlights, eyebrow labels, links |
+| cream | `#faf8f5` | `--color-cream` | hero and calm section grounds |
+| sand | `#e8d09e` | `--color-sand` | borders, text on the dark section |
+| paper | `#ffffff` | `--color-paper` | default ground, card interiors |
+| muted | `#6b6b6b` | `--color-muted` | secondary copy |
+| line | `#e8d09e` | `--color-line` | all hairlines and card borders |
+| radius | `1rem` | `--radius-card` | buttons and cards |
+| shadow | see JSON | `--shadow-card` | hover lift only |
+
+**Type:** the dealt pairing is Onest, but the implemented `--font-sans` is currently Inter, loaded
+via `@fontsource/inter` in `index.html`. Wiring Onest is pending — do not assume the deal has been
+applied. New components use display 400, body 400, labels/buttons/strong 500; never 700/800.
+
+**Edges:** `.wrap` = `width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem`,
+`2rem` from 768px. Every section uses exactly one `.wrap`. No element may sit outside it.
+
+## Section grammar
+
+Order is fixed. Each section is one screen tall at 1440×900 (`--h: 1`), has one `h2` first, and is
+built with `Section` from `src/ui/Section.tsx`.
+
+| `id` | Component | One idea | Visual | Tone |
+| --- | --- | --- | --- | --- |
+| `hero` | `HeroCompany` | product counterfeiting, for brand owners | type + fact dock | cream |
+| `solutions` | `SolutionsSection` | the two marking services | two linked rows, real icons | paper |
+| `technology` | `SecurityLayersSection` | five layers, one system | one still labelled row | cream |
+| `company` | `CompanySection` | eight years of authenticity | mission / vision text | paper |
+| `proof` | `TrustSection` | real brand partners | four name tiles | cream |
+| `contact-cta` | `ContactCtaSection` | one action: consultation | one outlined button | ink |
+
+Keep the hero alone on the first screen. Do not add a section between these, and do not let a
+neighbour's heading peek into the current screen. Supporters, investors, media coverage and the
+timeline belong on `/about`, not here.
+
+## Component contracts
+
+- `Button` (`src/ui/Button.tsx`): one pair only — solid primary, outlined secondary. Minimum
+  height 48px. Labels are verb + object; at most two hero actions.
+- `Section` (`src/ui/Section.tsx`): props `id`, `title`, `eyebrow`, `lead`, `tone`, `screens`.
+  Renders `section > .wrap`, with `min-height: calc(var(--h) * 100svh)`.
+- Motion lives in CSS classes (`u-enter`, `u-lift`, `u-step`, `u-zoom`, `u-underline`). `data-enter`
+  appears on the hero **only**. No `motion/react` fade-in in new sections.
+- `prefers-reduced-motion` must leave everything visible and still.
+
+## Copy voice card
+
+Register: factual, calm, B2B, Indonesian-first with an English mirror. The fact sheet is the
+existing `src/i18n/locales/{id,en}/*.json` data — nothing may be invented there.
+
+- H1: category + buyer, 2–8 words. Current: "Lindungi Merek Anda dari Pemalsuan Produk".
+- One hard fact on the first screen: "Sejak 2017".
+- Headings contain a noun. Buttons are verb + object. One brand line per page.
+- Avoid generic claims ("solusi terbaik", "standar industri"), stock phrases and "not X but Y".
+- Device budget: one two-fragment heading, no negation run, no dry one-line closer.
+
+`copy-lint` on the rendered page reports **0 FAIL**. Two WARNs are intentional and documented in
+[`0006`](docs/design/decisions/0006-copy-warnings.md).
+
+## Assets and slots
+
+- Product, team and office photographs must come from the client. None exist yet. Until then the
+  hero and cards are type-led — **do not substitute unrelated stock photography**.
+- Wikimedia stand-in searches were rejected: results showed third-party logos or security keys,
+  not our subject. Search history is internal, under `.opencode/`.
+- Client logos from `logo.dev` did not load in the browser, so `TrustSection` renders real client
+  names as text tiles. If logos arrive, restore them with real `alt` text and one footer credits line.
+- `share.jpg` and the canonical domain are still to be supplied.
+
+## Frozen decisions (do not re-deal)
+
+| Decision | Value | Reason |
+| --- | --- | --- |
+| page type / site-kind | `service` / `other` | company profile, not a self-serve app |
+| hero | `statement` | no client photograph; trust-led subject |
+| type pairing | `onest` | calm, readable, trusted for services |
+| palette | client brand (ink/gold/cream) | dealt `card-pastels` pink clashes with the logo |
+| moment | `pinned-chapters` (pending) | needs three real step photographs; see `0005` |
+| deal seed / history | `80ff0461` / internal `.opencode/.taste-skill/` | recorded once, not re-run |
+
+## Never
+
+- Violet or lavender; gradient, blur, backdrop-filter, glow, print texture, WebGL or canvas.
+- Fade/rise/parallax on scroll; tilt; carousel; timed tabs; autoplay.
+- Centred hero, empty grey panels, "three feature cards" template, repeated section composition.
+- Invented clients, quotes, figures or prices.
+- Deleting or rewriting the eight legacy `HeroSection*` files and `HeroVariants.test.tsx` — they are
+  an intentional archive of the early variant selection.
+- Editing kit files, hiding checks, or waiving a failure without a reason in the decision records.
+
+## Verification
+
+Regenerate evidence (headless browser via the `agent-browser` CLI):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .opencode/scripts/qa/capture-home.ps1
+node .opencode/scripts/qa/check-tokens.mjs   # local helper only; compare values manually on a fresh clone
+```
+
+Criteria: no horizontal overflow at 1440/1024/820/768/390; `scrollWidth == viewportWidth`; no
+broken images; every control outside running text at least 44px tall; `h1` is the first heading;
+six sections, each one screen at 1440; `copy-lint --kind service` reports 0 FAIL.
+
+Baseline at the time of writing: build PASS, 13/13 tests PASS, browser criteria PASS, copy 0 FAIL /
+2 intentional WARNs. The skill finish gate has **not** been run; legacy pages and components outside
+this contract would still fail it.
+
+## Decision records
+
+- [0001 — Service kind](docs/design/decisions/0001-service-kind.md)
+- [0002 — Statement hero](docs/design/decisions/0002-statement-hero.md)
+- [0003 — Client brand palette](docs/design/decisions/0003-client-brand-palette.md)
+- [0004 — Legacy hero archive](docs/design/decisions/0004-legacy-hero-archive.md)
+- [0005 — Pending moment](docs/design/decisions/0005-pending-moment.md)
+- [0006 — Intentional copy warnings](docs/design/decisions/0006-copy-warnings.md)
