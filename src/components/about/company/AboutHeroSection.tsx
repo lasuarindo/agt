@@ -30,7 +30,7 @@ export default function AboutHeroSection() {
           <span aria-hidden="true" className="h-px flex-1 bg-line" />
         </div>
 
-        <h1 id="about-hero-h" className="max-w-[24ch] text-4xl font-normal leading-[1.1] tracking-[-0.04em] md:text-6xl">
+        <h1 id="about-hero-h" className="max-w-[24ch] text-4xl font-normal leading-[1.05] tracking-[-0.04em] md:text-6xl lg:text-7xl">
           {t('about:hero.titleTop')}{' '}
           <span className="text-gold-deep">{t('about:hero.titleHighlight')}</span>{' '}
           {t('about:hero.titleRegion')}

@@ -15,9 +15,9 @@ const VALUE_ICONS = [Heart, Zap, Target] as const
 
 function MemberCard({ member, t }: { member: TeamMember; t: ReturnType<typeof useTranslation>['t'] }) {
   return (
-    <li className="rounded-[var(--radius-card)] border border-line bg-paper p-6">
+    <li className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-6">
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-line bg-cream text-gold-deep" aria-hidden="true">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-line bg-cream text-gold-deep" aria-hidden="true">
           <UserRound className="h-7 w-7" />
         </div>
         <div className="min-w-0">
@@ -119,7 +119,7 @@ export default function OurTeamPage() {
           {(t('ourteam:values.items', { returnObjects: true }) as { title: string; desc: string }[]).map((value, index) => {
             const Icon = VALUE_ICONS[index % VALUE_ICONS.length]
             return (
-              <li key={value.title} className="rounded-[var(--radius-card)] border border-line bg-paper p-6">
+              <li key={value.title} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-6">
                 <Icon aria-hidden="true" className="h-5 w-5 text-gold-deep" />
                 <h3 className="mt-3 text-lg font-normal tracking-tight">{value.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{value.desc}</p>

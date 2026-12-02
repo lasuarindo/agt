@@ -71,7 +71,7 @@ export default function AwardsPage() {
           {stats.map((stat) => {
             const Icon = stat.icon
             return (
-              <div key={stat.label} className="bg-paper p-5 md:p-6">
+              <div key={stat.label} className="u-lift bg-paper p-5 md:p-6">
                 <Icon aria-hidden="true" className="h-5 w-5 text-gold-deep" />
                 <dt className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">{stat.label}</dt>
                 <dd className="mt-1 text-2xl font-normal tracking-tight tabular-nums md:text-3xl">{stat.value}{stat.suffix}</dd>
@@ -87,7 +87,7 @@ export default function AwardsPage() {
           {awards.map((award) => {
             const Icon = award.icon ?? getAwardIcon(award.category)
             return (
-              <li key={award.id} className="rounded-[var(--radius-card)] border border-line bg-paper p-6">
+              <li key={award.id} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-6">
                 <div className="flex items-start gap-3">
                   <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-deep" />
                   <div className="min-w-0">
@@ -110,7 +110,7 @@ export default function AwardsPage() {
       <Section id="awards-certifications" index="03" eyebrow={t('awards:certifications.eyebrow')} title={`${t('awards:certifications.titlePre')} ${t('awards:certifications.titleHighlight')}`} lead={t('awards:certifications.desc')} tone="paper" screens={2}>
         <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
           {certifications.map((cert, index) => (
-            <li key={cert.title} className="rounded-[var(--radius-card)] border border-line bg-cream p-6">
+            <li key={cert.title} className="u-lift rounded-[var(--radius-card)] border border-line bg-cream p-6">
               {index % 2 === 0 ? <BadgeCheck aria-hidden="true" className="h-5 w-5 text-gold-deep" /> : <Shield aria-hidden="true" className="h-5 w-5 text-gold-deep" />}
               <h3 className="mt-3 text-lg font-normal tracking-tight">{cert.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{cert.desc}</p>

@@ -36,11 +36,15 @@ export default function ImpactSection() {
         {FACTS.map((fact) => {
           const Icon = fact.icon
           return (
-            <div key={fact.labelKey} className="bg-paper p-5 md:p-6">
-              <Icon aria-hidden="true" className="h-5 w-5 text-gold-deep" />
-              <dt className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-muted">{t(fact.labelKey)}</dt>
-              <dd className="mt-1 text-2xl font-normal tracking-tight tabular-nums md:text-3xl">{fact.value}</dd>
-              <dd className="mt-1 text-xs leading-relaxed text-muted md:text-sm">{t(fact.descKey)}</dd>
+            <div key={fact.labelKey} className="u-lift flex flex-col bg-paper p-5 md:p-6">
+              <dt className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
+                  <Icon className="h-4 w-4" />
+                </span>
+                {t(fact.labelKey)}
+              </dt>
+              <dd className="mt-4 text-3xl font-normal tracking-tight tabular-nums text-ink md:text-4xl">{fact.value}</dd>
+              <dd className="mt-2 text-xs leading-relaxed text-muted md:text-sm">{t(fact.descKey)}</dd>
             </div>
           )
         })}

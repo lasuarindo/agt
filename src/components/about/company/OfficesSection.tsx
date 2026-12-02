@@ -26,34 +26,34 @@ export default function OfficesSection() {
     >
       <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
         {offices.map((office) => (
-          <li key={office.id} className="flex flex-col rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-            <div className="flex items-start gap-3">
-              <Building2 aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-deep" />
-              <div className="min-w-0">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">{office.label}</p>
-                <h3 className="mt-1 text-lg font-normal tracking-tight">{office.city}, {office.countryName}</h3>
+          <li key={office.id} className="u-lift flex flex-col rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-3">
+                <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
+                  <Building2 className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">{office.label}</p>
+                  <h3 className="mt-1 text-lg font-normal tracking-tight">{office.city}, {office.countryName}</h3>
+                </div>
               </div>
             </div>
 
-            <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-muted">{office.address}</p>
+            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted">{office.address}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted">{office.description}</p>
 
             <ul className="mt-4 space-y-1.5 text-sm">
               <li className="flex items-start gap-2">
                 <Phone aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold" />
-                <a href={office.phoneLink} className="inline-flex min-h-11 items-center text-ink hover:text-gold-deep">
-                  {office.phoneDisplay}
-                </a>
+                <a href={office.phoneLink} className="inline-flex min-h-11 items-center text-ink hover:text-gold-deep">{office.phoneDisplay}</a>
               </li>
               <li className="flex items-start gap-2">
                 <Mail aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold" />
-                <a href={`mailto:${office.email}`} className="inline-flex min-h-11 items-center break-all text-ink hover:text-gold-deep">
-                  {office.email}
-                </a>
+                <a href={`mailto:${office.email}`} className="inline-flex min-h-11 items-center break-all text-ink hover:text-gold-deep">{office.email}</a>
               </li>
             </ul>
 
-            <div className="mt-4 border-t border-line pt-4">
+            <div className="mt-4 rounded-xl border border-line bg-cream p-4">
               <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted">
                 <Clock aria-hidden="true" className="h-4 w-4 text-gold" />
                 {t('about:office.hoursLabel')}

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getAwardIcon, getAwardsData } from '@/data/award'
 import { getCoverageIcon, getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/data/media-coverage'
-import { getSupportersData } from '@/data/supporters'
+import { getSupportersData, getSupporterIcon } from '@/data/supporters'
 import { Section } from '@/ui/Section'
 
 function coverageYear(coverage: MediaCoverage): string {
@@ -41,9 +41,11 @@ export default function RecognitionSection() {
         {awards.map((award) => {
           const Icon = award.icon ?? getAwardIcon(award.category)
           return (
-            <li key={award.id} className="rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-              <div className="flex items-start gap-3">
-                <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-deep" />
+            <li key={award.id} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
+              <div className="flex items-start gap-4">
+                <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
+                  <Icon className="h-6 w-6" />
+                </span>
                 <div className="min-w-0">
                   <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted tabular-nums">{award.year}</p>
                   <h3 className="mt-1 text-lg font-normal tracking-tight">{award.title}</h3>
@@ -66,8 +68,10 @@ export default function RecognitionSection() {
           {certifications.map((cert, index) => {
             const Icon = certificationIcons[index % certificationIcons.length]
             return (
-              <li key={cert.title} className="rounded-[var(--radius-card)] border border-line bg-cream p-5 md:p-6">
-                <Icon aria-hidden="true" className="h-5 w-5 text-gold-deep" />
+              <li key={cert.title} className="u-lift rounded-[var(--radius-card)] border border-line bg-cream p-5 md:p-6">
+                <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-gold-deep">
+                  <Icon className="h-5 w-5" />
+                </span>
                 <h3 className="mt-3 text-lg font-normal tracking-tight">{cert.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{cert.desc}</p>
               </li>
@@ -78,23 +82,30 @@ export default function RecognitionSection() {
 
       {/* Supporters + media, one quiet band */}
       <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-2 md:gap-10">
-        <div>
+        <div className="min-w-0">
           <div className="mb-4 flex items-center gap-3">
             <Handshake aria-hidden="true" className="h-4 w-4 text-gold-deep" />
             <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('overview:supporters.eyebrow')}</span>
           </div>
           <ul className="space-y-2">
-            {supporters.map((supporter) => (
-              <li key={supporter.id} className="rounded-[var(--radius-card)] border border-line bg-paper p-3">
-                <p className="text-sm font-medium tracking-tight">{supporter.name}</p>
-                <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-gold-deep">{supporter.tagline}</p>
-                {supporter.description && <p className="mt-1 text-xs leading-relaxed text-muted">{supporter.description}</p>}
-              </li>
-            ))}
+            {supporters.map((supporter) => {
+              const Icon = getSupporterIcon(supporter.category)
+              return (
+                <li key={supporter.id} className="u-lift flex items-start gap-3 rounded-[var(--radius-card)] border border-line bg-paper p-3">
+                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-medium tracking-tight text-ink">{supporter.name}</span>
+                    <span className="mt-0.5 block text-xs font-medium uppercase tracking-[0.12em] text-gold-deep">{supporter.tagline}</span>
+                  </span>
+                </li>
+              )
+            })}
           </ul>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <div className="mb-4 flex items-center gap-3">
             <Newspaper aria-hidden="true" className="h-4 w-4 text-gold-deep" />
             <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('overview:media.eyebrow')}</span>
@@ -106,7 +117,9 @@ export default function RecognitionSection() {
               const year = coverageYear(coverage)
               const body = (
                 <>
-                  <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
+                    <Icon className="h-4 w-4" />
+                  </span>
                   <span className="min-w-0">
                     <span className="block text-xs font-medium uppercase tracking-[0.12em] text-muted">{coverage.outlet}{year ? ` · ${year}` : ''}</span>
                     <span className="mt-0.5 block text-sm leading-relaxed text-ink">{title}</span>
@@ -114,16 +127,9 @@ export default function RecognitionSection() {
                 </>
               )
               return (
-                <li key={coverage.id} className="rounded-[var(--radius-card)] border border-line bg-paper p-3">
+                <li key={coverage.id} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-3">
                   {coverage.url ? (
-                    <a
-                      href={coverage.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex min-h-11 items-start gap-3 hover:text-gold-deep"
-                    >
-                      {body}
-                    </a>
+                    <a href={coverage.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-start gap-3 hover:text-gold-deep">{body}</a>
                   ) : (
                     <span className="flex items-start gap-3">{body}</span>
                   )}
@@ -136,11 +142,11 @@ export default function RecognitionSection() {
 
       <Link
         to="/about/awards"
-        className="u-underline mt-10 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gold-deep md:mt-12"
+        className="u-step mt-10 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-card)] border border-line bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:border-gold hover:bg-cream md:mt-12"
       >
-        <Trophy aria-hidden="true" className="h-4 w-4" />
+        <Trophy aria-hidden="true" className="h-4 w-4 text-gold-deep" />
         {t('overview:awards.ctaButton')}
-        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        <ArrowRight aria-hidden="true" className="h-4 w-4 text-gold-deep" />
       </Link>
     </Section>
   )

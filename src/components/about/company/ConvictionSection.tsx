@@ -2,9 +2,6 @@ import { Eye, Globe, Heart, Lightbulb, Shield, Target, TrendingUp, Users, type L
 import { useTranslation } from 'react-i18next'
 import { Section } from '@/ui/Section'
 
-const missionIcon: LucideIcon = Target
-const visionIcon: LucideIcon = Eye
-
 /** Six core values; keys are `about.coreValues.<key>Title` / `<key>Desc`. */
 const CORE_VALUES: { key: string; icon: LucideIcon }[] = [
   { key: 'integrity', icon: Shield },
@@ -21,24 +18,10 @@ const CORE_VALUES: { key: string; icon: LucideIcon }[] = [
  */
 export default function ConvictionSection() {
   const { t } = useTranslation('about')
-  const MissionIcon = missionIcon
-  const VisionIcon = visionIcon
 
   const missionVision = [
-    {
-      key: 'mission',
-      icon: MissionIcon,
-      title: t('missionVision.missionTitle'),
-      subtitle: t('missionVision.missionSubtitle'),
-      content: t('missionVision.missionContent'),
-    },
-    {
-      key: 'vision',
-      icon: VisionIcon,
-      title: t('missionVision.visionTitle'),
-      subtitle: t('missionVision.visionSubtitle'),
-      content: t('missionVision.visionContent'),
-    },
+    { key: 'mission', icon: Target, title: t('missionVision.missionTitle'), subtitle: t('missionVision.missionSubtitle'), content: t('missionVision.missionContent') },
+    { key: 'vision', icon: Eye, title: t('missionVision.visionTitle'), subtitle: t('missionVision.visionSubtitle'), content: t('missionVision.visionContent') },
   ]
 
   return (
@@ -55,15 +38,13 @@ export default function ConvictionSection() {
         {missionVision.map((row) => {
           const Icon = row.icon
           return (
-            <article key={row.key} className="rounded-[var(--radius-card)] border border-line bg-paper p-6 md:p-8">
-              <div className="flex items-start gap-4">
-                <Icon aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-gold-deep" />
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{row.subtitle}</p>
-                  <h3 className="mt-1 text-xl font-normal tracking-tight md:text-2xl">{row.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">{row.content}</p>
-                </div>
-              </div>
+            <article key={row.key} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-6 md:p-8">
+              <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
+                <Icon className="h-6 w-6" />
+              </span>
+              <p className="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{row.subtitle}</p>
+              <h3 className="mt-1 text-xl font-normal tracking-tight md:text-2xl">{row.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">{row.content}</p>
             </article>
           )
         })}
@@ -79,8 +60,10 @@ export default function ConvictionSection() {
           {CORE_VALUES.map((value) => {
             const Icon = value.icon
             return (
-              <li key={value.key} className="rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-                <Icon aria-hidden="true" className="h-5 w-5 text-gold-deep" />
+              <li key={value.key} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
+                <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
+                  <Icon className="h-5 w-5" />
+                </span>
                 <h3 className="mt-3 text-lg font-normal tracking-tight md:text-xl">{t(`coreValues.${value.key}Title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{t(`coreValues.${value.key}Desc`)}</p>
               </li>
