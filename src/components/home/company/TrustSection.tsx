@@ -1,7 +1,11 @@
+import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getClientsData, type Client } from '@/data/clients'
 import { Section } from '@/ui/Section'
+
+const MAX_CLIENTS = 8
 
 function ClientMark({ client, since }: { client: Client; since: string }) {
   const [logoFailed, setLogoFailed] = useState(false)
@@ -34,13 +38,28 @@ function ClientMark({ client, since }: { client: Client; since: string }) {
   )
 }
 
+function ComingSoonMark({ label }: { label: string }) {
+  return (
+    <li className="flex min-h-32 flex-col items-center justify-center gap-3 bg-paper p-6 text-center">
+      <span
+        aria-hidden="true"
+        className="flex h-12 w-12 items-center justify-center rounded-xl border border-dashed border-line text-gold-deep"
+      >
+        ·
+      </span>
+      <span className="text-base font-medium tracking-tight md:text-lg">{label}</span>
+    </li>
+  )
+}
+
 export default function TrustSection() {
   const { t } = useTranslation(['home', 'overview'])
 
   const unique = Array.from(new Map(getClientsData(t).map((client) => [client.name, client])).values())
   const clients = [...unique]
     .sort((a, b) => Number(Boolean(b.logo)) - Number(Boolean(a.logo)))
-    .slice(0, 4)
+    .slice(0, MAX_CLIENTS)
+  const emptySlots = Math.max(0, MAX_CLIENTS - clients.length)
   const since = t('overview:clients.since')
 
   return (
@@ -56,7 +75,18 @@ export default function TrustSection() {
         {clients.map((client) => (
           <ClientMark key={client.id} client={client} since={since} />
         ))}
+        {Array.from({ length: emptySlots }, (_, index) => (
+          <ComingSoonMark key={`coming-${index}`} label={t('homeContent.comingSoon')} />
+        ))}
       </ul>
+
+      <Link
+        to="/partners/our-client"
+        className="u-underline mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gold-deep"
+      >
+        {t('homeContent.viewAllClients')}
+        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+      </Link>
     </Section>
   )
 }

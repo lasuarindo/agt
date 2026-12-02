@@ -113,7 +113,9 @@
   "homeContent": {
     "svc1Industries": "Pharmaceuticals · Cosmetics · Electronics · Spirits",
     "svc2Industries": "Fashion · Apparel · Footwear · Accessories",
-    "verificationLimit": "Up to 15 checks per code, with automatic suspension when the limit is reached."
+    "verificationLimit": "Up to 15 checks per code, with automatic suspension when the limit is reached.",
+    "viewAllClients": "See all clients",
+    "comingSoon": "Coming soon"
   },
   "aboutSection": {
     "eyebrow": "About Us",

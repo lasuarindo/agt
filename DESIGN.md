@@ -71,7 +71,7 @@ built with `Section` from `src/ui/Section.tsx`.
 | `solutions` | `SolutionsSection` | the two marking services | two linked rows, real icons | paper |
 | `technology` | `SecurityLayersSection` | five layers, one system | five stacked bands, `L01`–`L05` | cream |
 | `company` | `CompanySection` | eight years of authenticity | three milestones with real descriptions | paper |
-| `proof` | `TrustSection` | real brand partners | four client marks: logo, name, since | cream |
+| `proof` | `TrustSection` | real brand partners | up to eight client marks: logo, name, since; view-all link | cream |
 | `contact-cta` | `ContactCtaSection` | one action: consultation | one outlined button | ink |
 
 Keep the hero alone on the first screen. Do not add a section between these, and do not let a

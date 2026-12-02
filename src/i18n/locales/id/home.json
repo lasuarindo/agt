@@ -113,7 +113,9 @@
   "homeContent": {
     "svc1Industries": "Farmasi · Kosmetik · Elektronik · Minuman Keras",
     "svc2Industries": "Fashion · Apparel · Footwear · Accessories",
-    "verificationLimit": "Batas verifikasi 15x per kode, dengan penghentian otomatis saat batas tercapai."
+    "verificationLimit": "Batas verifikasi 15x per kode, dengan penghentian otomatis saat batas tercapai.",
+    "viewAllClients": "Lihat semua klien",
+    "comingSoon": "Segera hadir"
   },
   "aboutSection": {
     "eyebrow": "Tentang Kami",
