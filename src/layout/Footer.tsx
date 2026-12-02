@@ -136,7 +136,7 @@ export default function FooterMain() {
             {/* Brand Column */}
             <div className="lg:col-span-4 space-y-6">
               {/* Logo + Brand Name */}
-              <Link to="/" className="inline-flex items-center gap-3 group">
+              <Link to="/" className="inline-flex min-h-11 items-center gap-3 group">
                 <div className="w-11 h-11 transition-transform duration-300 group-hover:scale-105">
                   <img src={appLogo} alt="AuthenticGuards Logo" className="w-full h-full object-contain" />
                 </div>
@@ -175,7 +175,7 @@ export default function FooterMain() {
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
                     rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="flex items-start gap-3 group"
+                    className="flex min-h-11 items-start gap-3 group"
                   >
                     <div className="w-8 h-8 bg-white/5 rounded-lg flex items-center justify-center text-[#E8D09E] shrink-0 group-hover:bg-[#E8D09E]/10 transition-colors">
                       {item.icon}
@@ -229,7 +229,7 @@ export default function FooterMain() {
                         </>
                       );
                       
-                      const baseClass = "flex items-center gap-1.5 w-full";
+                      const baseClass = "flex min-h-11 items-center gap-1.5 w-full";
                       
                       return (
                         <li 
@@ -282,15 +282,15 @@ export default function FooterMain() {
               </div>
               <div className="hidden md:block w-px h-4 bg-white/10" />
               <div className="flex items-center gap-3">
-                <Link to="/privacy-policy" className="hover:text-[#E8D09E] transition-colors">
+                <Link to="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-[#E8D09E] transition-colors">
                   {t('footer.bottom.privacy')}
                 </Link>
                 <span className="text-white/20">•</span>
-                <Link to="/term-condition" className="hover:text-[#E8D09E] transition-colors">
+                <Link to="/term-condition" className="inline-flex min-h-11 items-center hover:text-[#E8D09E] transition-colors">
                   {t('footer.bottom.terms')}
                 </Link>
                 <span className="text-white/20">•</span>
-                <Link to="/faq" className="hover:text-[#E8D09E] transition-colors">
+                <Link to="/faq" className="inline-flex min-h-11 items-center hover:text-[#E8D09E] transition-colors">
                   {t('footer.bottom.faq')}
                 </Link>
               </div>

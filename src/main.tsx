@@ -25,15 +25,6 @@ function InitialLoading() {
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>
-    <style>{`
-      @import url('https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/index.css');
-      body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; }
-      html { scroll-behavior: smooth; }
-      
-      input[type="password"]::-ms-reveal {
-        display: none;
-      }
-    `}</style>
     <Suspense fallback={<InitialLoading />}>
       <RouterProvider router={router} />
     </Suspense>

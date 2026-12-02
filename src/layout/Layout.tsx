@@ -14,7 +14,7 @@ export default function LayoutMain() {
     <>
       <HeaderMain />
       
-      <main className="flex-1" key={location.pathname}>
+      <main id="main" className="flex-1" key={location.pathname}>
         <Suspense fallback={<RouteLoading />}>
           <Outlet />
         </Suspense>

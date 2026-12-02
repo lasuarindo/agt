@@ -1,0 +1,57 @@
+import { ArrowRight } from 'lucide-react'
+import { Trans, useTranslation } from 'react-i18next'
+import { Button } from '@/ui/Button'
+
+/** Dealt hero: statement — one calm sentence over a flat ground, facts docked at the foot. */
+export default function HeroCompany() {
+  const { t } = useTranslation(['home', 'overview'])
+
+  const facts = [
+    { value: t('home:hero.stat1Value'), label: t('home:hero.stat1Label') },
+    { value: '5', label: t('home:statsSection.stat2Label') },
+    { value: '99.9%', label: t('home:hero.stat3Label') },
+    { value: 'ISO 27000', label: t('home:technologySection.feat6Title') },
+  ]
+
+  return (
+    <section id="hero" data-enter aria-labelledby="hero-h" className="flex min-h-[100svh] flex-col justify-center bg-cream text-ink">
+      <div className="wrap py-24 md:py-28">
+        <p className="mb-8 inline-flex items-center gap-3 rounded-full border border-line bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">
+          <span>{t('home:hero.since')}</span>
+          <span aria-hidden="true" className="h-3 w-px bg-line" />
+          <span>{t('home:hero.pioneerPrefix')} {t('home:hero.pioneerRegion')}</span>
+        </p>
+
+        <h1 id="hero-h" className="max-w-[21ch] text-4xl font-normal leading-[1.1] tracking-[-0.04em] md:text-6xl">
+          {t('home:heroVariants.newPunchy.titlePre')}{' '}
+          <span className="text-gold-deep">{t('home:heroVariants.newPunchy.titleHighlight')}</span>
+        </h1>
+
+        <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-muted md:text-xl">
+          <Trans
+            i18nKey="home:heroVariants.new.description"
+            components={{ strong: <strong className="font-medium text-ink" /> }}
+          />
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button to="/contact" icon={<ArrowRight aria-hidden="true" className="h-5 w-5" />}>
+            {t('home:hero.ctaPrimary')}
+          </Button>
+          <Button to="/services" variant="secondary" icon={<ArrowRight aria-hidden="true" className="h-5 w-5" />}>
+            {t('home:hero.ctaSecondary')}
+          </Button>
+        </div>
+
+        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 md:grid-cols-4">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{fact.label}</dt>
+              <dd className="mt-1 text-2xl font-normal tracking-tight md:text-3xl">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}

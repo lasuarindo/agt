@@ -124,7 +124,7 @@ const LanguageSwitcher = () => {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`${t("language")}: ${current.label}`}
-        className="group inline-flex items-center gap-1.5 rounded-full border border-[#E8D09E]/50 bg-white/70 px-3 py-1.5 text-sm font-semibold text-[#1A1A1A] shadow-sm backdrop-blur-sm transition-colors hover:border-[#C5A059] hover:bg-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+        className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E8D09E]/50 bg-white/70 px-3 text-sm font-semibold text-[#1A1A1A] shadow-sm backdrop-blur-sm transition-colors hover:border-[#C5A059] hover:bg-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
       >
         <Globe className="h-4 w-4 text-[#8C6F3D]" aria-hidden="true" />
         <span className="uppercase tracking-wide">{current.short}</span>
@@ -187,14 +187,14 @@ const LanguageSwitcher = () => {
 }
 
 const BrandLogo = () => (
-  <Link to='/' className='inline-flex items-center gap-3 group'>
+  <Link to='/' className='inline-flex min-h-11 items-center gap-3 group'>
     <div className="size-10 transition-transform duration-300 group-hover:scale-105">
       <img src={appLogo} alt="AuthenticGuards Logo" className='size-full object-contain' />
     </div>
     <div className="flex flex-col">
-      <h2 className='text-lg font-bold text-[#1A1A1A] leading-tight tracking-tight group-hover:text-[#8C6F3D] transition-colors duration-300'>
+      <span className='text-lg font-bold text-[#1A1A1A] leading-tight tracking-tight group-hover:text-[#8C6F3D] transition-colors duration-300'>
         AuthenticGuards
-      </h2>
+      </span>
       <p className='text-xs font-medium text-[#8C6F3D] leading-tight'>
         Technology
       </p>
@@ -283,7 +283,7 @@ export default function HeaderMain() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className='px-4 py-2 text-sm font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                  className='inline-flex min-h-11 items-center px-4 text-sm font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
                 >
                   {link.label}
                 </a>
@@ -291,7 +291,7 @@ export default function HeaderMain() {
                 <Link 
                   key={link.href} 
                   to={link.href}
-                  className='px-4 py-2 text-sm font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                  className='inline-flex min-h-11 items-center px-4 text-sm font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
                 >
                   {link.label}
                 </Link>
@@ -304,12 +304,12 @@ export default function HeaderMain() {
           </div>
           
           {/* Mobile Fullscreen Menu */}
-          <div className={`fixed inset-0 z-50 bg-white flex flex-col transition-all duration-300 ease-in-out h-screen w-screen lg:hidden ${isMobileOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
+          <div id="mobile-menu" className={`fixed inset-0 z-50 bg-white flex flex-col transition-all duration-300 ease-in-out h-screen w-screen lg:hidden ${isMobileOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
             <div className="flex items-center justify-between p-6 border-b border-[#E8D09E]/30">
               <BrandLogo />
               <button
                 onClick={() => toggleMobileNav(false)}
-                className='p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer'
                 aria-label={t('menu.close')}
               >
                 <X className="w-6 h-6" />
@@ -322,7 +322,7 @@ export default function HeaderMain() {
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className='px-4 py-3 text-base font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                    className='inline-flex min-h-11 items-center px-4 text-base font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
                   >
                     {link.label}
                   </a>
@@ -330,7 +330,7 @@ export default function HeaderMain() {
                   <Link 
                     key={link.href} 
                     to={link.href}
-                    className='px-4 py-3 text-base font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                    className='inline-flex min-h-11 items-center px-4 text-base font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
                   >
                     {link.label}
                   </Link>
@@ -347,8 +347,10 @@ export default function HeaderMain() {
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => toggleMobileNav(true)}
-            className="lg:hidden p-2 text-[#1A1A1A] hover:bg-[#FAF8F5] rounded-lg"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden text-[#1A1A1A] hover:bg-[#FAF8F5] rounded-lg"
             aria-label={t('menu.open')}
+            aria-expanded={isMobileOpen}
+            aria-controls="mobile-menu"
           >
             <Menu className="w-6 h-6" />
           </button>

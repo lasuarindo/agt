@@ -107,6 +107,9 @@
       "stat3": "ISO 18004:2015"
     }
   },
+  "ctaSection": {
+    "title": "Authentication Consultation"
+  },
   "aboutSection": {
     "eyebrow": "About Us",
     "titleTop": "Eight Years",

@@ -107,6 +107,9 @@
       "stat3": "ISO 18004:2015"
     }
   },
+  "ctaSection": {
+    "title": "Konsultasi Autentikasi"
+  },
   "aboutSection": {
     "eyebrow": "Tentang Kami",
     "titleTop": "Delapan Tahun",
