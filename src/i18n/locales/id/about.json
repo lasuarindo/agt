@@ -86,7 +86,11 @@
     "subtitle": "Dari startup kecil hingga menjadi pemimpin pasar anti-counterfeit di Asia Pasifik.",
     "milestone": "Milestone",
     "prev": "Peristiwa sebelumnya",
-    "next": "Peristiwa berikutnya"
+    "next": "Peristiwa berikutnya",
+    "detailYear": "Tahun",
+    "detailCategory": "Kategori",
+    "detailMilestone": "Milestone",
+    "detailTags": "Tag"
   },
   "impact": {
     "eyebrow": "Dampak Kami",

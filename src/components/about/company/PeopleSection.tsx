@@ -37,8 +37,12 @@ export default function PeopleSection() {
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
         {leadership.map((member) => (
           <li key={member.id} className="u-lift flex flex-col rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-line bg-cream text-gold-deep" aria-hidden="true">
-              <UserRound className="h-8 w-8" />
+            <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line bg-cream text-gold-deep" aria-hidden="true">
+              {member.photo ? (
+                <img src={member.photo} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <UserRound className="h-7 w-7" />
+              )}
             </div>
             <h3 className="mt-4 text-lg font-normal tracking-tight">{member.name}</h3>
             <p className="mt-1 text-sm font-medium text-gold-deep">{member.role}</p>

@@ -88,12 +88,14 @@ with `screens` 1 or 2 only; no new sections inserted. `data-enter` on the hero o
 | `about-hero` | `AboutHeroSection` | eight years protecting authenticity | `about.hero`, "Since 2017", one CTA `/contact` | cream | `AG` |
 | `story` | `StorySection` | it began with concern | `about.story` p1–p3 + type-led quote | paper | `01` |
 | `conviction` | `ConvictionSection` | mission, vision, values | `about.missionVision` + `about.coreValues` 3×2 | cream | `02` |
-| `timeline` | `TimelineSection` | nine events, six highlights | Tier B `ScrollRail` `getHighlightedMilestones(t)` + year groups; no filters | paper | `03` |
+| `timeline` | `TimelineSection` | nine events, six highlights | `lasuarindo` format + interactivity (ADR 0011): `timeline-years`+`timeline-year__dot`, `aria-pressed`, `timeline-detail`+`timeline-detail__rows`, prev/next, one-time scroll, `aria-live`; **not** `ScrollRail`; full list grouped by year; no filters | paper | `03` |
 | `impact` | `ImpactSection` | numbers that speak | six `about.impact` facts, static, no counters | cream | `04` |
 | `people` | `PeopleSection` | led by experts | `team` 4 leadership + `overview:team`; link `/about/our-team` | paper | `05` |
 | `offices` | `OfficesSection` | three offices, one reach | `offices` + hours + maps | cream | `06` |
-| `recognition` | `RecognitionSection` | recognised by industry | awards + certifications + supporters + media; link `/about/awards` | paper | `07` |
-| `contact-cta` | `AboutContactCtaSection` | one action: consultation | one outlined button `/contact` | ink | `08` |
+| `penghargaan` | `PenghargaanSection` | recognised by industry | awards + certifications (`sertifikasi` padat); link `/about/awards` | paper | `07` |
+| `didukung` | `DidukungSection` | supported by | supporters + investors/backers; `overview:supporters`+`overview:investors` | cream | `08` |
+| `diliput` | `DiliputSection` | covered by media | `getMediaCoverageData`; `overview:media` | paper | `09` |
+| `contact-cta` | `AboutContactCtaSection` | one action: consultation | one outlined button `/contact` | ink | `10` |
 
 New components live in `src/components/about/company/`. Old `src/components/about/*` are kept on
 disk untouched as an archive (ADR 0004 pattern). `/about/our-team` and `/about/awards` remain
@@ -221,3 +223,4 @@ this contract would still fail it.
 - [0008 — Manual scroll rail exception](docs/design/decisions/0008-manual-scroll-rail.md)
 - [0009 — Home content depth](docs/design/decisions/0009-home-content-depth.md)
 - [0010 — `/about` redesign](docs/design/decisions/0010-about-redesign.md)
+- [0011 — `/about` timeline + section split + density](docs/design/decisions/0011-about-timeline-and-section-split.md)

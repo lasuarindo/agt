@@ -86,7 +86,11 @@
     "subtitle": "From a small startup to becoming the anti-counterfeit market leader in Asia Pacific.",
     "milestone": "Milestone",
     "prev": "Previous events",
-    "next": "Next events"
+    "next": "Next events",
+    "detailYear": "Year",
+    "detailCategory": "Category",
+    "detailMilestone": "Milestone",
+    "detailTags": "Tags"
   },
   "impact": {
     "eyebrow": "Our Impact",

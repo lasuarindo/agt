@@ -5,15 +5,18 @@ import TimelineSection from '@/components/about/company/TimelineSection'
 import ImpactSection from '@/components/about/company/ImpactSection'
 import PeopleSection from '@/components/about/company/PeopleSection'
 import OfficesSection from '@/components/about/company/OfficesSection'
-import RecognitionSection from '@/components/about/company/RecognitionSection'
+import PenghargaanSection from '@/components/about/company/PenghargaanSection'
+import DidukungSection from '@/components/about/company/DidukungSection'
+import DiliputSection from '@/components/about/company/DiliputSection'
 import AboutContactCtaSection from '@/components/about/company/AboutContactCtaSection'
 
 /**
- * `/about` — statement hero (`AG`) + 8 numbered sections in fixed order
- * (`01`–`08`), one idea per screen, built with `Section`/`Button`/`ScrollRail`.
- * Old components under `src/components/about/` are kept on disk untouched as
- * an archive (ADR 0004 pattern); `/about/our-team` and `/about/awards` remain
- * standalone routes linked from sections 05 and 07.
+ * `/about` — statement hero (`AG`) + numbered sections, fixed order, built
+ * with `Section`/`Button`. `07` `penghargaan`+sertifikasi padat, `08`
+ * `didukung` (supporters + investors/backers), `09` `diliput` (media), `10`
+ * `contact-cta`. `03` timeline interactive (`lasuarindo` format, ADR 0011).
+ * `/about/our-team` + `/about/awards` standalone; linked from `05` + `07`.
+ * Old `src/components/about/*` kept on disk untouched (ADR 0004 pattern).
  */
 export default function AboutPage() {
   return (
@@ -25,7 +28,9 @@ export default function AboutPage() {
       <ImpactSection />
       <PeopleSection />
       <OfficesSection />
-      <RecognitionSection />
+      <PenghargaanSection />
+      <DidukungSection />
+      <DiliputSection />
       <AboutContactCtaSection />
     </>
   )

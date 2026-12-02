@@ -16,10 +16,15 @@ const VALUE_ICONS = [Heart, Zap, Target] as const
 function MemberCard({ member, t }: { member: TeamMember; t: ReturnType<typeof useTranslation>['t'] }) {
   return (
     <li className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-6">
+      <div className="relative mb-4 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-cream text-gold-deep" aria-hidden="true">
+        {member.photo ? (
+          <img src={member.photo} alt="" className="h-full w-full object-cover" />
+        ) : (
+          <UserRound className="h-12 w-12" />
+        )}
+      </div>
       <div className="flex items-start gap-4">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-line bg-cream text-gold-deep" aria-hidden="true">
-          <UserRound className="h-7 w-7" />
-        </div>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-cream text-xs font-medium uppercase text-gold-deep" aria-hidden="true">{member.initial}</span>
         <div className="min-w-0">
           <h3 className="text-lg font-normal tracking-tight">{member.name}</h3>
           <p className="mt-1 text-sm font-medium text-gold-deep">{member.role}</p>

@@ -27,19 +27,22 @@ export default function OfficesSection() {
       <ul className="grid gap-4 md:grid-cols-3 md:gap-6">
         {offices.map((office) => (
           <li key={office.id} className="u-lift flex flex-col rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
-                  <Building2 className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">{office.label}</p>
-                  <h3 className="mt-1 text-lg font-normal tracking-tight">{office.city}, {office.countryName}</h3>
-                </div>
+            <div className="mb-4 flex h-24 w-full items-center justify-center overflow-hidden rounded-xl border border-line bg-cream text-gold-deep" aria-hidden="true">
+              <Building2 className="h-8 w-8" />
+              <MapPin className="h-6 w-6 text-gold" />
+            </div>
+
+            <div className="flex items-start gap-3">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
+                <Building2 className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">{office.label}</p>
+                <h3 className="mt-1 text-lg font-normal tracking-tight">{office.city}, {office.countryName}</h3>
               </div>
             </div>
 
-            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted">{office.address}</p>
+            <address className="mt-4 whitespace-pre-line text-sm not-italic leading-relaxed text-muted">{office.address}</address>
             <p className="mt-2 text-sm leading-relaxed text-muted">{office.description}</p>
 
             <ul className="mt-4 space-y-1.5 text-sm">
