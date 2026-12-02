@@ -27,6 +27,7 @@ export default function SolutionsSection() {
     <Section
       id="solutions"
       eyebrow={t('servicesSection.eyebrow')}
+      index="01"
       title={`${t('servicesSection.titlePre')} ${t('servicesSection.titleHighlight')} ${t('servicesSection.titlePost')}`.trim()}
       lead={t('servicesSection.subtitle')}
     >

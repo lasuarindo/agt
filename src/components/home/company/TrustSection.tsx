@@ -11,6 +11,7 @@ export default function TrustSection() {
     <Section
       id="proof"
       eyebrow={t('overview:clients.badge')}
+      index="04"
       title={`${t('overview:clients.titlePre')} ${t('overview:clients.titleHighlight')} ${t('overview:clients.titlePost')}`}
       lead={t('overview:clients.desc')}
       tone="cream"

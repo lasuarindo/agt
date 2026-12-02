@@ -24,7 +24,9 @@ The site is a company profile for a B2B anti-counterfeit platform, not a self-se
 place. Its recognisable features are deliberately few:
 
 - a **statement hero**: one calm sentence over a flat cream ground, facts docked under a hairline;
-- the **five security layers** as a repeating spine (a still, labelled row — never an animated diagram);
+- the **five security layers** as a still stack of five paper bands with `L01`–`L05` station codes;
+- a **serial label system**: a boxed index (`AG`, `01`–`05`), a small caps eyebrow and a gold hairline
+  running to the right edge of `.wrap`, with tabular numerals and no extra font;
 - **gold hairline rules and small caps labels** on flat paper/cream surfaces;
 - the hard fact **"Since 2017"** on the first screen, in the same wording in both languages;
 - real brand/client names, never invented quotes or stock photography.
@@ -67,7 +69,7 @@ built with `Section` from `src/ui/Section.tsx`.
 | --- | --- | --- | --- | --- |
 | `hero` | `HeroCompany` | product counterfeiting, for brand owners | type + fact dock | cream |
 | `solutions` | `SolutionsSection` | the two marking services | two linked rows, real icons | paper |
-| `technology` | `SecurityLayersSection` | five layers, one system | one still labelled row | cream |
+| `technology` | `SecurityLayersSection` | five layers, one system | five stacked bands, `L01`–`L05` | cream |
 | `company` | `CompanySection` | eight years of authenticity | mission / vision text | paper |
 | `proof` | `TrustSection` | real brand partners | four name tiles | cream |
 | `contact-cta` | `ContactCtaSection` | one action: consultation | one outlined button | ink |
@@ -76,12 +78,17 @@ Keep the hero alone on the first screen. Do not add a section between these, and
 neighbour's heading peek into the current screen. Supporters, investors, media coverage and the
 timeline belong on `/about`, not here.
 
+Section indices are fixed: hero `AG`, solutions `01`, technology `02`, company `03`, proof `04`,
+CTA `05`. The hero repeats the motif as `AG / Sejak 2017 / Asia Pasifik` above its fact dock.
+
 ## Component contracts
 
 - `Button` (`src/ui/Button.tsx`): one pair only — solid primary, outlined secondary. Minimum
   height 48px. Labels are verb + object; at most two hero actions.
-- `Section` (`src/ui/Section.tsx`): props `id`, `title`, `eyebrow`, `lead`, `tone`, `screens`.
-  Renders `section > .wrap`, with `min-height: calc(var(--h) * 100svh)`.
+- `Section` (`src/ui/Section.tsx`): props `id`, `title`, `eyebrow`, `index`, `lead`, `tone`,
+  `screens`. Renders `section > .wrap`, with `min-height: calc(var(--h) * 100svh)`. When `index` is
+  present, the header is `boxed index + eyebrow + hairline to the right edge`; keep this exact
+  composition on every section.
 - Motion lives in CSS classes (`u-enter`, `u-lift`, `u-step`, `u-zoom`, `u-underline`). `data-enter`
   appears on the hero **only**. No `motion/react` fade-in in new sections.
 - `prefers-reduced-motion` must leave everything visible and still.

@@ -43,7 +43,15 @@ export default function HeroCompany() {
           </Button>
         </div>
 
-        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-6 md:grid-cols-4">
+        <div className="mt-16 flex items-center gap-3 border-t border-line pt-3">
+          <span className="inline-flex min-h-6 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">
+            <span className="inline-flex h-6 items-center border border-line px-2 tabular-nums">AG</span>
+            <span>{t('home:hero.since')} / {t('home:hero.pioneerRegion')}</span>
+          </span>
+          <span aria-hidden="true" className="h-px flex-1 bg-line" />
+        </div>
+
+        <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{fact.label}</dt>

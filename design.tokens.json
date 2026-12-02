@@ -40,6 +40,19 @@
     "screens": [1, 2],
     "tapTargetMin": "44px"
   },
+  "motif": {
+    "labelRule": "boxed index + small caps eyebrow + gold hairline to the right edge of .wrap",
+    "sectionIndices": {
+      "hero": "AG",
+      "solutions": "01",
+      "technology": "02",
+      "company": "03",
+      "proof": "04",
+      "contact-cta": "05"
+    },
+    "layerCodes": "L01-L05",
+    "numerals": "tabular-nums, no extra font"
+  },
   "motion": {
     "heroEnter": "u-enter on #hero only, once on load",
     "hover": ["u-lift", "u-step", "u-zoom", "u-underline"],

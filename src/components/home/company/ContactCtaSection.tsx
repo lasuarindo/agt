@@ -10,6 +10,7 @@ export default function ContactCtaSection() {
     <Section
       id="contact-cta"
       eyebrow={t('servicesSection.eyebrow')}
+      index="05"
       title={t('ctaSection.title')}
       lead={t('servicesSection.ctaDesc')}
       tone="ink"

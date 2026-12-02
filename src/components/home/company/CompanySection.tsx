@@ -9,6 +9,7 @@ export default function CompanySection() {
     <Section
       id="company"
       eyebrow={t('aboutSection.eyebrow')}
+      index="03"
       title={`${t('aboutSection.titleTop')} ${t('aboutSection.titleHighlight')}`}
       lead={t('aboutSection.intro')}
     >
