@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { ArrowRight, Menu, X, Globe, Check, ChevronDown } from "lucide-react";
+import { Menu, X, Globe, Check, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import appLogo from "/favicon.ico";
@@ -124,12 +124,12 @@ const LanguageSwitcher = () => {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`${t("language")}: ${current.label}`}
-        className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E8D09E]/50 bg-white/70 px-3 text-sm font-semibold text-[#1A1A1A] shadow-sm backdrop-blur-sm transition-colors hover:border-[#C5A059] hover:bg-[#FAF8F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059]/60"
+        className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-paper px-3 text-sm font-medium text-ink transition-colors hover:border-gold hover:bg-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep/60"
       >
-        <Globe className="h-4 w-4 text-[#8C6F3D]" aria-hidden="true" />
+        <Globe className="h-4 w-4 text-gold-deep" aria-hidden="true" />
         <span className="uppercase tracking-wide">{current.short}</span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-[#8C6F3D] transition-transform duration-200 ${
+          className={`h-3.5 w-3.5 text-gold-deep transition-transform duration-200 ${
             open ? "rotate-180" : ""
           }`}
           aria-hidden="true"
@@ -145,7 +145,7 @@ const LanguageSwitcher = () => {
             onKeyDown={handleListKeyDown}
             {...menuAnim}
             transition={{ duration: reduceMotion ? 0 : 0.15, ease: "easeOut" }}
-            className="absolute right-0 top-full z-[60] mt-2 min-w-[13rem] origin-top-right overflow-hidden rounded-2xl border border-[#E8D09E]/40 bg-white p-1.5 shadow-xl shadow-[#1A1A1A]/10"
+            className="absolute right-0 top-full z-[60] mt-2 min-w-[13rem] origin-top-right overflow-hidden rounded-card border border-line bg-paper p-1.5"
           >
             {LANGUAGES.map((lang, i) => {
               const selected = lang.code === i18n.language;
@@ -160,18 +160,18 @@ const LanguageSwitcher = () => {
                   tabIndex={-1}
                   onClick={() => selectLanguage(lang.code)}
                   onMouseEnter={() => setActiveIndex(i)}
-                  className={`flex cursor-pointer select-none items-center gap-2 rounded-xl px-3 py-2 outline-none transition-colors focus:bg-[#FAF8F5] ${
-                    selected ? "bg-[#FAF8F5]" : "hover:bg-[#FAF8F5]"
+                  className={`flex cursor-pointer select-none items-center gap-2 rounded-card px-3 py-2 outline-none transition-colors focus:bg-cream ${
+                    selected ? "bg-cream" : "hover:bg-cream"
                   }`}
                 >
-                  <span className="flex-1 whitespace-nowrap text-left text-sm font-semibold text-[#1A1A1A]">
+                  <span className="flex-1 whitespace-nowrap text-left text-sm font-medium text-ink">
                     {lang.label}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C6F3D]">
+                  <span className="text-[10px] font-medium uppercase tracking-wider text-gold-deep">
                     {lang.short}
                   </span>
                   <Check
-                    className={`h-4 w-4 text-[#8C6F3D] transition-opacity ${
+                    className={`h-4 w-4 text-gold-deep transition-opacity ${
                       selected ? "opacity-100" : "opacity-0"
                     }`}
                     aria-hidden="true"
@@ -192,10 +192,10 @@ const BrandLogo = () => (
       <img src={appLogo} alt="AuthenticGuards Logo" className='size-full object-contain' />
     </div>
     <div className="flex flex-col">
-      <span className='text-lg font-bold text-[#1A1A1A] leading-tight tracking-tight group-hover:text-[#8C6F3D] transition-colors duration-300'>
+      <span className='text-lg font-medium text-ink leading-tight tracking-tight group-hover:text-gold-deep transition-colors duration-300'>
         AuthenticGuards
       </span>
-      <p className='text-xs font-medium text-[#8C6F3D] leading-tight'>
+      <p className='text-xs font-medium text-gold-deep leading-tight'>
         Technology
       </p>
     </div>
@@ -207,11 +207,24 @@ interface NavLinkProps {
   href: string
 }
 
+const navLinkClass =
+  'u-underline inline-flex min-h-11 items-center px-4 text-sm font-medium text-muted transition-colors hover:text-ink'
+
+const mobileNavLinkClass =
+  'inline-flex min-h-12 items-center border-b border-line px-1 text-lg font-medium text-ink transition-colors hover:text-gold-deep'
+
 export default function HeaderMain() {
   const { t } = useTranslation('common')
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const location = useLocation()
-  
+  const [prevPathname, setPrevPathname] = useState(location.pathname)
+
+  // Close mobile menu on route change (adjust state during render; no effect needed).
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname)
+    setIsMobileOpen(false)
+  }
+
   const navLinks: NavLinkProps[] = [
     { label: t('nav.home'), href: '/' },
     { label: t('nav.about'), href: '/about' },
@@ -220,17 +233,12 @@ export default function HeaderMain() {
     { label: t('nav.partners'), href: '/partners' },
     { label: t('nav.contact'), href: '/contact' }
   ];
-  
+
   function toggleMobileNav(show: boolean) {
     setIsMobileOpen(show);
-    if (show) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
   }
-  
-  // Smooth scroll untuk anchor links
+
+  // Smooth scroll untuk anchor links; hormati prefers-reduced-motion.
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('#')) {
       e.preventDefault();
@@ -239,41 +247,40 @@ export default function HeaderMain() {
         const headerOffset = 80;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.scrollY - headerOffset;
-        
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
         window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: reduceMotion ? 'auto' : 'smooth'
         });
       }
       toggleMobileNav(false);
     }
   }
-  
+
+  // Sync page scroll lock with menu state; restore on close/unmount.
+  useEffect(() => {
+    document.body.style.overflow = isMobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMobileOpen])
+
   useEffect(() => {
     const handleResize = () => {
       toggleMobileNav(false);
     }
-    
+
     window.addEventListener('resize', handleResize)
-    
+
     return () => window.removeEventListener('resize', handleResize)
   }, [])
-  
-  // Close mobile menu on route change
-  useEffect(() => {
-    toggleMobileNav(false);
-  }, [location.pathname])
-  
+
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className='sticky top-0 bg-white/95 md:bg-white/80 md:backdrop-blur-md border-b border-[#E8D09E]/30 z-50'
-    >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+    <header className='sticky top-0 z-50 border-b border-line bg-paper'>
+      <div className="wrap flex min-h-16 items-center justify-between gap-4 py-2">
         <BrandLogo />
-        
+
         <div className="flex items-center gap-1">
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -283,71 +290,70 @@ export default function HeaderMain() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className='inline-flex min-h-11 items-center px-4 text-sm font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                  className={navLinkClass}
                 >
                   {link.label}
                 </a>
               ) : (
-                <Link 
-                  key={link.href} 
+                <Link
+                  key={link.href}
                   to={link.href}
-                  className='inline-flex min-h-11 items-center px-4 text-sm font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                  className={navLinkClass}
                 >
                   {link.label}
                 </Link>
               )
             ))}
           </nav>
-          
-          <div className="z-0">
-            <LanguageSwitcher />
-          </div>
-          
+
+          <LanguageSwitcher />
+
           {/* Mobile Fullscreen Menu */}
-          <div id="mobile-menu" className={`fixed inset-0 z-50 bg-white flex flex-col transition-all duration-300 ease-in-out h-screen w-screen lg:hidden ${isMobileOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
-            <div className="flex items-center justify-between p-6 border-b border-[#E8D09E]/30">
+          <div id="mobile-menu" className={`fixed inset-0 z-50 flex h-screen w-screen flex-col bg-paper transition-all duration-300 ease-in-out lg:hidden ${isMobileOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
+            <div className="flex min-h-16 items-center justify-between border-b border-line px-4 md:px-8">
               <BrandLogo />
               <button
                 onClick={() => toggleMobileNav(false)}
-                className='inline-flex min-h-11 min-w-11 items-center justify-center text-gray-500 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer'
+                className='inline-flex min-h-11 min-w-11 items-center justify-center rounded-card text-muted transition-colors hover:bg-cream hover:text-ink cursor-pointer'
                 aria-label={t('menu.close')}
               >
                 <X className="w-6 h-6" />
               </button>
             </div>
-            <nav className='flex-1 py-8 px-6 flex flex-col space-y-2 overflow-auto'>
+            <nav className='flex flex-1 flex-col overflow-auto px-4 py-8 md:px-8'>
               {navLinks.map((link) => (
                 link.href.startsWith('#') ? (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className='inline-flex min-h-11 items-center px-4 text-base font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                    className={mobileNavLinkClass}
                   >
                     {link.label}
                   </a>
                 ) : (
-                  <Link 
-                    key={link.href} 
+                  <Link
+                    key={link.href}
                     to={link.href}
-                    className='inline-flex min-h-11 items-center px-4 text-base font-semibold text-gray-700 hover:text-[#8C6F3D] rounded-lg hover:bg-[#FAF8F5] transition-all'
+                    onClick={() => toggleMobileNav(false)}
+                    className={mobileNavLinkClass}
                   >
                     {link.label}
                   </Link>
                 )
               ))}
             </nav>
-            
-            <div className="text-center text-xs text-gray-400 font-medium tracking-wide space-y-1 border-t border-[#E8D09E]/20 p-6 bg-[#FAF8F5]">
+
+            <div className="space-y-1 border-t border-line bg-cream px-4 py-6 text-center text-xs font-medium tracking-wide text-muted md:px-8">
               <p>{t('menu.rightsReserved')}</p>
               <p>{t('menu.copyright', { year: new Date().getFullYear() })}</p>
             </div>
           </div>
-          
+
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => toggleMobileNav(true)}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden text-[#1A1A1A] hover:bg-[#FAF8F5] rounded-lg"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-cream lg:hidden"
             aria-label={t('menu.open')}
             aria-expanded={isMobileOpen}
             aria-controls="mobile-menu"
@@ -355,8 +361,7 @@ export default function HeaderMain() {
             <Menu className="w-6 h-6" />
           </button>
         </div>
-        
       </div>
-    </motion.header>
+    </header>
   )
 }
