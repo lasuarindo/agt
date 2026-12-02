@@ -131,12 +131,37 @@ existing `src/i18n/locales/{id,en}/*.json` data — nothing may be invented ther
 ## Never
 
 - Violet or lavender; gradient, blur, backdrop-filter, glow, print texture, WebGL or canvas.
-- Fade/rise/parallax on scroll; tilt; carousel; timed tabs; autoplay.
+- Fade/rise/parallax on scroll; tilt; carousel; timed tabs; autoplay. The sole exception is a manual
+  scroll rail under the constraints below.
 - Centred hero, empty grey panels, "three feature cards" template, repeated section composition.
 - Invented clients, quotes, figures or prices.
 - Deleting or rewriting the eight legacy `HeroSection*` files and `HeroVariants.test.tsx` — they are
   an intentional archive of the early variant selection.
 - Editing kit files, hiding checks, or waiving a failure without a reason in the decision records.
+
+## Manual scroll rail exception (ADR 0008)
+
+Carousels, autoplay and content-hiding tabs stay banned. A **manual scroll rail** is allowed only in
+sections named in [`0008`](docs/design/decisions/0008-manual-scroll-rail.md). It is a scroll
+container, not a panel switcher: all items remain in the DOM and readable, and the controls only
+move the scroll position. It is not an auto-advancing carousel.
+
+Allowed behaviour:
+
+- Native `overflow-x-auto` with `scroll-snap-type: x proximity`; buttons call `scrollBy`, never set an
+  active item and never hide siblings.
+- No auto-advance, timer, loop, timed tab or infinite scroll.
+- Prev/next controls are at least 44px, carry `aria-label`, keep focus on the button after a click,
+  and are absent when there is nothing to scroll.
+- Smooth scrolling only when `prefers-reduced-motion` is not set; otherwise the scroll is instant.
+- At 768px and below the rail becomes a two-column grid with `overflow: visible`; at 390px items
+  stack, so `scrollWidth == viewportWidth` still holds.
+- No scroll-linked reveal, tilt, extra zoom, new font or new figure.
+- Implement once in `src/ui/ScrollRail.tsx`; do not hand-roll a rail per page.
+
+A rail may make the skill gate report a carousel-like FAIL. Record one waiver per finding with ADR
+0008 as its reason; never hide the finding or waive without that reason. The policy is accepted but
+**no rail is implemented yet**; the first intended use is the `/about` timeline, not Home.
 
 ## Verification
 
@@ -149,7 +174,8 @@ node .opencode/scripts/qa/check-tokens.mjs   # local helper only; compare values
 
 Criteria: no horizontal overflow at 1440/1024/820/768/390; `scrollWidth == viewportWidth`; no
 broken images; every control outside running text at least 44px tall; `h1` is the first heading;
-six sections, each one screen at 1440; `copy-lint --kind service` reports 0 FAIL.
+six sections, each one screen at 1440; `copy-lint --kind service` reports 0 FAIL. Where a rail is
+used, its stacked mobile path and reduced-motion path are checked too.
 
 Baseline at the time of writing: build PASS, 13/13 tests PASS, browser criteria PASS, copy 0 FAIL /
 2 intentional WARNs. The skill finish gate has **not** been run; legacy pages and components outside
@@ -164,3 +190,4 @@ this contract would still fail it.
 - [0005 — Pending moment](docs/design/decisions/0005-pending-moment.md)
 - [0006 — Intentional copy warnings](docs/design/decisions/0006-copy-warnings.md)
 - [0007 — Home content overhaul](docs/design/decisions/0007-home-content-overhaul.md)
+- [0008 — Manual scroll rail exception](docs/design/decisions/0008-manual-scroll-rail.md)
