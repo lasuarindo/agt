@@ -27,12 +27,16 @@ export default function HeroCompany() {
           <span className="text-gold-deep">{t('home:heroVariants.newPunchy.titleHighlight')}</span>
         </h1>
 
-        <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-muted md:text-xl">
+        <div className="mt-6 max-w-[62ch] space-y-3 text-base leading-relaxed text-muted md:text-lg">
           <Trans
             i18nKey="home:heroVariants.new.description"
             components={{ strong: <strong className="font-medium text-ink" /> }}
           />
-        </p>
+          <Trans
+            i18nKey="home:hero.subtitle2"
+            components={{ strong: <strong className="font-medium text-ink" /> }}
+          />
+        </div>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button to="/contact" icon={<ArrowRight aria-hidden="true" className="h-5 w-5" />}>

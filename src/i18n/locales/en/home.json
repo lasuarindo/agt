@@ -111,9 +111,9 @@
     "title": "Authentication Consultation"
   },
   "homeContent": {
-    "solutionsLead": "Two marking services fully integrated with the AuthenticGuards system.",
-    "proofLead": "Brands that trust us with product protection.",
-    "ctaLead": "Need the right marking solution? Talk to our team."
+    "svc1Industries": "Pharmaceuticals · Cosmetics · Electronics · Spirits",
+    "svc2Industries": "Fashion · Apparel · Footwear · Accessories",
+    "verificationLimit": "Up to 15 checks per code, with automatic suspension when the limit is reached."
   },
   "aboutSection": {
     "eyebrow": "About Us",

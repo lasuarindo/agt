@@ -70,8 +70,8 @@ built with `Section` from `src/ui/Section.tsx`.
 | `hero` | `HeroCompany` | product counterfeiting, for brand owners | type + fact dock | cream |
 | `solutions` | `SolutionsSection` | the two marking services | two linked rows, real icons | paper |
 | `technology` | `SecurityLayersSection` | five layers, one system | five stacked bands, `L01`–`L05` | cream |
-| `company` | `CompanySection` | eight years of authenticity | three timeline milestones | paper |
-| `proof` | `TrustSection` | real brand partners | four name tiles | cream |
+| `company` | `CompanySection` | eight years of authenticity | three milestones with real descriptions | paper |
+| `proof` | `TrustSection` | real brand partners | four client marks, logo with text fallback | cream |
 | `contact-cta` | `ContactCtaSection` | one action: consultation | one outlined button | ink |
 
 Keep the hero alone on the first screen. Do not add a section between these, and do not let a
@@ -103,6 +103,8 @@ existing `src/i18n/locales/{id,en}/*.json` data — nothing may be invented ther
 - Headings contain a noun. Buttons are verb + object. One brand line per page.
 - Avoid generic claims ("solusi terbaik", "standar industri"), stock phrases and "not X but Y".
 - Device budget: one two-fragment heading, no negation run, no dry one-line closer.
+- Home may carry fuller copy when every sentence comes from existing i18n data; the current depth is
+  a recorded choice, not drift (see [`0009`](docs/design/decisions/0009-home-content-depth.md)).
 
 `copy-lint` on the rendered page reports **0 FAIL**. Two WARNs are intentional and documented in
 [`0006`](docs/design/decisions/0006-copy-warnings.md).
@@ -113,8 +115,10 @@ existing `src/i18n/locales/{id,en}/*.json` data — nothing may be invented ther
   hero and cards are type-led — **do not substitute unrelated stock photography**.
 - Wikimedia stand-in searches were rejected: results showed third-party logos or security keys,
   not our subject. Search history is internal, under `.opencode/`.
-- Client logos from `logo.dev` did not load in the browser, so `TrustSection` renders real client
-  names as text tiles. If logos arrive, restore them with real `alt` text and one footer credits line.
+- `logo.dev` currently returns **404** even for a known domain with the token in `.env`, so the
+  token is invalid or expired. `TrustSection` still requests the real logo and falls back to a
+  client-name tile on `onError`; a valid `VITE_API_LOGO_DEV` (local and in the `logodev` deploy
+  environment) makes the logos appear without a code change. Keep real `alt` text.
 - `share.jpg` and the canonical domain are still to be supplied.
 
 ## Frozen decisions (do not re-deal)
@@ -191,3 +195,4 @@ this contract would still fail it.
 - [0006 — Intentional copy warnings](docs/design/decisions/0006-copy-warnings.md)
 - [0007 — Home content overhaul](docs/design/decisions/0007-home-content-overhaul.md)
 - [0008 — Manual scroll rail exception](docs/design/decisions/0008-manual-scroll-rail.md)
+- [0009 — Home content depth](docs/design/decisions/0009-home-content-depth.md)

@@ -13,6 +13,7 @@ export default function SolutionsSection() {
       subtitle: t('servicesSection.svc1Subtitle'),
       title: t('servicesSection.svc1Title'),
       desc: t('servicesSection.svc1Desc'),
+      industries: t('homeContent.svc1Industries'),
     },
     {
       to: '/services/tafeta',
@@ -20,6 +21,7 @@ export default function SolutionsSection() {
       subtitle: t('servicesSection.svc2Subtitle'),
       title: t('servicesSection.svc2Title'),
       desc: t('servicesSection.svc2Desc'),
+      industries: t('homeContent.svc2Industries'),
     },
   ]
 
@@ -29,10 +31,10 @@ export default function SolutionsSection() {
       eyebrow={t('servicesSection.eyebrow')}
       index="01"
       title={`${t('servicesSection.titlePre')} ${t('servicesSection.titleHighlight')} ${t('servicesSection.titlePost')}`.trim()}
-      lead={t('homeContent.solutionsLead')}
+      lead={t('servicesSection.subtitle')}
     >
       <div className="grid gap-4 md:gap-6">
-        {services.map(({ to, icon: Icon, subtitle, title, desc }) => (
+        {services.map(({ to, icon: Icon, subtitle, title, desc, industries }) => (
           <Link
             key={to}
             to={to}
@@ -45,6 +47,9 @@ export default function SolutionsSection() {
               <span className="block text-xs font-medium uppercase tracking-[0.16em] text-gold-deep">{subtitle}</span>
               <span className="mt-1 block text-xl font-normal tracking-tight md:text-2xl">{title}</span>
               <span className="mt-2 block max-w-[60ch] leading-relaxed text-muted">{desc}</span>
+              <span className="mt-3 block text-xs font-medium uppercase tracking-[0.12em] text-gold-deep">
+                {industries}
+              </span>
             </span>
             <span className="u-underline inline-flex items-center gap-2 text-sm font-medium text-gold-deep">
               {t('servicesSection.viewDetail')}

@@ -40,6 +40,20 @@ export default function SecurityLayersSection() {
           </li>
         ))}
       </ol>
+
+      <div className="mt-6 grid gap-4 border-t border-line pt-5 md:grid-cols-[10rem_1fr] md:gap-8">
+        <div>
+          <span className="block text-xs font-medium uppercase tracking-[0.16em] text-gold-deep">
+            {t('technologySection.feat1Hl2Label')}
+          </span>
+          <span className="mt-1 block text-xl font-normal tracking-tight">
+            {t('technologySection.feat1Hl2Value')}
+          </span>
+        </div>
+        <p className="max-w-[60ch] text-sm leading-relaxed text-muted md:text-base">
+          {t('homeContent.verificationLimit')}
+        </p>
+      </div>
     </Section>
   )
 }

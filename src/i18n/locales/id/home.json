@@ -111,9 +111,9 @@
     "title": "Konsultasi Autentikasi"
   },
   "homeContent": {
-    "solutionsLead": "Dua layanan marking yang terintegrasi penuh dengan sistem AuthenticGuards.",
-    "proofLead": "Brand yang mempercayakan perlindungan produknya kepada kami.",
-    "ctaLead": "Butuh solusi marking untuk brand Anda? Konsultasikan kebutuhan Anda."
+    "svc1Industries": "Farmasi · Kosmetik · Elektronik · Minuman Keras",
+    "svc2Industries": "Fashion · Apparel · Footwear · Accessories",
+    "verificationLimit": "Batas verifikasi 15x per kode, dengan penghentian otomatis saat batas tercapai."
   },
   "aboutSection": {
     "eyebrow": "Tentang Kami",

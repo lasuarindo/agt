@@ -12,7 +12,7 @@ export default function ContactCtaSection() {
       eyebrow={t('servicesSection.eyebrow')}
       index="05"
       title={t('ctaSection.title')}
-      lead={t('homeContent.ctaLead')}
+      lead={t('servicesSection.ctaDesc')}
       tone="ink"
     >
       <Button

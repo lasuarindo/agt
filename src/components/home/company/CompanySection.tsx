@@ -26,9 +26,14 @@ export default function CompanySection() {
             >
               <div className="flex items-start gap-4">
                 <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-gold-deep" />
-                <p className="text-lg font-normal leading-snug tracking-tight md:text-xl">
-                  {milestone.year} · {milestone.title}
-                </p>
+                <div>
+                  <p className="text-lg font-normal leading-snug tracking-tight md:text-xl">
+                    {milestone.year} · {milestone.title}
+                  </p>
+                  <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-muted md:text-base">
+                    {milestone.desc}
+                  </p>
+                </div>
               </div>
               <span aria-hidden="true" className="mt-3 h-px w-8 bg-gold" />
             </li>
