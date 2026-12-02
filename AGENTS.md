@@ -61,6 +61,12 @@ Whenever you receive a task to create, fix, or modify a feature, execute the fol
   ```
   If the `.gitignore` is missing or does not match, create/overwrite it with the content above.
 - Never place committed deliverables inside these folders.
+
+## 6. Local temp workspace
+- `.opencode/` is the **only** place for agent-generated temp artifacts — scripts, screenshots, reports, logs, downloads. Never write them to `%TEMP%` / `/tmp` or another system temp folder.
+- Put helper scripts in `.opencode/scripts/` and outputs in `.opencode/results/`; create more subfolders there as needed. Its `.gitignore` (`*` + `!.gitignore`) keeps the whole workspace out of git.
+- Everything under `.opencode/` is internal notes under section 5: never commit it.
+- Existing `.opencode/` content is from earlier sessions: preserve it, and do not delete or overwrite it without an explicit request.
 </project-workflow-rules>
 
 <docs-workflow-rules>
