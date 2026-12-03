@@ -2,6 +2,7 @@ import type { SupporterCategory } from '@/entities/supporters/model'
 
 // ============================================================================
 // HELPER - Icon Styling per Category
+// Presentation mapping lives here; not re-exported from `@/entities/supporters`.
 // ============================================================================
 export const getSupporterIconStyle = (category?: SupporterCategory): { bg: string; color: string } => {
   const map: Record<SupporterCategory, { bg: string; color: string }> = {

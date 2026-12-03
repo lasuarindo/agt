@@ -3,10 +3,10 @@ import { TrendingUp, Award, ArrowRight, Building2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { 
   getInvestorsData, 
-  getInvestorGradient, 
   getInvestorTypeLabel,
   type Investor 
 } from '@/entities/investors'
+import { getInvestorGradient } from '@/shared/ui/investors-gradient'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

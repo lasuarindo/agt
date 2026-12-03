@@ -1,6 +1,7 @@
 import { Newspaper } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getCoverageIcon, getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
+import { getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
+import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
 import { Section } from '@/ui/Section'
 
 function coverageYear(coverage: MediaCoverage): string {

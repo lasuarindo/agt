@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { Eye, Target } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getHighlightedMilestones } from '@/entities/timeline'
+import { getTimelineIcon } from '@/shared/ui/timeline-icons'
 
 export default function AboutSection() {
   const { t } = useTranslation('home')
@@ -66,7 +67,9 @@ export default function AboutSection() {
             <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-linear-to-b from-[#C5A059] via-[#E8D09E] to-transparent" />
 
             <div className="space-y-6">
-              {timelineData.map((item, idx) => (
+              {timelineData.map((item, idx) => {
+                const Icon = item.icon ?? getTimelineIcon(item.category)
+                return (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 20 }}
@@ -76,7 +79,7 @@ export default function AboutSection() {
                   className="relative pl-16"
                 >
                   <div className="absolute left-0 top-0 w-12 h-12 bg-white border-2 border-[#C5A059] rounded-xl flex items-center justify-center text-[#8C6F3D] shadow-md z-10">
-                    <item.icon className='w-5 h-5' />
+                    <Icon className='w-5 h-5' />
                   </div>
 
                   <div className="bg-white rounded-2xl p-5 border border-[#E8D09E]/30 shadow-sm hover:shadow-md transition-shadow">
@@ -89,7 +92,8 @@ export default function AboutSection() {
                     <p className="text-sm text-gray-600 leading-relaxed">{item.desc}</p>
                   </div>
                 </motion.div>
-              ))}
+                )
+              })}
             </div>
           </motion.div>
         </div>

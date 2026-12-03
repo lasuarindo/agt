@@ -2,6 +2,7 @@ import type { SupporterCategory } from '@/entities/supporters/model'
 
 // ============================================================================
 // HELPER - Accent Border per Category
+// Presentation mapping lives here; not re-exported from `@/entities/supporters`.
 // ============================================================================
 export const getSupporterAccentBorder = (category?: SupporterCategory): string => {
   const map: Record<SupporterCategory, string> = {

@@ -43,8 +43,8 @@ export interface TimelineItem {
   /** Apakah ini milestone penting (untuk styling highlight) */
   highlight?: boolean
 
-  /** Icon Lucide React */
-  icon: LucideIcon
+  /** Icon Lucide React (optional; icon mapping moved out of entity; type kept for compatibility) */
+  icon?: LucideIcon
 
   /** Kategori event untuk filtering */
   category?: TimelineCategory

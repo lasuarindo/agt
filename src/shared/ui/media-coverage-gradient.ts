@@ -1,6 +1,6 @@
 import type { CoverageCategory } from '@/entities/media-coverage/model'
 
-/** Tailwind gradient mapping, kept out of `entities`. */
+/** Tailwind gradient mapping, kept out of `entities`; not re-exported from `@/entities/media-coverage`. */
 export const getCoverageGradient = (category?: CoverageCategory): string => {
   const map: Record<CoverageCategory, string> = {
     'news': 'from-blue-500 to-blue-700',

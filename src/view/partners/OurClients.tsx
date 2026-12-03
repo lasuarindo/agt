@@ -19,14 +19,14 @@ import {
   getClientsData,
   getClientCategories,
   getClientCategoryLabel,
-  getClientGradient,
-  getClientBadgeStyle,
   filterClientsByCategory,
   getUniqueClientCategories,
   sortClientsByYear,
   type Client,
   type ClientCategory
 } from '@/entities/clients'
+import { getClientGradient } from '@/shared/ui/clients-gradient'
+import { getClientBadgeStyle } from '@/shared/ui/clients-badge'
 import AboutJoinUsCTA from '@/components/AboutJoinUs'
 import { useTranslation } from 'react-i18next'
 

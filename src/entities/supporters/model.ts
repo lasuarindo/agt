@@ -14,6 +14,8 @@ export type SupporterCategory =
   | 'custom'         // Custom category
 
 export type Contribution = {
+  /** Compatibility-only hint; rendering maps icons in `shared/ui`, not an entity rule.
+   * No lucide value is injected by entity `source`. */
   icon?: LucideIcon
   title: string
   description?: string

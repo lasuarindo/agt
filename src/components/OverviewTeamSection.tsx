@@ -3,10 +3,10 @@ import { Users, Sparkles, ArrowUpRight, User } from 'lucide-react'
 import { Link } from 'react-router'
 import { 
   getTeamData, 
-  getTeamGradient, 
   getFeaturedTeam,
   type TeamMember 
 } from '@/entities/team'
+import { getTeamGradient } from '@/shared/ui/team-gradient'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

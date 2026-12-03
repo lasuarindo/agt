@@ -3,6 +3,5 @@ export * from './source'
 export * from './repository'
 export * from './adapter'
 
-// Compatible re-exports; presentation mapping lives in `src/shared/ui`.
-export { getAwardIcon } from '@/shared/ui/award-icons'
-export { getAwardGradient, getAwardBadgeStyle } from '@/shared/ui/award-styles'
+// Presentation helpers live in `src/shared/ui`, not re-exported from `@/entities/award`:
+// `getAwardIcon` -> `@/shared/ui/award-icons`; `getAwardGradient`, `getAwardBadgeStyle` -> `@/shared/ui/award-styles`.

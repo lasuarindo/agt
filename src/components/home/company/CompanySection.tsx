@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getHighlightedMilestones } from '@/entities/timeline'
 import { Section } from '@/ui/Section'
+import { getTimelineIcon } from '@/shared/ui/timeline-icons'
 
 /** Three real milestones replace the mission/vision pair; the full story stays on /about. */
 export default function CompanySection() {
@@ -17,7 +18,7 @@ export default function CompanySection() {
     >
       <ol className="border-t border-line">
         {milestones.map((milestone) => {
-          const Icon = milestone.icon
+          const Icon = milestone.icon ?? getTimelineIcon(milestone.category)
 
           return (
             <li

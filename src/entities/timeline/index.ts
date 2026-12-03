@@ -7,9 +7,7 @@ import { timelineData } from './source'
 import type { TimelineCategory, TimelineFilter, TimelineItem, TimelineYear } from './model'
 import * as model from './model'
 
-// Presentation mapping lives in `src/shared/ui`; compatible re-exports (avoids cycle; type-only).
-export { TIMELINE_CATEGORY_LABELS } from '@/shared/ui/timeline-labels'
-export { TIMELINE_CATEGORY_COLORS } from '@/shared/ui/timeline-colors'
+// Presentation mapping lives in `src/shared/ui` (`timeline-labels`, `timeline-colors`); no re-exports here.
 
 /**
  * Back-compatible original arity at `@/entities/timeline`, bound to RAW

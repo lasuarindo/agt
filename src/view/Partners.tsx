@@ -54,9 +54,6 @@ import { MediaCoverageSimpleOverviewSection } from '@/components/OverviewMediaCo
 
 import { 
   getClientsData, 
-  getClientIcon, 
-  getClientGradient,
-  getClientBadgeStyle,
   getClientCategoryLabel,
   filterClientsByCategory,
   sortClientsByYear,

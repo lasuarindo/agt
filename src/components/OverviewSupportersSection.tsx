@@ -3,11 +3,11 @@ import { Handshake, Calendar, CheckCircle2, ExternalLink, ShieldCheck } from 'lu
 import { 
   SupportersData, 
   getSupportersData,
-  getSupporterAccentBorder, 
-  getSupporterIconStyle,
   getSupporterCategoryLabel,
   type Supporter 
 } from '@/entities/supporters'
+import { getSupporterAccentBorder } from '@/shared/ui/supporters-accent-border'
+import { getSupporterIconStyle } from '@/shared/ui/supporters-icon-style'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

@@ -1,9 +1,12 @@
 import { ArrowRight, BadgeCheck, Handshake, Newspaper, Shield, Trophy, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { getAwardIcon, getAwardsData } from '@/entities/award'
-import { getCoverageIcon, getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
-import { getSupportersData, getSupporterIcon } from '@/entities/supporters'
+import { getAwardsData } from '@/entities/award'
+import { getAwardIcon } from '@/shared/ui/award-icons'
+import { getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
+import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
+import { getSupportersData } from '@/entities/supporters'
+import { getSupporterIcon } from '@/shared/ui/supporters-icons'
 import { Section } from '@/ui/Section'
 
 function coverageYear(coverage: MediaCoverage): string {

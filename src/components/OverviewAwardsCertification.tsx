@@ -1,4 +1,5 @@
-// import { AwardsData, getAwardIcon } from '@/entities/award';
+// import { AwardsData } from '@/entities/award';
+// import { getAwardIcon } from '@/shared/ui/award-icons';
 // import { motion } from 'motion/react';
 // import { Trophy } from 'lucide-react';
 
@@ -67,10 +68,12 @@
 // }
 
 
+import { createElement } from 'react'
 import { motion } from 'motion/react'
 import { Link } from 'react-router'
 import { Trophy, Star, Award as AwardIcon, Sparkles, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { getAwardsData, getAwardIcon, type Award } from '@/entities/award'
+import { getAwardsData, type Award } from '@/entities/award'
+import { getAwardIcon } from '@/shared/ui/award-icons'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================
@@ -343,9 +346,7 @@ function HeroCardContent({ mainFeatured }: { mainFeatured: Award }) {
         {/* Icon */}
         <div className="shrink-0">
           <div className={`relative w-20 h-20 md:w-24 md:h-24 bg-linear-to-br ${mainFeatured.gradient} rounded-2xl flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500`}>
-            {mainFeatured.icon && (
-              <mainFeatured.icon className="w-10 h-10 md:w-12 md:h-12 text-white" />
-            )}
+            {createElement(mainFeatured.icon ?? getAwardIcon(mainFeatured.category), { className: 'w-10 h-10 md:w-12 md:h-12 text-white' })}
             {/* Glow Ring */}
             <div className={`absolute inset-0 bg-linear-to-br ${mainFeatured.gradient} rounded-2xl blur-xl opacity-40 group-hover:opacity-60 transition-opacity`} />
           </div>

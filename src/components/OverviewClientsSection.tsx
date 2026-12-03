@@ -9,9 +9,6 @@ import {
 import { Link } from 'react-router'
 import { 
   getClientsData, 
-  getClientIcon, 
-  getClientGradient,
-  getClientBadgeStyle,
   getClientCategoryLabel,
   filterClientsByCategory,
   sortClientsByYear,
@@ -19,8 +16,7 @@ import {
   getClientCategories,
   getClientCategoryById,
   type Client,
-  type ClientCategory,
-  getClientBgColor
+  type ClientCategory
 } from '@/entities/clients'
 import { useTranslation } from 'react-i18next'
 

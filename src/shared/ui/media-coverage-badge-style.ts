@@ -1,6 +1,6 @@
 import type { CoverageCategory } from '@/entities/media-coverage/model'
 
-/** Badge style mapping, kept out of `entities`. */
+/** Badge style mapping, kept out of `entities`; not re-exported from `@/entities/media-coverage`. */
 export const getCoverageBadgeStyle = (category?: CoverageCategory): string => {
   const map: Record<CoverageCategory, string> = {
     'news': 'bg-blue-100 text-blue-700 border-blue-200',

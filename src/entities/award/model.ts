@@ -19,10 +19,12 @@ export type Award = {
   organizer: string
   category?: AwardCategory
   description?: string
-  /** Presentation-only hint; rendering maps it in `shared/ui`, not an entity rule.
-   * Pending removal of lucide `icon` once `shared/ui` mapping fully replaces it. */
+  /** Compatibility-only hint; rendering maps it in `shared/ui`, not an entity rule.
+   * No lucide value is injected by entity `source`; consumers fall back to
+   * `getAwardIcon` in `@/shared/ui/award-icons`. */
   icon?: LucideIcon
-  /** Presentation-only hint; pending removal of `gradient`. */
+  /** Compatibility-only hint; rendering maps it in `shared/ui`, not an entity rule.
+   * Consumers fall back to `getAwardGradient` in `@/shared/ui/award-styles`. */
   gradient?: string
   url?: string
   featured?: boolean

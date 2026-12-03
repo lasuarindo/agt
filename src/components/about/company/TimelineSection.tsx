@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getTimelineData, type TimelineItem } from '@/entities/timeline'
+import { getTimelineIcon } from '@/shared/ui/timeline-icons'
 import { Section } from '@/ui/Section'
 
 function timeLabel(item: TimelineItem): string {
@@ -78,7 +79,7 @@ export default function TimelineSection() {
   }, [count])
 
   const selected = items[active]
-  const SelectedIcon = selected.icon
+  const SelectedIcon = selected.icon ?? getTimelineIcon(selected.category)
 
   return (
     <Section
@@ -99,7 +100,7 @@ export default function TimelineSection() {
             ref={railRef}
           >
             {items.map((item, index) => {
-              const Icon = item.icon
+              const Icon = item.icon ?? getTimelineIcon(item.category)
               return (
                 <button
                   key={`year-${item.year}-${item.quarter ?? ''}-${item.title}`}
@@ -157,7 +158,7 @@ export default function TimelineSection() {
               <h3 className="mb-3 border-b border-line pb-2 text-sm font-medium uppercase tracking-[0.18em] text-gold-deep tabular-nums">{year}</h3>
               <ol className="space-y-4">
                 {yearItems.map((item) => {
-                  const Icon = item.icon
+                  const Icon = item.icon ?? getTimelineIcon(item.category)
                   return (
                     <li key={`list-${item.year}-${item.quarter ?? ''}-${item.title}`} className="flex items-start gap-3">
                       <Icon aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold" />

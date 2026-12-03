@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getTimelineData } from '@/entities/timeline'
+import { getTimelineIcon } from '@/shared/ui/timeline-icons'
 
 export default function DetailedTimelineSection() {
   const { t } = useTranslation('about')
@@ -46,6 +47,7 @@ export default function DetailedTimelineSection() {
           <div className="space-y-8">
             {timeline.map((item, idx) => {
               const isLeft = idx % 2 === 0
+              const Icon = item.icon ?? getTimelineIcon(item.category)
               return (
                 <motion.div
                   key={idx}
@@ -62,7 +64,7 @@ export default function DetailedTimelineSection() {
                   } rounded-xl flex items-center justify-center ${
                     item.highlight ? 'text-[#8C6F3D]' : 'text-gray-400'
                   } shadow-md z-10 ${item.highlight ? 'scale-110' : ''}`}>
-                    <item.icon className='w-5 h-5' />
+                    <Icon className='w-5 h-5' />
                   </div>
 
                   <div className={`pl-20 md:pl-0 md:w-1/2 ${isLeft ? 'md:pr-12' : 'md:pl-12'}`}>

@@ -3,11 +3,7 @@ import { Newspaper, Star, ExternalLink, Calendar, Quote, Sparkles, ArrowRight, G
 import { 
   MediaCoverageData, 
   getMediaCoverageData,
-  getCoverageIcon, 
-  getCoverageGradient,
-  getCoverageBadgeStyle,
   getCoverageCategoryLabel,
-  getCoverageLanguageLabel,
   formatCoverageDate,
   getDisplayTitle,
   getUniqueOutlets,
@@ -15,6 +11,10 @@ import {
   type MediaCoverage,
   type CoverageLanguage
 } from '@/entities/media-coverage'
+import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
+import { getCoverageGradient } from '@/shared/ui/media-coverage-gradient'
+import { getCoverageBadgeStyle } from '@/shared/ui/media-coverage-badge-style'
+import { getCoverageLanguageLabel } from '@/shared/ui/media-coverage-language'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

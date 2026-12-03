@@ -3,8 +3,8 @@ export * from './source'
 export * from './repository'
 export * from './adapter'
 
-// Compatible re-exports; presentation mapping lives in `src/shared/ui`.
-export { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
-export { getCoverageGradient } from '@/shared/ui/media-coverage-gradient'
-export { getCoverageBadgeStyle } from '@/shared/ui/media-coverage-badge-style'
-export { getCoverageLanguageLabel } from '@/shared/ui/media-coverage-language'
+// Presentation helpers live in `src/shared/ui`, not re-exported from `@/entities/media-coverage`:
+// `getCoverageIcon` -> `@/shared/ui/media-coverage-icons`;
+// `getCoverageGradient` -> `@/shared/ui/media-coverage-gradient`;
+// `getCoverageBadgeStyle` -> `@/shared/ui/media-coverage-badge-style`;
+// `getCoverageLanguageLabel` -> `@/shared/ui/media-coverage-language`.

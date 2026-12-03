@@ -1,14 +1,3 @@
-import {
-  Server,
-  Rocket,
-  GraduationCap,
-  Shield,
-  Users,
-  Globe,
-  Lightbulb,
-  Target,
-  Award
-} from 'lucide-react'
 import { logodev } from '@/utils/image'
 import type { Supporter } from './model'
 
@@ -17,11 +6,12 @@ import type { Supporter } from './model'
 // ============================================================================
 /**
  * Raw base content (Indonesian defaults); i18n applied in `adapter.ts`.
- * Raw source keeps `logodev` (`@/utils/image`; not renamed) + `contributions`
- * with `lucide` icon values: Server, Globe, Shield, Users, GraduationCap,
- * Lightbulb, Target, Rocket, Award.
- * NOTE: `SupportersData` + raw `logodev` + `contributions` pending removal;
- * kept raw for now. Output unchanged.
+ * Pure data: no lucide values. `logodev` (`@/utils/image`; not renamed) builds
+ * `logo`; `contributions` carry no injected `icon` (`Contribution.icon` stays
+ * compatible; rendering maps icons in `src/shared/ui`, not an entity rule).
+ * `gradient`, `accentBorder`, `iconBg`, `iconColor` retained for compatible
+ * rendering. NOTE: `SupportersData` + raw `logodev` + `contributions` pending
+ * removal; kept raw for now. Output unchanged.
  */
 export const SupportersData: Supporter[] = [
   {
@@ -36,22 +26,18 @@ export const SupportersData: Supporter[] = [
     description: 'Telkom Indonesia sebagai BUMN telekomunikasi terbesar mendukung pengembangan infrastruktur teknologi dan konektivitas untuk solusi autentikasi produk kami.',
     contributions: [
       {
-        icon: Server,
         title: 'Infrastruktur Cloud',
         description: 'Penyediaan server & bandwidth'
       },
       {
-        icon: Globe,
         title: 'Jaringan Nasional',
         description: 'Konektivitas ke seluruh Indonesia'
       },
       {
-        icon: Shield,
         title: 'Keamanan Data',
         description: 'Standar keamanan enterprise-grade'
       },
       {
-        icon: Users,
         title: 'Akses Pasar',
         description: 'Jaringan 150M+ pelanggan'
       }
@@ -74,22 +60,18 @@ export const SupportersData: Supporter[] = [
     description: 'Program inkubasi dari Telkom Group yang membantu pengembangan bisnis startup kreatif Indonesia melalui mentoring, networking, dan akses pendanaan.',
     contributions: [
       {
-        icon: GraduationCap,
         title: 'Mentoring Bisnis',
         description: 'Bimbingan dari para expert'
       },
       {
-        icon: Lightbulb,
         title: 'Innovation Lab',
         description: 'Akses fasilitas R&D'
       },
       {
-        icon: Users,
         title: 'Networking',
         description: 'Koneksi ke berbagai startup kreatif'
       },
       {
-        icon: Target,
         title: 'Market Access',
         description: 'Bantuan go-to-market strategy'
       }
@@ -112,22 +94,18 @@ export const SupportersData: Supporter[] = [
     description: 'Vietnam Innovative Startup Accelerator - program akselerator internasional yang membantu ekspansi regional dan akses ke pasar Asia Tenggara.',
     contributions: [
       {
-        icon: Rocket,
         title: 'Akselerasi Bisnis',
         description: 'Program intensif 6 bulan'
       },
       {
-        icon: Globe,
         title: 'Ekspansi ASEAN',
         description: 'Akses ke 5 negara Asia Tenggara'
       },
       {
-        icon: Target,
         title: 'Investment Ready',
         description: 'Persiapan untuk funding round'
       },
       {
-        icon: Award,
         title: 'Global Exposure',
         description: 'Demo day internasional'
       }

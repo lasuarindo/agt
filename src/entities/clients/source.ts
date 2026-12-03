@@ -1,5 +1,4 @@
 import { logodev } from '@/utils/image'
-import { getClientGradient } from '@/shared/ui/clients-gradient'
 import type { Client, ClientCategoryDetail } from './model'
 
 /** Raw base content (Indonesian defaults); i18n applied in `adapter.ts`. */
@@ -78,7 +77,7 @@ export const ClientsData: Client[] = [
     since: '2019',
     description: 'Brand fashion dan apparel',
     location: '-',
-    gradient: getClientGradient('fashion')
+    gradient: 'from-pink-500 to-purple-600'
   },
   {
     id: 'sabichi',
@@ -88,7 +87,7 @@ export const ClientsData: Client[] = [
     since: '2017',
     description: 'Brand fashion dan lifestyle',
     location: '-',
-    gradient: getClientGradient('fashion')
+    gradient: 'from-pink-500 to-purple-600'
   },
   {
     id: 'moneylaundry',
@@ -98,7 +97,7 @@ export const ClientsData: Client[] = [
     since: '2017',
     description: 'Brand fashion dan apparel',
     location: '-',
-    gradient: getClientGradient('fashion')
+    gradient: 'from-pink-500 to-purple-600'
   },
 
   // ============================================================
@@ -112,7 +111,7 @@ export const ClientsData: Client[] = [
     since: '2020',
     description: 'Brand kosmetik dan perawatan diri',
     location: '-',
-    gradient: getClientGradient('beauty')
+    gradient: 'from-rose-400 to-pink-500'
   },
   {
     id: 'adeeva',
@@ -122,7 +121,7 @@ export const ClientsData: Client[] = [
     since: '2019',
     description: 'Brand skincare dan perawatan kulit',
     location: '-',
-    gradient: getClientGradient('beauty')
+    gradient: 'from-rose-400 to-pink-500'
   },
 
   // ============================================================
@@ -137,7 +136,7 @@ export const ClientsData: Client[] = [
     description: 'Perusahaan teknologi dan perangkat medis',
     location: '-',
     logo: logodev('merzaesthetics.com'),
-    gradient: getClientGradient('tech')
+    gradient: 'from-blue-500 to-indigo-600'
   },
   {
     id: 'ultherapy',
@@ -148,7 +147,7 @@ export const ClientsData: Client[] = [
     description: 'Teknologi perawatan kulit berbasis ultrasound',
     location: '-',
     logo: logodev('ultherapy.com'),
-    gradient: getClientGradient('tech')
+    gradient: 'from-blue-500 to-indigo-600'
   },
 
   // ============================================================
@@ -163,7 +162,7 @@ export const ClientsData: Client[] = [
     description: 'Perawatan kesehatan dan estetika',
     location: '-',
     logo: logodev('ultherapy.com'),
-    gradient: getClientGradient('health')
+    gradient: 'from-emerald-500 to-teal-600'
   },
 
   // ============================================================
@@ -177,7 +176,7 @@ export const ClientsData: Client[] = [
     since: '2019',
     description: 'Produk merchandise dan promosi',
     location: '-',
-    gradient: getClientGradient('merchandise')
+    gradient: 'from-yellow-500 to-amber-600'
   },
   {
     id: '234sc',
@@ -187,7 +186,7 @@ export const ClientsData: Client[] = [
     since: '2019',
     description: 'Produk merchandise dan koleksi',
     location: '-',
-    gradient: getClientGradient('merchandise')
+    gradient: 'from-yellow-500 to-amber-600'
   },
 
   // ============================================================
@@ -201,6 +200,6 @@ export const ClientsData: Client[] = [
     since: '2019',
     description: 'Brand liquid vape dan aksesoris',
     location: '-',
-    gradient: getClientGradient('vaporize')
+    gradient: 'from-violet-500 to-purple-600'
   },
 ]
