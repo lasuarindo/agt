@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getAwardsData } from '@/entities/award'
 import { getAwardIcon } from '@/shared/ui/award-icons'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about` section 07 `penghargaan` (paper). One idea: recognised by industry.

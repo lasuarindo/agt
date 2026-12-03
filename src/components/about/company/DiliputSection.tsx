@@ -2,7 +2,7 @@ import { Newspaper } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
 import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 function coverageYear(coverage: MediaCoverage): string {
   return coverage.year ?? coverage.date?.split('-')[0] ?? ''

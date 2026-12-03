@@ -1,4 +1,4 @@
-import { logodev } from '@/utils/image'
+import { logodev } from '@/shared/lib/image'
 import type { MediaCoverage } from './model'
 
 // ============================================================================
@@ -6,7 +6,7 @@ import type { MediaCoverage } from './model'
 // ============================================================================
 /**
  * Raw base content (Indonesian defaults); i18n applied in `adapter.ts`.
- * Raw source keeps `logodev` (`@/utils/image`) + `gradient`.
+ * Raw source keeps `logodev` (`@/shared/lib/image`) + `gradient`.
  * NOTE: `logodev` + `gradient` pending removal; kept raw for now.
  */
 export const MediaCoverageData: MediaCoverage[] = [

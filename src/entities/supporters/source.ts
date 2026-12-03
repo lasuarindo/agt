@@ -1,4 +1,4 @@
-import { logodev } from '@/utils/image'
+import { logodev } from '@/shared/lib/image'
 import type { Supporter } from './model'
 
 // ============================================================================
@@ -6,7 +6,7 @@ import type { Supporter } from './model'
 // ============================================================================
 /**
  * Raw base content (Indonesian defaults); i18n applied in `adapter.ts`.
- * Pure data: no lucide values. `logodev` (`@/utils/image`; not renamed) builds
+ * Pure data: no lucide values. `logodev` (`@/shared/lib/image`; not renamed) builds
  * `logo`; `contributions` carry no injected `icon` (`Contribution.icon` stays
  * compatible; rendering maps icons in `src/shared/ui`, not an entity rule).
  * `gradient`, `accentBorder`, `iconBg`, `iconColor` retained for compatible

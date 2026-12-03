@@ -2,8 +2,8 @@ import { BadgeCheck, Calendar, Shield, Star, TrendingUp, Trophy } from 'lucide-r
 import { useTranslation } from 'react-i18next'
 import { getAwardsData, sortAwardsByYear } from '@/entities/award'
 import { getAwardIcon } from '@/shared/ui/award-icons'
-import { Button } from '@/ui/Button'
-import { Section } from '@/ui/Section'
+import { Button } from '@/shared/ui/Button'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about/awards` — standalone page (not an anchor), redesigned with

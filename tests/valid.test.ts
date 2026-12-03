@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isValidLocale } from '@/utils/valid'
+import { isValidLocale } from '@/shared/lib/valid'
 
 describe('isValidLocale', () => {
   it('returns true for a valid locale', () => {

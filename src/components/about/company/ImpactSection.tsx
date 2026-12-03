@@ -1,6 +1,6 @@
 import { AlertTriangle, BadgeCheck, Building2, Calendar, Database, Shield, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * Six `about.impact` facts. Values are the figures already carried by the

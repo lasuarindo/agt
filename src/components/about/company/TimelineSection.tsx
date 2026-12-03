@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getTimelineData, type TimelineItem } from '@/entities/timeline'
 import { getTimelineIcon } from '@/shared/ui/timeline-icons'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 function timeLabel(item: TimelineItem): string {
   return item.quarter ? `${item.year} ${item.quarter}` : item.year

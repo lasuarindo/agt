@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Button } from '@/ui/Button'
+import { Button } from '@/shared/ui/Button'
 
 /** Dealt hero: statement — one calm sentence over a flat ground, facts docked at the foot. */
 export default function HeroCompany() {

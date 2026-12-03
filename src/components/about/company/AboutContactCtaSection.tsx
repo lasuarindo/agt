@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Button } from '@/ui/Button'
-import { Section } from '@/ui/Section'
+import { Button } from '@/shared/ui/Button'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about` section 08 `contact-cta` (ink). One idea: one action, consultation.

@@ -1,7 +1,7 @@
 import { Building2, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getOfficesData } from '@/entities/offices'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about` section 06 `offices` (cream). One idea: three offices, one reach.

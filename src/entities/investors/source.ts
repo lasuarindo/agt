@@ -1,5 +1,5 @@
 import type { Investor } from './model'
-import { logodev } from '@/utils/image'
+import { logodev } from '@/shared/lib/image'
 
 // ============================================================================
 // INVESTORS DATA - AuthenticGuards

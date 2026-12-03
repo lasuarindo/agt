@@ -7,7 +7,7 @@ import { getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/ent
 import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
 import { getSupportersData } from '@/entities/supporters'
 import { getSupporterIcon } from '@/shared/ui/supporters-icons'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 function coverageYear(coverage: MediaCoverage): string {
   return coverage.year ?? coverage.date?.split('-')[0] ?? ''

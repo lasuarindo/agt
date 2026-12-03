@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getHighlightedMilestones } from '@/entities/timeline'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 import { getTimelineIcon } from '@/shared/ui/timeline-icons'
 
 /** Three real milestones replace the mission/vision pair; the full story stays on /about. */

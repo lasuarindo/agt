@@ -1,6 +1,6 @@
 import { Quote } from 'lucide-react'
 import { Trans, useTranslation } from 'react-i18next'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about` section 01 `story` (paper). One idea: it began with concern.

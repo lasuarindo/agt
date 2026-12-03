@@ -1,8 +1,8 @@
 import { Briefcase, GraduationCap, Heart, Sparkles, Target, UserRound, Users, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getTeamData, getUniqueDepartments, type TeamMember } from '@/entities/team'
-import { Button } from '@/ui/Button'
-import { Section } from '@/ui/Section'
+import { Button } from '@/shared/ui/Button'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about/our-team` — standalone page (not an anchor), redesigned with

@@ -1,4 +1,4 @@
-import { isValidLocale } from '@/utils/valid'
+import { isValidLocale } from '@/shared/lib/valid'
 
 const formatCompact = (locale: string = 'en-US', maxFractionDigit: number = 1) => {
   if (! isValidLocale(locale)) {

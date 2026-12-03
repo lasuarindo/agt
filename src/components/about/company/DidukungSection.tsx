@@ -4,7 +4,7 @@ import { getInvestorsData } from '@/entities/investors'
 import { getInvestorIcon } from '@/shared/ui/investors-icons'
 import { getSupportersData } from '@/entities/supporters'
 import { getSupporterIcon } from '@/shared/ui/supporters-icons'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about` section 08 `didukung` (cream). One idea: supported by.

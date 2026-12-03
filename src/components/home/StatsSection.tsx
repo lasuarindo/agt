@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 import { Shield, Calendar, Database, AlertTriangle } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import CountUp from '@/vendor/react-countup'
-import { compactParts } from '@/utils/number'
+import { compactParts } from '@/shared/lib/number'
 
 export default function StatsSection() {
   const { t } = useTranslation('home')

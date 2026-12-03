@@ -1,7 +1,7 @@
 import { ArrowRight, Sparkles, Tag } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 export default function SolutionsSection() {
   const { t } = useTranslation('home')

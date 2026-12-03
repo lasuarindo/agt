@@ -47,7 +47,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { logodev } from '@/utils/image'
+import { logodev } from '@/shared/lib/image'
 import AboutJoinUsCTA from '@/components/AboutJoinUs'
 import { SupportersSimpleOverviewSection } from '@/components/OverviewSupportersSection'
 import { MediaCoverageSimpleOverviewSection } from '@/components/OverviewMediaCoverageSection'

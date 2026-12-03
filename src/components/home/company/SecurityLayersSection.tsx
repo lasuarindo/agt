@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /** Signature diagram: five stacked security bands with station codes, held still. */
 export default function SecurityLayersSection() {

@@ -1,4 +1,4 @@
-import { logodev } from '@/utils/image'
+import { logodev } from '@/shared/lib/image'
 import type { Client, ClientCategoryDetail } from './model'
 
 /** Raw base content (Indonesian defaults); i18n applied in `adapter.ts`. */

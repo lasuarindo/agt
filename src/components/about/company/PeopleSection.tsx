@@ -2,7 +2,7 @@ import { ArrowRight, Briefcase, GraduationCap, Users, UserRound } from 'lucide-r
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getFeaturedTeam, getTeamData, getUniqueDepartments } from '@/entities/team'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /**
  * `/about` section 05 `people` (paper). One idea: led by experts.

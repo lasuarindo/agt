@@ -1,6 +1,6 @@
 import { Eye, Globe, Heart, Lightbulb, Shield, Target, TrendingUp, Users, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Section } from '@/ui/Section'
+import { Section } from '@/shared/ui/Section'
 
 /** Six core values; keys are `about.coreValues.<key>Title` / `<key>Desc`. */
 const CORE_VALUES: { key: string; icon: LucideIcon }[] = [
