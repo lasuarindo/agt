@@ -91,21 +91,21 @@ export const formatTimelineLabel = (item: TimelineItem): string => {
 /**
  * Mendapatkan item timeline berikutnya
  */
-export const getNextTimelineItem = (source: readonly TimelineItem[], currentIndex: number): TimelineItem | null => {
+export const getNextTimelineItemIn = (source: readonly TimelineItem[], currentIndex: number): TimelineItem | null => {
   return source[currentIndex + 1] || null
 }
 
 /**
  * Mendapatkan item timeline sebelumnya
  */
-export const getPreviousTimelineItem = (source: readonly TimelineItem[], currentIndex: number): TimelineItem | null => {
+export const getPreviousTimelineItemIn = (source: readonly TimelineItem[], currentIndex: number): TimelineItem | null => {
   return source[currentIndex - 1] || null
 }
 
 /**
  * Filter timeline dengan multiple criteria
  */
-export const filterTimeline = (source: readonly TimelineItem[], filter: TimelineFilter): TimelineItem[] => {
+export const filterTimelineIn = (source: readonly TimelineItem[], filter: TimelineFilter): TimelineItem[] => {
   return source.filter(item => {
     if (filter.year && item.year !== filter.year) return false
     if (filter.category && item.category !== filter.category) return false
@@ -122,21 +122,21 @@ export const filterTimeline = (source: readonly TimelineItem[], filter: Timeline
 /**
  * Filter timeline berdasarkan tahun
  */
-export const getTimelineByYear = (source: readonly TimelineItem[], year: TimelineYear | string): TimelineItem[] => {
+export const getTimelineByYearIn = (source: readonly TimelineItem[], year: TimelineYear | string): TimelineItem[] => {
   return source.filter(item => item.year === year)
 }
 
 /**
  * Filter timeline berdasarkan kategori
  */
-export const getTimelineByCategory = (source: readonly TimelineItem[], category: TimelineCategory): TimelineItem[] => {
+export const getTimelineByCategoryIn = (source: readonly TimelineItem[], category: TimelineCategory): TimelineItem[] => {
   return source.filter(item => item.category === category)
 }
 
 /**
  * Mendapatkan daftar tahun unik dari timeline
  */
-export const getUniqueYears = (source: readonly TimelineItem[]): string[] => {
+export const getUniqueYearsIn = (source: readonly TimelineItem[]): string[] => {
   const years = new Set(source.map(item => item.year))
   return Array.from(years).sort()
 }
@@ -144,7 +144,7 @@ export const getUniqueYears = (source: readonly TimelineItem[]): string[] => {
 /**
  * Mendapatkan daftar kategori yang digunakan
  */
-export const getUsedCategories = (source: readonly TimelineItem[]): TimelineCategory[] => {
+export const getUsedCategoriesIn = (source: readonly TimelineItem[]): TimelineCategory[] => {
   const categories = new Set(
     source
       .map(item => item.category)
@@ -156,7 +156,7 @@ export const getUsedCategories = (source: readonly TimelineItem[]): TimelineCate
 /**
  * Menghitung statistik timeline
  */
-export const getTimelineStats = (source: readonly TimelineItem[]): TimelineStats => {
+export const getTimelineStatsIn = (source: readonly TimelineItem[]): TimelineStats => {
   const categoryCount = {
     milestone: 0,
     achievement: 0,
@@ -171,7 +171,7 @@ export const getTimelineStats = (source: readonly TimelineItem[]): TimelineStats
     }
   })
 
-  const years = getUniqueYears(source)
+  const years = getUniqueYearsIn(source)
 
   return {
     totalEvents: source.length,
@@ -188,7 +188,7 @@ export const getTimelineStats = (source: readonly TimelineItem[]): TimelineStats
 /**
  * Group timeline items by year
  */
-export const groupTimelineByYear = (source: readonly TimelineItem[]): Record<string, TimelineItem[]> => {
+export const groupTimelineByYearIn = (source: readonly TimelineItem[]): Record<string, TimelineItem[]> => {
   return source.reduce((acc, item) => {
     if (!acc[item.year]) {
       acc[item.year] = []
@@ -201,7 +201,7 @@ export const groupTimelineByYear = (source: readonly TimelineItem[]): Record<str
 /**
  * Group timeline items by category
  */
-export const groupTimelineByCategory = (source: readonly TimelineItem[]): Record<TimelineCategory, TimelineItem[]> => {
+export const groupTimelineByCategoryIn = (source: readonly TimelineItem[]): Record<TimelineCategory, TimelineItem[]> => {
   const grouped = {} as Record<TimelineCategory, TimelineItem[]>
 
   source.forEach(item => {

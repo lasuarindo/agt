@@ -88,7 +88,7 @@ with `screens` 1 or 2 only; no new sections inserted. `data-enter` on the hero o
 | `about-hero` | `AboutHeroSection` | eight years protecting authenticity | `about.hero`, "Since 2017", one CTA `/contact` | cream | `AG` |
 | `story` | `StorySection` | it began with concern | `about.story` p1–p3 + type-led quote | paper | `01` |
 | `conviction` | `ConvictionSection` | mission, vision, values | `about.missionVision` + `about.coreValues` 3×2 | cream | `02` |
-| `timeline` | `TimelineSection` | nine events, six highlights | `lasuarindo` format + interactivity (ADR 0011): `timeline-years`+`timeline-year__dot`, `aria-pressed`, `timeline-detail`+`timeline-detail__rows`, prev/next, one-time scroll, `aria-live`; **not** `ScrollRail`; full list grouped by year; no filters | paper | `03` |
+| `timeline` | `TimelineSection` | eight events, six highlights | `lasuarindo` format + interactivity (ADR 0011): `timeline-years`+`timeline-year__dot`, `aria-pressed`, `timeline-detail`+`timeline-detail__rows`, prev/next, one-time scroll, `aria-live`; **not** `ScrollRail`; full list grouped by year; no filters | paper | `03` |
 | `impact` | `ImpactSection` | numbers that speak | six `about.impact` facts, static, no counters | cream | `04` |
 | `people` | `PeopleSection` | led by experts | `team` 4 leadership + `overview:team`; link `/about/our-team` | paper | `05` |
 | `offices` | `OfficesSection` | three offices, one reach | `offices` + hours + maps | cream | `06` |

@@ -34,7 +34,7 @@ reveal; `prefers-reduced-motion` → instant; controls 44px + `aria-label` + key
 `ScrollRail`-style hiding. `src/ui/ScrollRail.tsx` remains the single general Tier B rail (ADR
 0008); not used for `03`; not hand-rolled per other page. Font stays 400/500. 
 
-**Data discrepancy (not hidden):** task says “nine events, six highlights”; `timelineData` has
+**Data discrepancy (not hidden):** task says “eight events, six highlights”; `timelineData` has
 **8 events / 6 highlights**. Rendered as-is; nothing invented. `getHighlightedMilestones` not
 used here (full set shown); renders all + grouped list.
 

@@ -27,7 +27,7 @@ function groupByYear(items: TimelineItem[]): [string, TimelineItem[]][] {
 }
 
 /**
- * `/about` section 03 `timeline` (paper). One idea: nine events. One h2.
+ * `/about` section 03 `timeline` (paper). One idea: eight events. One h2.
  *
  * Layout/density + interactivity mirror `lasuarindo` `AboutTimeline`
  * (`timeline-years` scrollable rail + `timeline-year__dot` + hairline,

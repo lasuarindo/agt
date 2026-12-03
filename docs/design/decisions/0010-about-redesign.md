@@ -30,7 +30,7 @@ archive (ADR 0004 pattern); `src/view/About.tsx` imports only the new
 | `AG` | `about-hero` | eight years protecting authenticity | `about.hero`, hard fact `home.hero.since` "Since 2017", one CTA `/contact` | cream |
 | `01` | `story` | it began with concern | `about.story` p1–p3 + type-led quote | paper |
 | `02` | `conviction` | mission, vision, values | `about.missionVision` rows + `about.coreValues` 3×2 | cream |
-| `03` | `timeline` | nine events, six highlights | Tier B rail `getHighlightedMilestones(t)` + full list grouped by year; no filters | paper |
+| `03` | `timeline` | eight events, six highlights | Tier B rail `getHighlightedMilestones(t)` + full list grouped by year; no filters | paper |
 | `04` | `impact` | numbers that speak | six `about.impact` facts, static fact dock, no animated counters | cream |
 | `05` | `people` | led by experts | `team` (4 leadership) + `overview:team` stats; link `/about/our-team` | paper |
 | `06` | `offices` | three offices, one reach | `offices` Jakarta/Bandung/Singapore + hours + maps | cream |
@@ -67,7 +67,7 @@ award list, stats, certifications, licensed-standards note, hero, CTA. Existing 
 ### Copy budget trade-off
 
 Service target ~34 words/screen, page ≤900 (DESIGN). `/about` is intentionally longer:
-nine events, six highlights, six impact facts, four leadership profiles, three offices with
+eight events, six highlights, six impact facts, four leadership profiles, three offices with
 hours, awards + certifications + supporters + media. Only existing `id`/`en` copy is used; no
 invented clients, quotes, figures or claims. Trade-off recorded here per task. Three structural
 i18n keys added per language, nothing else: `about.timeline.prev`, `about.timeline.next`,
