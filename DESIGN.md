@@ -1,8 +1,8 @@
 # AuthenticGuards — design contract
 
 This file is the authority for UI work on this repository. Random deals, history files and
-trend-following do not override it. Read it before editing any component under `src/ui/`,
-`src/components/home/company/` or `src/layout/`.
+trend-following do not override it. Read it before editing any component under `src/shared/ui/`,
+`src/pages/components/home/company/` or `src/app/layout/`.
 
 Decisions and their reasons live in [`docs/design/decisions/`](docs/design/decisions/).
 Machine-readable token values live in [`design.tokens.json`](design.tokens.json).
@@ -11,7 +11,7 @@ Machine-readable token values live in [`design.tokens.json`](design.tokens.json)
 
 1. Read this file and the decision records before changing UI.
 2. Do not re-deal the palette, hero, type pairing or moment — they are frozen below.
-3. Check that `design.tokens.json` still matches the `@theme` block in `src/index.css` (the table
+3. Check that `design.tokens.json` still matches the `@theme` block in `src/app/styles/index.css` (the table
    below is the human-readable form). When the local workspace exists, run
    `node .opencode/scripts/qa/check-tokens.mjs`; `.opencode/` is intentionally not committed, so a
    fresh clone compares the values manually.
@@ -36,7 +36,7 @@ Those are not "missing polish"; they are excluded by kind (`service`, site-kind 
 
 ## Tokens
 
-`src/index.css` `@theme` is the single source of truth. `design.tokens.json` mirrors it for tools
+`src/app/styles/index.css` `@theme` is the single source of truth. `design.tokens.json` mirrors it for tools
 and is verified by `check-tokens.mjs`. Do not add a third copy.
 
 | Token | Value | CSS variable | Use |
@@ -63,7 +63,7 @@ applied. New components use display 400, body 400, labels/buttons/strong 500; ne
 ## Section grammar
 
 Order is fixed. Each section is one screen tall at 1440×900 (`--h: 1`), has one `h2` first, and is
-built with `Section` from `src/ui/Section.tsx`.
+built with `Section` from `src/shared/ui/Section.tsx`.
 
 | `id` | Component | One idea | Visual | Tone |
 | --- | --- | --- | --- | --- |
@@ -97,7 +97,7 @@ with `screens` 1 or 2 only; no new sections inserted. `data-enter` on the hero o
 | `diliput` | `DiliputSection` | covered by media | `getMediaCoverageData`; `overview:media` | paper | `09` |
 | `contact-cta` | `AboutContactCtaSection` | one action: consultation | one outlined button `/contact` | ink | `10` |
 
-New components live in `src/components/about/company/`. Old `src/components/about/*` are kept on
+New components live in `src/pages/components/about/company/`. Old `src/pages/components/about/*` are kept on
 disk untouched as an archive (ADR 0004 pattern). `/about/our-team` and `/about/awards` remain
 standalone routes (not anchors), rebuilt with `Section`/`Button`, richer than the `/about`
 summaries, no filters. No photographs exist; icons stand in; photo slots are documented in `0010`.
@@ -108,9 +108,9 @@ CTA `05`. The hero repeats the motif as `AG / Sejak 2017 / Asia Pasifik` above i
 
 ## Component contracts
 
-- `Button` (`src/ui/Button.tsx`): one pair only — solid primary, outlined secondary. Minimum
+- `Button` (`src/shared/ui/Button.tsx`): one pair only — solid primary, outlined secondary. Minimum
   height 48px. Labels are verb + object; at most two hero actions.
-- `Section` (`src/ui/Section.tsx`): props `id`, `title`, `eyebrow`, `index`, `lead`, `tone`,
+- `Section` (`src/shared/ui/Section.tsx`): props `id`, `title`, `eyebrow`, `index`, `lead`, `tone`,
   `screens`. Renders `section > .wrap`, with `min-height: calc(var(--h) * 100svh)`. When `index` is
   present, the header is `boxed index + eyebrow + hairline to the right edge`; keep this exact
   composition on every section.
@@ -121,7 +121,7 @@ CTA `05`. The hero repeats the motif as `AG / Sejak 2017 / Asia Pasifik` above i
 ## Copy voice card
 
 Register: factual, calm, B2B, Indonesian-first with an English mirror. The fact sheet is the
-existing `src/i18n/locales/{id,en}/*.json` data — nothing may be invented there.
+existing `i18n/locales/{id,en}/*.json` data — nothing may be invented there.
 
 - H1: category + buyer, 2–8 words. Current: "Lindungi Merek Anda dari Pemalsuan Produk".
 - One hard fact on the first screen: "Sejak 2017".
@@ -187,10 +187,10 @@ Allowed behaviour:
 - At 768px and below the rail becomes a two-column grid with `overflow: visible`; at 390px items
   stack, so `scrollWidth == viewportWidth` still holds.
 - No scroll-linked reveal, tilt, extra zoom, new font or new figure.
-- Implement once in `src/ui/ScrollRail.tsx`; do not hand-roll a rail per page.
+- Implement once in `src/shared/ui/ScrollRail.tsx`; do not hand-roll a rail per page.
 
 A rail may make the skill gate report a carousel-like FAIL. Record one waiver per finding with ADR
-0008 as its reason; never hide the finding or waive without that reason. The policy is accepted; the rail is implemented once in `src/ui/ScrollRail.tsx`, first used on
+0008 as its reason; never hide the finding or waive without that reason. The policy is accepted; the rail is implemented once in `src/shared/ui/ScrollRail.tsx`, first used on
 `/about` timeline `03`, not Home.
 
 ## Verification
@@ -224,3 +224,4 @@ this contract would still fail it.
 - [0009 — Home content depth](docs/design/decisions/0009-home-content-depth.md)
 - [0010 — `/about` redesign](docs/design/decisions/0010-about-redesign.md)
 - [0011 — `/about` timeline + section split + density](docs/design/decisions/0011-about-timeline-and-section-split.md)
+- [0012 — structure, aliases, full-English naming](docs/design/decisions/0012-structure-aliases-full-english.md)
