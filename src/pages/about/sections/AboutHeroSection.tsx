@@ -19,7 +19,7 @@ export default function AboutHeroSection() {
       id="about-hero"
       data-enter
       aria-labelledby="about-hero-h"
-      className="u-enter flex min-h-[100svh] flex-col justify-center bg-cream text-ink"
+      className="m-enter u-enter flex min-h-[100svh] flex-col justify-center bg-cream text-ink"
     >
       <div className="wrap py-24 md:py-28">
         <div className="mb-8 flex items-center gap-3">

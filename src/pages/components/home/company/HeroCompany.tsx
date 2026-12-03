@@ -14,7 +14,7 @@ export default function HeroCompany() {
   ]
 
   return (
-    <section id="hero" data-enter aria-labelledby="hero-h" className="flex min-h-[100svh] flex-col justify-center bg-cream text-ink">
+    <section id="hero" data-enter aria-labelledby="hero-h" className="m-enter flex min-h-[100svh] flex-col justify-center bg-cream text-ink">
       <div className="wrap py-24 md:py-28">
         <p className="mb-8 inline-flex items-center gap-3 rounded-full border border-line bg-paper px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">
           <span>{t('home:hero.since')}</span>

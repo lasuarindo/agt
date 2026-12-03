@@ -85,6 +85,9 @@
     }
   }
 
+  /* Global hero entrance hook; no fade-ins tied to scroll. */
+  .m-enter { animation: u-enter 700ms ease-out both; }
+
   /* The hero enters once on load; no fade-ins tied to scroll. */
   .u-enter {
     animation: u-enter 700ms ease-out both;
