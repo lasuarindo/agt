@@ -617,9 +617,9 @@ function SecurityComplianceSection() {
     .map((cert, idx) => ({ ...cert, icon: certIcons[idx], ...certStyles[idx] }))
 
   /* [COMING SOON - BELUM ADA DI PROPOSAL 2020]
-     Sertifikasi di bawah ini belum disebutkan di proposal Authentic Guards 2020,
+     certifications di bawah ini belum disebutkan di proposal Authentic Guards 2020,
      namun merupakan standar industri yang bisa ditambahkan untuk rancangan kedepan.
-     Aktifkan ketika sertifikasi berikut sudah diperoleh:
+     Aktifkan ketika certifications berikut sudah diperoleh:
      - GDPR Compliant (untuk ekspansi ke Eropa)
      - SOC 2 Type II (audit independen keamanan data)
      - PCI DSS (jika ada pemrosesan data kartu pembayaran)
@@ -692,7 +692,7 @@ function SecurityComplianceSection() {
               </motion.div>
             ))}
 
-            {/* [COMING SOON] Placeholder untuk sertifikasi mendatang */}
+            {/* [COMING SOON] Placeholder untuk certifications mendatang */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

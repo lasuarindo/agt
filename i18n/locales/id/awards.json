@@ -1,11 +1,11 @@
 {
   "hero": {
-    "badge": "Penghargaan & Prestasi",
+    "badge": "recognition & Prestasi",
     "titlePre": "Diakui oleh",
     "titleHighlight": "Industri",
     "titlePost": "Nasional & Internasional",
-    "desc": "Perjalanan kami dalam menghadirkan inovasi autentikasi terbaik telah diakui melalui berbagai penghargaan bergengsi dari lembaga nasional dan internasional.",
-    "statAwards": "{{n}}+ Penghargaan",
+    "desc": "Perjalanan kami dalam menghadirkan inovasi autentikasi terbaik telah diakui melalui berbagai recognition bergengsi dari lembaga nasional dan internasional.",
+    "statAwards": "{{n}}+ recognition",
     "statFeatured": "{{n}} Featured",
     "statYears": "{{n}}+ Tahun"
   },
@@ -15,8 +15,8 @@
     "titleHighlight": "Berbicara",
     "subtitle": "Delapan tahun dedikasi dalam menghadirkan solusi autentikasi terbaik di Asia Pasifik.",
     "items": [
-      { "label": "Total Penghargaan", "desc": "Dari berbagai kategori" },
-      { "label": "Featured Awards", "desc": "Penghargaan unggulan" },
+      { "label": "Total recognition", "desc": "Dari berbagai kategori" },
+      { "label": "Featured Awards", "desc": "recognition unggulan" },
       { "label": "Tahun Berprestasi", "desc": "Konsistensi prestasi" },
       { "label": "Tahun Pengalaman", "desc": "Sejak didirikan" }
     ]
@@ -24,34 +24,34 @@
   "filter": {
     "all": "Semua",
     "achievement": "Pencapaian",
-    "certification": "Sertifikasi",
+    "certification": "certifications",
     "partnership": "Kemitraan",
     "innovation": "Inovasi",
     "startup": "Startup",
     "featuredOnly": "Featured Only",
-    "searchPlaceholder": "Cari penghargaan..."
+    "searchPlaceholder": "Cari recognition..."
   },
   "card": {
     "featuredAward": "Featured Award",
     "by": "oleh"
   },
   "grid": {
-    "emptyTitle": "Tidak ada penghargaan ditemukan",
+    "emptyTitle": "Tidak ada recognition ditemukan",
     "emptyDesc": "Coba ubah filter atau kata kunci pencarian Anda",
     "featured": "Featured"
   },
   "timeline": {
     "eyebrow": "Perjalanan Prestasi",
     "titlePre": "Timeline",
-    "titleHighlight": "Penghargaan",
+    "titleHighlight": "recognition",
     "subtitle": "Jejak prestasi kami dari tahun ke tahun dalam menghadirkan solusi autentikasi terbaik.",
-    "count": "{{n}} Penghargaan"
+    "count": "{{n}} recognition"
   },
   "certifications": {
-    "eyebrow": "Sertifikasi Resmi",
+    "eyebrow": "certifications Resmi",
     "titlePre": "Standar Keamanan",
     "titleHighlight": "Kelas Dunia",
-    "desc": "Kami berkomitmen pada standar keamanan dan privasi tertinggi. Semua sistem dan proses kami diaudit secara independen dan tersertifikasi oleh lembaga internasional.",
+    "desc": "Kami berkomitmen pada standar keamanan dan privasi tertinggi. Semua sistem dan proses kami diaudit secara independen dan tercertifications oleh lembaga internasional.",
     "licensedTitle": "Licensed Standards",
     "licensedDesc": "Kami memiliki lisensi resmi untuk standar internasional yang digunakan dalam sistem kami, menjamin kualitas dan interoperabilitas global.",
     "items": [

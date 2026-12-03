@@ -7,19 +7,19 @@ import { getSupporterIcon } from '@/shared/ui/supporters-icons'
 import { Section } from '@/shared/ui/Section'
 
 /**
- * `/about` section 08 `didukung` (cream). One idea: supported by.
+ * `/about` section 08 `supported-by` (cream). One idea: supported by.
  * Own section. Supporters (`getSupportersData`) + investors/backers
  * (`getInvestorsData`, `overview:investors`) + `overview:supporters`.
  * `getSupporterIcon`/`getInvestorIcon`; no images; nothing invented.
  */
-export default function DidukungSection() {
+export default function SupportedBySection() {
   const { t } = useTranslation(['overview', 'data/supporters', 'data/investors'])
   const supporters = getSupportersData(t)
   const investors = getInvestorsData(t)
 
   return (
     <Section
-      id="didukung"
+      id="supported-by"
       index="08"
       eyebrow={t('overview:supporters.eyebrow')}
       title={t('overview:supporters.title')}

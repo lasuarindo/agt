@@ -1,33 +1,23 @@
-import { ArrowRight, BadgeCheck, Handshake, Newspaper, Shield, Trophy, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BadgeCheck, Shield, Trophy, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getAwardsData } from '@/entities/award'
 import { getAwardIcon } from '@/shared/ui/award-icons'
-import { getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
-import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
-import { getSupportersData } from '@/entities/supporters'
-import { getSupporterIcon } from '@/shared/ui/supporters-icons'
 import { Section } from '@/shared/ui/Section'
-
-function coverageYear(coverage: MediaCoverage): string {
-  return coverage.year ?? coverage.date?.split('-')[0] ?? ''
-}
 
 /**
  * `/about` section 07 `recognition` (paper). One idea: recognised by industry.
- * Awards + certifications + supporters + media in one composition; real
- * `Link` to `/about/awards`. No images: relevant icons stand in for logos and
- * photographs (photo slots documented in ADR 0010; nothing invented).
+ * Awards (`getAwardsData`) + certifications (`awards.certifications`) padat in
+ * one section — not too empty; NOT split into a separate `certifications`
+ * `Section` per `07+` choice; `certifications` is a hairline sub-block. Real
+ * `Link` `/about/awards`. No images: relevant icons stand in; nothing invented.
  */
-export default function RecognitionSection() {
-  const { t } = useTranslation(['overview', 'awards', 'data/awards', 'data/supporters', 'data/media-coverage'])
+const certificationIcons: LucideIcon[] = [BadgeCheck, Shield]
 
+export default function RecognitionSection() {
+  const { t } = useTranslation(['overview', 'awards', 'data/awards'])
   const awards = getAwardsData(t)
   const certifications = t('awards:certifications.items', { returnObjects: true }) as { title: string; desc: string }[]
-  const supporters = getSupportersData(t)
-  const media = getMediaCoverageData(t)
-
-  const certificationIcons: LucideIcon[] = [BadgeCheck, Shield]
 
   return (
     <Section
@@ -39,7 +29,6 @@ export default function RecognitionSection() {
       tone="paper"
       screens={2}
     >
-      {/* Awards */}
       <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
         {awards.map((award) => {
           const Icon = award.icon ?? getAwardIcon(award.category)
@@ -61,8 +50,8 @@ export default function RecognitionSection() {
         })}
       </ul>
 
-      {/* Certifications */}
-      <div className="mt-10 md:mt-14">
+      {/* certifications (padat, hairline sub-blok) */}
+      <div className="mt-10 md:mt-12">
         <div className="mb-6 flex items-center gap-3">
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('awards:certifications.eyebrow')}</span>
           <span aria-hidden="true" className="h-px flex-1 bg-line" />
@@ -83,69 +72,9 @@ export default function RecognitionSection() {
         </ul>
       </div>
 
-      {/* Supporters + media, one quiet band */}
-      <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-2 md:gap-10">
-        <div className="min-w-0">
-          <div className="mb-4 flex items-center gap-3">
-            <Handshake aria-hidden="true" className="h-4 w-4 text-gold-deep" />
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('overview:supporters.eyebrow')}</span>
-          </div>
-          <ul className="space-y-2">
-            {supporters.map((supporter) => {
-              const Icon = getSupporterIcon(supporter.category)
-              return (
-                <li key={supporter.id} className="u-lift flex items-start gap-3 rounded-[var(--radius-card)] border border-line bg-paper p-3">
-                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-medium tracking-tight text-ink">{supporter.name}</span>
-                    <span className="mt-0.5 block text-xs font-medium uppercase tracking-[0.12em] text-gold-deep">{supporter.tagline}</span>
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-
-        <div className="min-w-0">
-          <div className="mb-4 flex items-center gap-3">
-            <Newspaper aria-hidden="true" className="h-4 w-4 text-gold-deep" />
-            <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('overview:media.eyebrow')}</span>
-          </div>
-          <ul className="space-y-2">
-            {media.map((coverage) => {
-              const Icon = coverage.icon ?? getCoverageIcon(coverage.category)
-              const title = getDisplayTitle(coverage)
-              const year = coverageYear(coverage)
-              const body = (
-                <>
-                  <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-xs font-medium uppercase tracking-[0.12em] text-muted">{coverage.outlet}{year ? ` · ${year}` : ''}</span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-ink">{title}</span>
-                  </span>
-                </>
-              )
-              return (
-                <li key={coverage.id} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-3">
-                  {coverage.url ? (
-                    <a href={coverage.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-start gap-3 hover:text-gold-deep">{body}</a>
-                  ) : (
-                    <span className="flex items-start gap-3">{body}</span>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      </div>
-
       <Link
         to="/about/awards"
-        className="u-step mt-10 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-card)] border border-line bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:border-gold hover:bg-cream md:mt-12"
+        className="u-step mt-8 inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-card)] border border-line bg-paper px-5 py-2.5 text-sm font-medium text-ink hover:border-gold hover:bg-cream md:mt-10"
       >
         <Trophy aria-hidden="true" className="h-4 w-4 text-gold-deep" />
         {t('overview:awards.ctaButton')}

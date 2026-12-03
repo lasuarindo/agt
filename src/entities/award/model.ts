@@ -5,8 +5,8 @@ import type { LucideIcon } from 'lucide-react'
 // ============================================================================
 export type AwardCategory =
   | 'startup'       // Kompetisi startup / accelerator
-  | 'certification' // Sertifikasi resmi
-  | 'achievement'   // Penghargaan prestasi
+  | 'certification' // certifications resmi
+  | 'achievement'   // recognition prestasi
   | 'partnership'   // Kemitraan strategis
   | 'innovation'    // Inovasi teknologi
   | 'recognition'   // Pengakuan industri
@@ -36,7 +36,7 @@ export type Award = {
 export const getAwardCategoryLabel = (category?: AwardCategory): string => {
   const map: Record<AwardCategory, string> = {
     startup: 'Startup',
-    certification: 'Sertifikasi',
+    certification: 'certifications',
     achievement: 'Prestasi',
     partnership: 'Kemitraan',
     innovation: 'Inovasi',

@@ -9,7 +9,7 @@ export type CoverageCategory =
   | 'podcast'           // Podcast
   | 'video'             // Video/TV
   | 'press-release'     // Press Release
-  | 'award'             // Penghargaan
+  | 'award'             // recognition
   | 'magazine'          // Majalah
   | 'other'             // Lainnya
 
@@ -56,7 +56,7 @@ export const getCoverageCategoryLabel = (category?: CoverageCategory): string =>
     'podcast': 'Podcast',
     'video': 'Video',
     'press-release': 'Press Release',
-    'award': 'Penghargaan',
+    'award': 'recognition',
     'magazine': 'Majalah',
     'other': 'Liputan'
   }

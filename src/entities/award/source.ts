@@ -54,7 +54,7 @@ export const AwardsData: Award[] = [
   //   title: 'Best Anti-Counterfeiting Innovation',
   //   organizer: 'Indonesia Technology Awards',
   //   category: 'innovation',
-  //   description: 'Penghargaan untuk inovasi terbaik dalam teknologi anti-pemalsuan produk.',
+  //   description: 'recognition untuk inovasi terbaik dalam teknologi anti-pemalsuan produk.',
   //   icon: Star,
   //   gradient: 'from-purple-500 to-purple-700',
   //   featured: false

@@ -307,7 +307,7 @@ export function SupportersMinimalOverviewSection() {
           className="text-center mb-10"
         >
           <p className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest mb-2">
-            Didukung Oleh
+            supported-by Oleh
           </p>
           <h2 className="text-2xl md:text-3xl font-extrabold text-[#1A1A1A] tracking-tight">
             Mitra Strategis

@@ -63,7 +63,7 @@ export default function MediaCoverageOverviewSection() {
           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
             Pernah{' '}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] to-[#C5A059]">
-              Diliput Media
+              media-coverage Media
             </span>
           </h2>
           <p className="text-gray-500 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
@@ -289,7 +289,7 @@ export default function MediaCoverageOverviewSection() {
               {yearsCovered}+
             </div>
             <div className="text-xs md:text-sm text-gray-600 font-medium">
-              Tahun Diliput
+              Tahun media-coverage
             </div>
           </div>
         </motion.div>

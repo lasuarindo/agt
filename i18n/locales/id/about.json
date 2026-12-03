@@ -112,13 +112,13 @@
   },
   "office": {
     "eyebrow": "Lokasi Kami",
-    "titlePre": "Kantor",
+    "titlePre": "offices",
     "titleHighlight": "Pusat",
-    "desc": "Berkantor pusat di {{city}}, {{country}}, dengan akses strategis ke seluruh Asia Pasifik.",
+    "desc": "Beroffices pusat di {{city}}, {{country}}, dengan akses strategis ke seluruh Asia Pasifik.",
     "addressLabel": "Alamat",
     "phoneLabel": "Telepon",
     "emailLabel": "Email",
-    "mapTitle": "Kantor Pusat",
+    "mapTitle": "offices Pusat",
     "mapLink": "Lihat di Google Maps",
     "hoursLabel": "Jam operasional"
   }

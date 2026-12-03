@@ -115,7 +115,7 @@ export const MediaCoverageData: MediaCoverage[] = [
     id: 'detiknews',
     outlet: 'detikNews',
     outletLogo: logodev('detik.com'),
-    title: 'AuthenticGuards Raih Penghargaan Startup Inovatif 2021',
+    title: 'AuthenticGuards Raih recognition Startup Inovatif 2021',
     year: '2021',
     category: 'award',
     language: 'id',

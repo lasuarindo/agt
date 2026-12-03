@@ -27,7 +27,7 @@ export const timelineData: TimelineItem[] = [
     year: '2017',
     quarter: 'Q3',
     title: 'Top 100 Startup Asia Pacific',
-    desc: 'Meraih penghargaan Top 100 Startup Asia Pacific di Echelon Asia Summit, membuktikan potensi dan validasi teknologi kami di kancah internasional.',
+    desc: 'Meraih recognition Top 100 Startup Asia Pacific di Echelon Asia Summit, membuktikan potensi dan validasi teknologi kami di kancah internasional.',
     highlight: true,
     category: 'achievement',
     tags: ['International', 'Award', 'Echelon']
@@ -52,7 +52,7 @@ export const timelineData: TimelineItem[] = [
     year: '2018',
     quarter: 'Q3',
     title: 'Alumni Indigo Creative Nation',
-    desc: 'Lulus dari program inkubasi Indigo Creative Nation dengan produk yang siap diluncurkan ke pasar, didukung oleh jaringan ekosistem yang kuat.',
+    desc: 'Lulus dari program inkubasi Indigo Creative Nation dengan produk yang siap diluncurkan ke pasar, supported-by oleh jaringan ekosistem yang kuat.',
     highlight: true,
     category: 'achievement',
     tags: ['Graduate', 'Telkom Group']

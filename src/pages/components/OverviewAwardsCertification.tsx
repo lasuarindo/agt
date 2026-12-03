@@ -17,14 +17,14 @@
 //         >
 //           <div className="inline-flex items-center gap-2 bg-[#FAF8F5] border border-[#E8D09E]/40 px-4 py-2 rounded-full">
 //             <Trophy className="w-4 h-4 text-[#8C6F3D]" />
-//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">Penghargaan & Sertifikasi</span>
+//             <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">recognition & certifications</span>
 //           </div>
           
 //           <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
 //             Diakui oleh <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] to-[#C5A059]">Industri</span>
 //           </h2>
 //           <p className="text-gray-500 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
-//             Berbagai penghargaan dan sertifikasi yang kami terima sebagai komitmen terhadap inovasi dan kualitas layanan.
+//             Berbagai recognition dan certifications yang kami terima sebagai komitmen terhadap inovasi dan kualitas layanan.
 //           </p>
 //         </motion.div>
 

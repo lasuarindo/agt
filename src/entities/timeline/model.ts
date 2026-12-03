@@ -9,7 +9,7 @@ import type { LucideIcon } from 'lucide-react'
  */
 export type TimelineCategory =
   | 'milestone'      // Pencapaian utama perusahaan
-  | 'achievement'    // Penghargaan & sertifikasi
+  | 'achievement'    // recognition & certifications
   | 'partnership'    // Kemitraan strategis
   | 'expansion'      // Ekspansi produk/pasar
   | 'technology'     // Peluncuran teknologi baru

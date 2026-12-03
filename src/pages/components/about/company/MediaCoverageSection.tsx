@@ -9,18 +9,18 @@ function coverageYear(coverage: MediaCoverage): string {
 }
 
 /**
- * `/about` section 09 `diliput` (paper). One idea: covered by media. Own
+ * `/about` section 09 `media-coverage` (paper). One idea: covered by media. Own
  * section. `getMediaCoverageData` + `overview:media`. Relevant icon stands in
  * for outlet logo; `outletLogo` slot documented; no images rendered; nothing
  * invented. `coverage.url` external link when present; 44px; keyboard.
  */
-export default function DiliputSection() {
+export default function MediaCoverageSection() {
   const { t } = useTranslation(['overview', 'data/media-coverage'])
   const media = getMediaCoverageData(t)
 
   return (
     <Section
-      id="diliput"
+      id="media-coverage"
       index="09"
       eyebrow={t('overview:media.eyebrow')}
       title={t('overview:media.title')}

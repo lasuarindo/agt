@@ -333,7 +333,7 @@ function OfficeSelectSection({
 }
 
 // ============================================================================
-// OFFICE CONTACT CARDS - Dinamis berdasarkan kantor terpilih
+// OFFICE CONTACT CARDS - Dinamis berdasarkan offices terpilih
 // ============================================================================
 function OfficeSelectedContactSection({ activeOffice }: { activeOffice: OfficeProps }) {
   const { t } = useTranslation('contact')
@@ -886,7 +886,7 @@ function OfficeSelectedDetailSection({ activeOffice }: { activeOffice: OfficePro
                   </p>
                 </div>
                 <a
-                  href={`mailto:${activeOffice.email}?subject=Permintaan%20Kunjungan%20Kantor%20${activeOffice.city}`}
+                  href={`mailto:${activeOffice.email}?subject=Permintaan%20Kunjungan%20offices%20${activeOffice.city}`}
                   className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold hover:bg-[#E8D09E] transition-all duration-300 whitespace-nowrap"
                 >
                   <span>{t('detail.visitCta')}</span>
@@ -902,7 +902,7 @@ function OfficeSelectedDetailSection({ activeOffice }: { activeOffice: OfficePro
 }
 
 // ============================================================================
-// SOCIAL MEDIA SECTION - Dinamis per kantor
+// SOCIAL MEDIA SECTION - Dinamis per offices
 // ============================================================================
 function OfficeSelectedSocialSection({ activeOffice }: { activeOffice: OfficeProps }) {
   const { t } = useTranslation('contact')
