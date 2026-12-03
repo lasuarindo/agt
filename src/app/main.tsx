@@ -2,9 +2,9 @@ import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router'
 import { ShieldCheck } from 'lucide-react'
-import { router } from '@/router/routes'
+import { router } from '@/app/router/routes'
 import '@i18n'
-import './index.css'
+import './styles/index.css'
 // import App from './App.tsx'
 
 function InitialLoading() {

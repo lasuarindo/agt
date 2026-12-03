@@ -1,9 +1,9 @@
 import { Suspense } from 'react';
 import { ScrollRestoration, Outlet, useLocation } from 'react-router';
-import HeaderMain from '@/layout/Header';
-import FooterMain from '@/layout/Footer';
-import RouteLoading from '@/layout/RouteLoading';
-import AboutJoinUsCTA from '@/components/AboutJoinUs';
+import HeaderMain from '@/app/layout/Header';
+import FooterMain from '@/app/layout/Footer';
+import RouteLoading from '@/app/layout/RouteLoading';
+import AboutJoinUsCTA from '@/pages/components/AboutJoinUs';
 
 
 

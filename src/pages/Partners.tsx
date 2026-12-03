@@ -48,9 +48,9 @@ import {
 import { useTranslation } from 'react-i18next'
 
 import { logodev } from '@/shared/lib/image'
-import AboutJoinUsCTA from '@/components/AboutJoinUs'
-import { SupportersSimpleOverviewSection } from '@/components/OverviewSupportersSection'
-import { MediaCoverageSimpleOverviewSection } from '@/components/OverviewMediaCoverageSection'
+import AboutJoinUsCTA from '@/pages/components/AboutJoinUs'
+import { SupportersSimpleOverviewSection } from '@/pages/components/OverviewSupportersSection'
+import { MediaCoverageSimpleOverviewSection } from '@/pages/components/OverviewMediaCoverageSection'
 
 import { 
   getClientsData, 

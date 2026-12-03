@@ -45,9 +45,15 @@ import {
   ChartColumn,
   Code2,
   Boxes,
-  Compass
+  Bell,
+  Compass,
+  Shirt,
+  Scissors,
+  Palette,
+  Droplet,
+  Wind
 } from 'lucide-react'
-import AboutJoinUsCTA from '@/components/AboutJoinUs'
+import AboutJoinUsCTA from '@/pages/components/AboutJoinUs'
 
 type ServiceData = any
 
@@ -55,7 +61,7 @@ type ServiceData = any
 // HERO SECTION
 // ============================================================================
 function HeroDetailSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { hero } = data
 
   return (
@@ -79,7 +85,7 @@ function HeroDetailSection({ data }: { data: ServiceData }) {
           className="inline-flex items-center gap-3 bg-white/80 backdrop-blur-md border border-[#C5A059]/40 px-5 py-2.5 rounded-full shadow-sm mb-8"
         >
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-[#C5A059]" />
+            <Shirt className="w-4 h-4 text-[#C5A059]" />
             <span className="text-xs font-bold text-[#C5A059] uppercase tracking-widest">{hero.badge}</span>
           </div>
           <span className="w-px h-4 bg-[#C5A059]/30" />
@@ -96,7 +102,6 @@ function HeroDetailSection({ data }: { data: ServiceData }) {
           <p className="text-xl text-[#8C6F3D] font-semibold">{hero.subtitle}</p>
         </motion.div>
 
-        {/* Headline */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -104,9 +109,9 @@ function HeroDetailSection({ data }: { data: ServiceData }) {
           className="space-y-6 mb-8"
         >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#1A1A1A] leading-[1.1] tracking-tight">
-            {hero.title.split(' ')[0]}{' '}
+            {hero.title.split(' ').slice(0, 2).join(' ')}{' '}
             <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] via-[#C5A059] to-[#8C6F3D]">
-              {hero.title.split(' ').slice(1).join(' ')}
+              {hero.title.split(' ').slice(2).join(' ')}
             </span>
           </h1>
 
@@ -137,7 +142,6 @@ function HeroDetailSection({ data }: { data: ServiceData }) {
           </Link>
         </motion.div>
 
-        {/* Inline Stats */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -159,7 +163,7 @@ function HeroDetailSection({ data }: { data: ServiceData }) {
 // OVERVIEW SECTION
 // ============================================================================
 function OverviewSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { overview, color } = data
 
   return (
@@ -219,17 +223,17 @@ function OverviewSection({ data }: { data: ServiceData }) {
 // FEATURES SECTION
 // ============================================================================
 function FeaturesSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { features, color } = data
 
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ReactNode> = {
-      Sparkles: <Sparkles className="w-6 h-6" />,
+      Shirt: <Shirt className="w-6 h-6" />,
+      Droplet: <Droplet className="w-6 h-6" />,
       QrCode: <QrCode className="w-6 h-6" />,
-      ShieldAlert: <ShieldAlert className="w-6 h-6" />,
-      Database: <Database className="w-6 h-6" />
+      Palette: <Palette className="w-6 h-6" />
     }
-    return icons[iconName] || <Sparkles className="w-6 h-6" />
+    return icons[iconName] || <Shirt className="w-6 h-6" />
   }
 
   return (
@@ -294,7 +298,7 @@ function FeaturesSection({ data }: { data: ServiceData }) {
 // SPECIFICATIONS SECTION
 // ============================================================================
 function SpecificationsSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { specifications, color } = data
 
   return (
@@ -339,7 +343,7 @@ function SpecificationsSection({ data }: { data: ServiceData }) {
 // IMPLEMENTATION FLOW SECTION
 // ============================================================================
 function ImplementationSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { implementation, color } = data
 
   const getIcon = (iconName: string) => {
@@ -347,7 +351,7 @@ function ImplementationSection({ data }: { data: ServiceData }) {
       Handshake: <Handshake className="w-6 h-6" />,
       Lightbulb: <Lightbulb className="w-6 h-6" />,
       Hash: <Hash className="w-6 h-6" />,
-      Sparkles: <Sparkles className="w-6 h-6" />,
+      Shirt: <Shirt className="w-6 h-6" />,
       FileCheck: <FileCheck className="w-6 h-6" />,
       Package: <Package className="w-6 h-6" />
     }
@@ -415,17 +419,17 @@ function ImplementationSection({ data }: { data: ServiceData }) {
 // USE CASES / INDUSTRIES SECTION
 // ============================================================================
 function UseCasesSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { useCases, color } = data
 
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ReactNode> = {
       Award: <Award className="w-6 h-6" />,
-      Shield: <Shield className="w-6 h-6" />,
-      Package: <Package className="w-6 h-6" />,
-      Tag: <Tag className="w-6 h-6" />
+      Shirt: <Shirt className="w-6 h-6" />,
+      Tag: <Tag className="w-6 h-6" />,
+      Scissors: <Scissors className="w-6 h-6" />
     }
-    return icons[iconName] || <Package className="w-6 h-6" />
+    return icons[iconName] || <Shirt className="w-6 h-6" />
   }
 
   return (
@@ -490,7 +494,7 @@ function UseCasesSection({ data }: { data: ServiceData }) {
 // BENEFITS SECTION
 // ============================================================================
 function BenefitsSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { benefits, color } = data
 
   const getIcon = (iconName: string) => {
@@ -548,11 +552,11 @@ function BenefitsSection({ data }: { data: ServiceData }) {
 // GALLERY SECTION
 // ============================================================================
 function GallerySection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { gallery, color } = data
   const placeholders = [
     <Tags className="w-12 h-12 opacity-60" />,
-    <Package className="w-12 h-12 opacity-60" />,
+    <Shirt className="w-12 h-12 opacity-60" />,
     <Smartphone className="w-12 h-12 opacity-60" />,
     <ChartColumn className="w-12 h-12 opacity-60" />
   ]
@@ -585,7 +589,7 @@ function GallerySection({ data }: { data: ServiceData }) {
               transition={{ duration: 0.5, delay: idx * 0.08 }}
               className="group relative aspect-square bg-linear-to-br from-[#FAF8F5] to-white rounded-2xl border-2 border-dashed border-[#E8D09E]/40 hover:border-[#C5A059]/60 flex flex-col items-center justify-center p-6 transition-all duration-300 hover:shadow-md"
             >
-              <div className="text-6xl mb-3">{placeholders[idx % placeholders.length]}</div>
+              <div className="text-6xl mb-3 opacity-60">{placeholders[idx % placeholders.length]}</div>
               <h4 className="font-bold text-[#1A1A1A] text-center mb-1">{item.title}</h4>
               <p className="text-xs text-gray-500 text-center">{item.description}</p>
               <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -616,14 +620,14 @@ function GallerySection({ data }: { data: ServiceData }) {
 // PRICING SECTION
 // ============================================================================
 function PricingSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { pricing, color } = data
 
   return (
     <section className="py-16 md:py-24 bg-[#FAF8F5] relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
-      
+
       <div className="relative max-w-7xl mx-auto px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -641,7 +645,7 @@ function PricingSection({ data }: { data: ServiceData }) {
             {pricing.description}
           </p>
         </motion.div>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
           {pricing.packages.map((pkg: any, idx: number) => (
             <motion.div
@@ -661,21 +665,21 @@ function PricingSection({ data }: { data: ServiceData }) {
                   ⭐ {pkg.highlight}
                 </div>
               )}
-              
+
               <div className={`p-8 pb-6 ${pkg.popular ? 'bg-linear-to-br from-[#1A1A1A] to-[#2a2a2a] text-white' : 'bg-white'}`}>
                 {!pkg.popular && pkg.highlight && (
                   <span className="inline-block text-xs font-bold text-[#8C6F3D] bg-[#E8D09E]/20 px-3 py-1 rounded-full mb-3">
                     {pkg.highlight}
                   </span>
                 )}
-                
+
                 <h3 className={`text-2xl font-bold mb-2 ${pkg.popular ? 'text-white' : 'text-[#1A1A1A]'}`}>
                   {pkg.name}
                 </h3>
                 <p className={`text-sm mb-6 ${pkg.popular ? 'text-gray-300' : 'text-gray-500'}`}>
                   {pkg.description}
                 </p>
-                
+
                 <div className="mb-6">
                   <div>
                     <p className={`text-4xl font-extrabold ${pkg.popular ? 'text-[#E8D09E]' : 'text-[#1A1A1A]'}`}>
@@ -686,7 +690,7 @@ function PricingSection({ data }: { data: ServiceData }) {
                     </p>
                   </div>
                 </div>
-                
+
                 <Link
                   to="/contact"
                   className={`w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold transition-all duration-300 ${
@@ -699,7 +703,7 @@ function PricingSection({ data }: { data: ServiceData }) {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
-              
+
               <div className="p-8 pt-6">
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">
                   {t('ui.whatYouGet')}
@@ -722,7 +726,7 @@ function PricingSection({ data }: { data: ServiceData }) {
             </motion.div>
           ))}
         </div>
-        
+
         {pricing.addons && pricing.addons.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -735,7 +739,7 @@ function PricingSection({ data }: { data: ServiceData }) {
                 <h3 className="text-2xl font-bold text-[#1A1A1A] mb-2">{t('ui.addonsTitle')}</h3>
                 <p className="text-gray-500">{t('ui.addonsSubtitle')}</p>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {pricing.addons.map((addon: any, idx: number) => (
                   <div
@@ -743,7 +747,8 @@ function PricingSection({ data }: { data: ServiceData }) {
                     className="flex items-start gap-4 p-4 bg-[#FAF8F5] rounded-2xl hover:bg-[#E8D09E]/10 transition-colors"
                   >
                     <div className={`w-12 h-12 ${color.bg} ${color.text} rounded-xl flex items-center justify-center shrink-0`}>
-                      {addon.icon === 'Sparkles' && <Sparkles className="w-6 h-6" />}
+                      {addon.icon === 'Palette' && <Palette className="w-6 h-6" />}
+                      {addon.icon === 'Shirt' && <Shirt className="w-6 h-6" />}
                       {addon.icon === 'Smartphone' && <Smartphone className="w-6 h-6" />}
                       {addon.icon === 'Code2' && <Code2 className="w-6 h-6" />}
                     </div>
@@ -758,7 +763,7 @@ function PricingSection({ data }: { data: ServiceData }) {
             </div>
           </motion.div>
         )}
-        
+
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -778,13 +783,13 @@ function PricingSection({ data }: { data: ServiceData }) {
 // CUSTOM SOLUTION SECTION
 // ============================================================================
 function CustomSolutionSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { customSolution, color } = data
 
   const getIcon = (iconName: string) => {
     const icons: Record<string, React.ReactNode> = {
       Target: <Target className="w-6 h-6" />,
-      Palette: <Sparkles className="w-6 h-6" />,
+      Palette: <Palette className="w-6 h-6" />,
       Boxes: <Boxes className="w-6 h-6" />,
       Globe: <Globe className="w-6 h-6" />
     }
@@ -795,7 +800,7 @@ function CustomSolutionSection({ data }: { data: ServiceData }) {
     <section className="py-16 md:py-24 bg-white relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
-      
+
       <div className="relative max-w-7xl mx-auto px-4 md:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div
@@ -822,7 +827,7 @@ function CustomSolutionSection({ data }: { data: ServiceData }) {
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                   className="flex gap-3 p-4 bg-[#FAF8F5] rounded-2xl border border-gray-100 hover:border-[#E8D09E]/40 transition-all"
@@ -855,7 +860,7 @@ function CustomSolutionSection({ data }: { data: ServiceData }) {
           >
             <div className="bg-linear-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden">
               <div className="absolute top-0 right-0 w-48 h-48 bg-[#C5A059]/10 rounded-full blur-3xl" />
-              
+
               <div className="relative z-10">
                 <div className="flex items-center gap-2 mb-6">
                   <div className="w-2 h-2 bg-[#C5A059] rounded-full animate-pulse" />
@@ -914,7 +919,7 @@ function CustomSolutionSection({ data }: { data: ServiceData }) {
 // FAQ SECTION
 // ============================================================================
 function FAQDetailSection({ data }: { data: ServiceData }) {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const { faq, color } = data
   const [openIndex, setOpenIndex] = React.useState<number | null>(0)
 
@@ -980,14 +985,14 @@ function FAQDetailSection({ data }: { data: ServiceData }) {
 // RELATED SERVICES SECTION
 // ============================================================================
 function RelatedServicesSection() {
-  const { t } = useTranslation('hologram')
+  const { t } = useTranslation('tafeta')
   const relatedServices = [
     {
-      id: 'tafeta',
-      icon: <Tag className="w-6 h-6" />,
-      title: 'Label Tafeta dengan QR',
-      subtitle: 'Fashion Solution',
-      desc: 'Label tafeta berkualitas tinggi dengan kode QR terintegrasi untuk industri fashion dan tekstil.',
+      id: 'hologram',
+      icon: <Sparkles className="w-6 h-6" />,
+      title: 'Hologram dengan QR',
+      subtitle: 'Premium Security',
+      desc: 'Kombinasi hologram premium dengan kode QR untuk lapisan keamanan ganda.',
       gradient: 'from-[#8C6F3D]/10 to-[#E8D09E]/5',
       iconBg: 'bg-[#E8D09E]/30',
       iconColor: 'text-[#8C6F3D]',
@@ -1141,8 +1146,8 @@ function RelatedServicesSection() {
 // ============================================================================
 // MAIN PAGE
 // ============================================================================
-export default function ServiceHologramDetailPage() {
-  const { t } = useTranslation('hologram')
+export default function ServiceTafetaDetailPage() {
+  const { t } = useTranslation('tafeta')
   const data = t('data', { returnObjects: true })
 
   return (
@@ -1152,7 +1157,7 @@ export default function ServiceHologramDetailPage() {
       <FeaturesSection data={data} />
       <SpecificationsSection data={data} />
       <ImplementationSection data={data} />
-      <UseCasesSection data={data} />
+          <UseCasesSection data={data} />
       <BenefitsSection data={data} />
       <GallerySection data={data} />
       <PricingSection data={data} />

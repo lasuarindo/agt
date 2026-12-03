@@ -27,7 +27,7 @@ import {
 } from '@/entities/clients'
 import { getClientGradient } from '@/shared/ui/clients-gradient'
 import { getClientBadgeStyle } from '@/shared/ui/clients-badge'
-import AboutJoinUsCTA from '@/components/AboutJoinUs'
+import AboutJoinUsCTA from '@/pages/components/AboutJoinUs'
 import { useTranslation } from 'react-i18next'
 
 const fadeInUp = {

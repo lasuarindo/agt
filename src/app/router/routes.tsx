@@ -1,12 +1,12 @@
 import { createBrowserRouter } from 'react-router'
-import LayoutMain from '@/layout/Layout'
-import ErrorPage from '@/view/ErrorPage'
+import LayoutMain from '@/app/layout/Layout'
+import ErrorPage from '@/pages/ErrorPage'
 
 import { 
   HomePage, AboutPage, ServicesPage, TechnologyPage, PartnersPage, ContactPage,
   FAQPage, PrivacyPolicyPage, TermsPage, OurTeamPage, OurClientsPage, AwardsPage,
   ServiceHologramDetailPage, ServiceTafetaDetailPage, NotFoundPage
-} from '@/router/pages'
+} from '@/app/router/pages'
 
 export const router = createBrowserRouter([ 
   {
