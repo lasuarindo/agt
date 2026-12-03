@@ -18,7 +18,7 @@ import {
   FileBadge
 } from 'lucide-react'
 import appLogo from "/favicon.ico"
-import { getHQOffice } from '@/data/offices'
+import { getHQOffice } from '@/entities/offices'
 import { useTranslation } from 'react-i18next'
 
 

@@ -14,7 +14,7 @@ import {
   sortCoverageByDate,
   type MediaCoverage,
   type CoverageLanguage
-} from '@/data/media-coverage'
+} from '@/entities/media-coverage'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

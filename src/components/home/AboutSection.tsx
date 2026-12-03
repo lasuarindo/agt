@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { Eye, Target } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getHighlightedMilestones } from '@/data/timeline'
+import { getHighlightedMilestones } from '@/entities/timeline'
 
 export default function AboutSection() {
   const { t } = useTranslation('home')

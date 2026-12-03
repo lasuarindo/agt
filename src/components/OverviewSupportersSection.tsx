@@ -7,7 +7,7 @@ import {
   getSupporterIconStyle,
   getSupporterCategoryLabel,
   type Supporter 
-} from '@/data/supporters'
+} from '@/entities/supporters'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

@@ -3,7 +3,7 @@ import {
   Lightbulb, Users, Globe, Award, Trophy, BadgeCheck, Rocket, Zap, Handshake
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getTimelineData } from '@/data/timeline'
+import { getTimelineData } from '@/entities/timeline'
 
 export default function DetailedTimelineSection() {
   const { t } = useTranslation('about')

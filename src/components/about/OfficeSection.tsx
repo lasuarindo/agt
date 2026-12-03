@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { MapPin, Phone, Mail, Clock, ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getHQOffice } from '@/data/offices'
+import { getHQOffice } from '@/entities/offices'
 
 export default function OfficeSection() {
   const { t } = useTranslation('about')

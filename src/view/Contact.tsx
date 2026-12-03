@@ -37,7 +37,7 @@ import {
   getSocialColor,
   type OfficeProps,
   type SocialMedia
-} from '@/data/offices'
+} from '@/entities/offices'
 
 // ============================================================================
 // HELPERS

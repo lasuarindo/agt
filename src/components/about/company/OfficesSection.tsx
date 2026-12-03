@@ -1,6 +1,6 @@
 import { Building2, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getOfficesData } from '@/data/offices'
+import { getOfficesData } from '@/entities/offices'
 import { Section } from '@/ui/Section'
 
 /**

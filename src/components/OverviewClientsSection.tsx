@@ -21,7 +21,7 @@ import {
   type Client,
   type ClientCategory,
   getClientBgColor
-} from '@/data/clients'
+} from '@/entities/clients'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

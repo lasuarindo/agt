@@ -6,7 +6,7 @@ import {
   getTeamGradient, 
   getFeaturedTeam,
   type TeamMember 
-} from '@/data/team'
+} from '@/entities/team'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

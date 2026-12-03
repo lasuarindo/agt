@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { getClientsData, type Client } from '@/data/clients'
+import { getClientsData, type Client } from '@/entities/clients'
 import { Section } from '@/ui/Section'
 
 const MAX_CLIENTS = 8

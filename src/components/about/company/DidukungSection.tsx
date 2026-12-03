@@ -1,7 +1,7 @@
 import { Handshake } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getInvestorIcon, getInvestorsData } from '@/data/investors'
-import { getSupporterIcon, getSupportersData } from '@/data/supporters'
+import { getInvestorIcon, getInvestorsData } from '@/entities/investors'
+import { getSupporterIcon, getSupportersData } from '@/entities/supporters'
 import { Section } from '@/ui/Section'
 
 /**

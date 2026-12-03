@@ -65,7 +65,7 @@ import {
   getClientCategoryById,
   type Client,
   type ClientCategory
-} from '@/data/clients'
+} from '@/entities/clients'
 
 // ============================================================================
 // HERO PARTNER SECTION

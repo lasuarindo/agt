@@ -1,7 +1,7 @@
 import { ArrowRight, BadgeCheck, Shield, Trophy, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { getAwardIcon, getAwardsData } from '@/data/award'
+import { getAwardIcon, getAwardsData } from '@/entities/award'
 import { Section } from '@/ui/Section'
 
 /**

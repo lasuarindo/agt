@@ -1,4 +1,4 @@
-// import { AwardsData, getAwardIcon } from '@/data/award';
+// import { AwardsData, getAwardIcon } from '@/entities/award';
 // import { motion } from 'motion/react';
 // import { Trophy } from 'lucide-react';
 
@@ -70,7 +70,7 @@
 import { motion } from 'motion/react'
 import { Link } from 'react-router'
 import { Trophy, Star, Award as AwardIcon, Sparkles, ArrowRight, ArrowUpRight } from 'lucide-react'
-import { getAwardsData, getAwardIcon, type Award } from '@/data/award'
+import { getAwardsData, getAwardIcon, type Award } from '@/entities/award'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

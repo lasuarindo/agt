@@ -6,7 +6,7 @@ import {
   getInvestorGradient, 
   getInvestorTypeLabel,
   type Investor 
-} from '@/data/investors'
+} from '@/entities/investors'
 import { useTranslation } from 'react-i18next'
 
 // ============================================================================

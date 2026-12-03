@@ -10,7 +10,7 @@ import {
   RefreshCw, MessageCircle, ChevronRight, Sparkles, BookOpen,
   HelpCircle, X, Fingerprint, MapPin as MapPinIcon
 } from 'lucide-react'
-import { getHQOffice } from '@/data/offices' 
+import { getHQOffice } from '@/entities/offices' 
 
 // ============================================================================
 // DATA BUILDER - Locale JSON + inject dynamic office contacts

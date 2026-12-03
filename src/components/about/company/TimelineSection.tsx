@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getTimelineData, type TimelineItem } from '@/data/timeline'
+import { getTimelineData, type TimelineItem } from '@/entities/timeline'
 import { Section } from '@/ui/Section'
 
 function timeLabel(item: TimelineItem): string {

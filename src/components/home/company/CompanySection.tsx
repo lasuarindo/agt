@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { getHighlightedMilestones } from '@/data/timeline'
+import { getHighlightedMilestones } from '@/entities/timeline'
 import { Section } from '@/ui/Section'
 
 /** Three real milestones replace the mission/vision pair; the full story stays on /about. */

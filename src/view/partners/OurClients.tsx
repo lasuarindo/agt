@@ -26,7 +26,7 @@ import {
   sortClientsByYear,
   type Client,
   type ClientCategory
-} from '@/data/clients'
+} from '@/entities/clients'
 import AboutJoinUsCTA from '@/components/AboutJoinUs'
 import { useTranslation } from 'react-i18next'
 
