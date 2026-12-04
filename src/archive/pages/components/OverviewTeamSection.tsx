@@ -49,7 +49,7 @@ export function TeamOverviewSection() {
         {/* Team Grid - Visual Cards */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12">
           {featuredTeam.map((member, idx) => {
-            const gradient = member.gradient || getTeamGradient(member.category)
+            const gradient = getTeamGradient(member.category)
 
             return (
               <motion.div

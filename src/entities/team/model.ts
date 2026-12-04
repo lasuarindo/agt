@@ -22,8 +22,6 @@ export type TeamMember = {
   department?: string
   category?: TeamRole
   initial: string
-  /** Presentation-only hint; rendering maps it in `shared/ui`, not an entity rule. */
-  gradient?: string
   photo?: string
   bio: string
   experience?: string

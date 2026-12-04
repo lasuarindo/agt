@@ -9,7 +9,6 @@ export const TeamData: TeamMember[] = [
     department: 'Executive',
     category: 'c-level',
     initial: 'RO',
-    gradient: 'from-[#C5A059] to-[#8C6F3D]',
     bio: 'Visioner dengan 17+ tahun pengalaman di e-commerce, pengembangan bisnis digital, dan desain interaksi. Memiliki berbagai lini bisnis dari fashion, properti, hingga digital marketing dengan basis klien yang kuat di Indonesia.',
     experience: '17+ tahun di entrepreneur & digital business',
     education: 'Manajemen Komunikasi & Bisnis',
@@ -25,7 +24,7 @@ export const TeamData: TeamMember[] = [
     department: 'Technology',
     category: 'c-level',
     initial: 'RB',
-    gradient: 'from-[#C5A059] to-[#8C6F3D]',
+
     bio: 'Berpengalaman hidup di dua benua dengan pola pikir bisnis out of the box. 12+ tahun membangun software house dengan keahlian mendalam di teknologi dan manajerial perusahaan.',
     experience: '12+ tahun di software development & management',
     education: 'Web Design & Multimedia',
@@ -41,7 +40,7 @@ export const TeamData: TeamMember[] = [
     department: 'Marketing & Communication',
     category: 'c-level',
     initial: 'TP',
-    gradient: 'from-[#C5A059] to-[#8C6F3D]',
+
     bio: 'Latar belakang pendidikan internasional (Indonesia, Singapura, Inggris). 15+ tahun di manajemen komunikasi properti dan pemasaran untuk perusahaan multinasional seperti Plaza Indonesia Realty, Grup Bakrie, Grup Lippo, dan Colliers International.',
     experience: '15+ tahun di corporate communication & property marketing',
     education: 'International Education (ID, SG, UK)',
@@ -57,7 +56,7 @@ export const TeamData: TeamMember[] = [
     department: 'Operations & Finance',
     category: 'c-level',
     initial: 'FR',
-    gradient: 'from-[#C5A059] to-[#8C6F3D]',
+
     bio: '7 tahun pengalaman di perbankan dalam manajemen pengembangan program dan portofolio cabang. Fokus pada cashflow, perencanaan bisnis, dan pengelolaan operasional bisnis di industri olahraga sepak bola.',
     experience: '7+ tahun di banking & business operations',
     education: 'Ilmu Ekonomi & Manajemen',
