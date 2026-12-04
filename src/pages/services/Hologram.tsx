@@ -47,7 +47,6 @@ import {
   Boxes,
   Compass
 } from 'lucide-react'
-import AboutJoinUsCTA from '@/pages/components/AboutJoinUs'
 
 type ServiceData = any
 

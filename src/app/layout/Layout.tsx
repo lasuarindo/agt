@@ -3,7 +3,6 @@ import { ScrollRestoration, Outlet, useLocation } from 'react-router';
 import HeaderMain from '@/app/layout/Header';
 import FooterMain from '@/app/layout/Footer';
 import RouteLoading from '@/app/layout/RouteLoading';
-import AboutJoinUsCTA from '@/pages/components/AboutJoinUs';
 
 
 

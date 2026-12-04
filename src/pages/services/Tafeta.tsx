@@ -53,7 +53,6 @@ import {
   Droplet,
   Wind
 } from 'lucide-react'
-import AboutJoinUsCTA from '@/pages/components/AboutJoinUs'
 
 type ServiceData = any
 
