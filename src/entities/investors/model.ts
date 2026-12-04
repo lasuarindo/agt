@@ -17,7 +17,6 @@ export type Investor = {
   name: string
   tagline: string
   initial: string
-  gradient: string
   logo?: string
   icon?: LucideIcon
   type?: InvestorType

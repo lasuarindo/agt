@@ -21,12 +21,12 @@ export const getInvestorTypeLabel = (type?: InvestorType, t?: TFunction): string
 }
 
 // ============================================================================
-// I18N HELPERS - Translate display fields (keeps structure/logos/gradients)
+// I18N HELPERS - Translate display fields (keeps structure/logos)
 // ============================================================================
 
 /**
  * Translate display fields of every investor (tagline, description).
- * `name`, `initial`, `gradient`, `logo`, `type`, `since` stay as-is.
+ * `name`, `initial`, `logo`, `type`, `since` stay as-is.
  * `@i18n` `data/investors:items.${id}`, `defaultValue`.
  */
 export const getInvestorsData = (t: TFunction): Investor[] =>

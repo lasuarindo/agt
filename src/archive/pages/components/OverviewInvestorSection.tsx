@@ -117,7 +117,7 @@ export default function InvestorsOverviewSection() {
 // ============================================================================
 function InvestorCard({ investor, idx }: { investor: Investor; idx: number }) {
   const { t } = useTranslation('overview')
-  const gradient = investor.gradient || getInvestorGradient(investor.type)
+  const gradient = getInvestorGradient(investor.type, investor.id)
   const typeLabel = getInvestorTypeLabel(investor.type, t)
 
   return (

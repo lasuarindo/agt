@@ -1,7 +1,15 @@
 import type { InvestorType } from '@/entities/investors/model'
 
 /** Tailwind gradient mapping, kept out of `entities`. */
-export const getInvestorGradient = (type?: InvestorType): string => {
+const INVESTOR_GRADIENTS_BY_ID: Record<string, string> = {
+  'backer-kadin-jabar': 'from-blue-600 to-blue-800',
+  'backer-hipmi-jabar': 'from-red-500 to-red-700',
+  'backer-ardin-jabar': 'from-emerald-600 to-emerald-800',
+}
+
+export const getInvestorGradient = (type?: InvestorType, id?: string): string => {
+  if (id && INVESTOR_GRADIENTS_BY_ID[id]) return INVESTOR_GRADIENTS_BY_ID[id]
+
   const map: Record<InvestorType, string> = {
     'venture-capital': 'from-blue-500 to-blue-700',
     'angel': 'from-purple-500 to-pink-500',
