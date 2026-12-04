@@ -18,14 +18,14 @@ const TechnologyPage = lazy(() => import("@/pages/technology/Technology"));
 const PartnersPage = lazy(() => import("@/pages/partners/Partners"));
 const ContactPage           = lazy(() => import('@/pages/contact/Contact'));
 const FAQPage = lazy(() => import("@/pages/faq/FAQ"));
-const PrivacyPolicyPage = lazy(() => import("@/pages/legal/privacy-policy/PrivacyPolicy"));
-const TermsPage = lazy(() => import("@/pages/legal/term-conditions/TermConditions"));
+const PrivacyPolicyPage = lazy(() => import("@/pages/legal/pages/privacy-policy/PrivacyPolicy"));
+const TermsPage = lazy(() => import("@/pages/legal/pages/term-conditions/TermConditions"));
 
-const OurTeamPage = lazy(() => import('@/pages/about/our-team/OurTeam'));
-const OurClientsPage = lazy(() => import('@/pages/partners/our-clients/OurClients'));
-const AwardsPage = lazy(() => import('@/pages/about/awards/Awards'));
-const ServiceHologramDetailPage = lazy(() => import('@/pages/services/hologram/Hologram'));
-const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/tafeta/Tafeta'));
+const OurTeamPage = lazy(() => import('@/pages/about/pages/our-team/OurTeam'));
+const OurClientsPage = lazy(() => import('@/pages/partners/pages/our-clients/OurClients'));
+const AwardsPage = lazy(() => import('@/pages/about/pages/awards/Awards'));
+const ServiceHologramDetailPage = lazy(() => import('@/pages/services/pages/hologram/Hologram'));
+const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/pages/tafeta/Tafeta'));
 const NotFoundPage = lazy(() => import('@/pages/not-found/NotFound'));
 
 
