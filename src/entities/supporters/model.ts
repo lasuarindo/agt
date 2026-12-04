@@ -26,7 +26,6 @@ export type Supporter = {
   name: string
   tagline: string
   initial: string
-  gradient: string
   logo?: string
   category?: SupporterCategory
   since?: string

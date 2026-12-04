@@ -9,7 +9,7 @@ import type { Supporter } from './model'
  * Pure data: no lucide values. `logodev` (`@/shared/lib/image`; not renamed) builds
  * `logo`; `contributions` carry no injected `icon` (`Contribution.icon` stays
  * compatible; rendering maps icons in `src/shared/ui`, not an entity rule).
- * `gradient`, `accentBorder`, `iconBg`, `iconColor` retained for compatible
+ * `accentBorder`, `iconBg`, `iconColor` retained for compatible
  * rendering. NOTE: `SupportersData` + raw `logodev` + `contributions` pending
  * removal; kept raw for now. Output unchanged.
  */
@@ -19,7 +19,6 @@ export const SupportersData: Supporter[] = [
     name: 'Telkom Indonesia',
     tagline: 'Technology Partner',
     initial: 'T',
-    gradient: 'from-blue-500 to-blue-700',
     logo: logodev('telkom.co.id'),
     category: 'technology',
     since: '2017',
@@ -53,7 +52,6 @@ export const SupportersData: Supporter[] = [
     name: 'Indigo Creative Nation',
     tagline: 'Business Incubator',
     initial: 'I',
-    gradient: 'from-purple-500 to-pink-500',
     logo: logodev('indigo.id'),
     category: 'incubator',
     since: '2017',
@@ -87,7 +85,6 @@ export const SupportersData: Supporter[] = [
     name: 'VIISA',
     tagline: 'Startup Accelerator',
     initial: 'V',
-    gradient: 'from-[#1A1F71] to-[#F7B600]',
     logo: logodev('viisa.vn'),
     category: 'accelerator',
     since: '2018',

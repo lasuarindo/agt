@@ -3,14 +3,14 @@ import type { Supporter } from './model'
 import { SupportersData } from './source'
 
 // ============================================================================
-// I18N HELPERS - Translate display fields (keeps structure/logos/gradients)
+// I18N HELPERS - Translate display fields (keeps structure/logos)
 // ============================================================================
 
 /**
  * Pure i18n merge via `@i18n` `t`, key `data/supporters:${id}`, `contributions`,
  * `defaultValue`; no side effects.
  * Translate display fields of every supporter (tagline, description, contributions).
- * `name`, `initial`, `gradient`, `logo`, `category`, `since` stay as-is.
+ * `name`, `initial`, `logo`, `category`, `since` stay as-is.
  */
 export const getSupportersData = (t: TFunction): Supporter[] =>
   SupportersData.map(s => {
