@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import LayoutMain from '@/app/layout/Layout'
-import ErrorPage from '@/pages/ErrorPage'
+import ErrorPage from '@/pages/error/ErrorPage'
 
 import { 
   HomePage, AboutPage, ServicesPage, TechnologyPage, PartnersPage, ContactPage,

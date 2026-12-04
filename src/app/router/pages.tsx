@@ -11,22 +11,22 @@ import { lazy } from 'react';
 // import PrivacyPolicyPage from '@/pages/PrivacyPolicy';
 // import TermsPage from '@/pages/TermConditions';
 
-const HomePage              = lazy(() => import("@/pages/Home"));
-const AboutPage             = lazy(() => import('@/pages/About'));
-const ServicesPage = lazy(() => import("@/pages/Services"));
-const TechnologyPage = lazy(() => import("@/pages/Technology"));
-const PartnersPage = lazy(() => import("@/pages/Partners"));
-const ContactPage           = lazy(() => import('@/pages/Contact'));
-const FAQPage = lazy(() => import("@/pages/FAQ"));
-const PrivacyPolicyPage = lazy(() => import("@/pages/legal/PrivacyPolicy"));
-const TermsPage = lazy(() => import("@/pages/legal/TermConditions"));
+const HomePage              = lazy(() => import("@/pages/home/Home"));
+const AboutPage             = lazy(() => import('@/pages/about/About'));
+const ServicesPage = lazy(() => import("@/pages/services/Services"));
+const TechnologyPage = lazy(() => import("@/pages/technology/Technology"));
+const PartnersPage = lazy(() => import("@/pages/partners/Partners"));
+const ContactPage           = lazy(() => import('@/pages/contact/Contact'));
+const FAQPage = lazy(() => import("@/pages/faq/FAQ"));
+const PrivacyPolicyPage = lazy(() => import("@/pages/legal/privacy-policy/PrivacyPolicy"));
+const TermsPage = lazy(() => import("@/pages/legal/term-conditions/TermConditions"));
 
-const OurTeamPage = lazy(() => import('@/pages/about/OurTeam'));
-const OurClientsPage = lazy(() => import('@/pages/partners/OurClients'));
-const AwardsPage = lazy(() => import('@/pages/about/Awards'));
-const ServiceHologramDetailPage = lazy(() => import('@/pages/services/Hologram'));
-const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/Tafeta'));
-const NotFoundPage = lazy(() => import('@/pages/NotFound'));
+const OurTeamPage = lazy(() => import('@/pages/about/our-team/OurTeam'));
+const OurClientsPage = lazy(() => import('@/pages/partners/our-clients/OurClients'));
+const AwardsPage = lazy(() => import('@/pages/about/awards/Awards'));
+const ServiceHologramDetailPage = lazy(() => import('@/pages/services/hologram/Hologram'));
+const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/tafeta/Tafeta'));
+const NotFoundPage = lazy(() => import('@/pages/not-found/NotFound'));
 
 
 
