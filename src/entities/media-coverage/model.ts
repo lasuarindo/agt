@@ -39,47 +39,10 @@ export type MediaCoverage = {
 
   // Display (optional)
   featured?: boolean
-  gradient?: string
   icon?: LucideIcon
 
   // Notes internal (tidak ditampilkan)
   notes?: string
-}
-
-// ============================================================================
-// HELPER - Category Label
-// ============================================================================
-export const getCoverageCategoryLabel = (category?: CoverageCategory): string => {
-  const map: Record<CoverageCategory, string> = {
-    'news': 'Berita',
-    'interview': 'Wawancara',
-    'podcast': 'Podcast',
-    'video': 'Video',
-    'press-release': 'Press Release',
-    'award': 'recognition',
-    'magazine': 'Majalah',
-    'other': 'Liputan'
-  }
-  return map[category || 'other'] || 'Liputan'
-}
-
-// ============================================================================
-// HELPER - Format Date
-// ============================================================================
-export const formatCoverageDate = (coverage: MediaCoverage): string => {
-  if (coverage.year) return coverage.year
-  if (coverage.date) {
-    if (coverage.date.includes('-')) {
-      const d = new Date(coverage.date)
-      return d.toLocaleDateString('id-ID', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      })
-    }
-    return coverage.date
-  }
-  return 'Tanggal tidak tersedia'
 }
 
 // ============================================================================

@@ -6,8 +6,8 @@ import type { MediaCoverage } from './model'
 // ============================================================================
 /**
  * Raw base content (Indonesian defaults); i18n applied in `adapter.ts`.
- * Raw source keeps `logodev` (`@/shared/lib/image`) + `gradient`.
- * NOTE: `logodev` + `gradient` pending removal; kept raw for now.
+ * Raw source keeps `logodev` (`@/shared/lib/image`).
+ * NOTE: `logodev` pending removal; kept raw for now.
  */
 export const MediaCoverageData: MediaCoverage[] = [
   // Dengan data lengkap
@@ -22,8 +22,7 @@ export const MediaCoverageData: MediaCoverage[] = [
     category: 'news',
     language: 'en',
     description: 'Tech in Asia meliput inovasi AuthenticGuards dalam menghadirkan solusi autentikasi produk.',
-    featured: true,
-    gradient: 'from-blue-500 to-blue-700'
+    featured: true
   },
 
   // Hanya info dasar (tanpa link artikel)
@@ -37,7 +36,6 @@ export const MediaCoverageData: MediaCoverage[] = [
     category: 'news',
     language: 'en',
     featured: true,
-    gradient: 'from-gray-700 to-gray-900',
     notes: 'Artikel tidak ditemukan, hanya ada di proposal'
   },
 

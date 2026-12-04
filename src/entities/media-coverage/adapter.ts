@@ -1,6 +1,36 @@
 import type { TFunction } from 'i18next'
-import type { MediaCoverage } from './model'
+import type { CoverageCategory, MediaCoverage } from './model'
 import { MediaCoverageData } from './source'
+
+export const getCoverageCategoryLabel = (category?: CoverageCategory): string => {
+  const map: Record<CoverageCategory, string> = {
+    'news': 'Berita',
+    'interview': 'Wawancara',
+    'podcast': 'Podcast',
+    'video': 'Video',
+    'press-release': 'Press Release',
+    'award': 'recognition',
+    'magazine': 'Majalah',
+    'other': 'Liputan'
+  }
+  return map[category || 'other'] || 'Liputan'
+}
+
+export const formatCoverageDate = (coverage: MediaCoverage): string => {
+  if (coverage.year) return coverage.year
+  if (coverage.date) {
+    if (coverage.date.includes('-')) {
+      const d = new Date(coverage.date)
+      return d.toLocaleDateString('id-ID', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      })
+    }
+    return coverage.date
+  }
+  return 'Tanggal tidak tersedia'
+}
 
 /**
  * Pure i18n merge via `@i18n` `t`, key `data/media-coverage:${id}`, `defaultValue`;

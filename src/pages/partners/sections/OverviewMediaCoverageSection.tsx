@@ -106,7 +106,7 @@ export default function MediaCoverageOverviewSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-8">
             {allRegularCoverages.map((coverage, idx) => {
               const Icon = coverage.icon || getCoverageIcon(coverage.category)
-              const gradient = coverage.gradient || getCoverageGradient(coverage.category)
+              const gradient = getCoverageGradient(coverage.category, coverage.id)
               const badgeStyle = getCoverageBadgeStyle(coverage.category)
               const categoryLabel = getCoverageCategoryLabel(coverage.category)
               const languageLabel = coverage.language 
@@ -344,7 +344,7 @@ export default function MediaCoverageOverviewSection() {
 // FEATURED CARD CONTENT - Extracted Component
 // ============================================================================
 function FeaturedCardContent({ coverage }: { coverage: MediaCoverage }) {
-  const gradient = coverage.gradient || getCoverageGradient(coverage.category)
+  const gradient = getCoverageGradient(coverage.category, coverage.id)
   const displayTitle = getDisplayTitle(coverage)
   const displayDate = formatCoverageDate(coverage)
 
@@ -477,7 +477,7 @@ export function MediaCoverageSimpleOverviewSection() {
         {/* Logo Grid */}
         <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-6 gap-4">
           {coverages.map((coverage, idx) => {
-            const gradient = coverage.gradient || getCoverageGradient(coverage.category)
+            const gradient = getCoverageGradient(coverage.category, coverage.id)
             const displayTitle = getDisplayTitle(coverage)
 
             const CardContent = (
@@ -651,7 +651,7 @@ export function MediaCoverageTimelineOverviewSection() {
               <div className="space-y-4 ml-20 md:ml-0 md:grid md:grid-cols-2 md:gap-6">
                 {groupedByYear[year].map((coverage, idx) => {
                   const Icon = coverage.icon || getCoverageIcon(coverage.category)
-                  const gradient = coverage.gradient || getCoverageGradient(coverage.category)
+                  const gradient = getCoverageGradient(coverage.category, coverage.id)
                   const badgeStyle = getCoverageBadgeStyle(coverage.category)
                   const categoryLabel = getCoverageCategoryLabel(coverage.category)
                   const displayTitle = getDisplayTitle(coverage)
@@ -805,7 +805,7 @@ export function MediaCoverageListOverviewSection() {
         <div className="space-y-3">
           {coverages.map((coverage, idx) => {
             const Icon = coverage.icon || getCoverageIcon(coverage.category)
-            const gradient = coverage.gradient || getCoverageGradient(coverage.category)
+            const gradient = getCoverageGradient(coverage.category, coverage.id)
             const badgeStyle = getCoverageBadgeStyle(coverage.category)
             const categoryLabel = getCoverageCategoryLabel(coverage.category)
             const displayTitle = getDisplayTitle(coverage)
