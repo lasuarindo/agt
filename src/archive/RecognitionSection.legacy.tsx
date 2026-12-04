@@ -42,7 +42,7 @@ export default function RecognitionSection() {
       {/* Awards */}
       <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
         {awards.map((award) => {
-          const Icon = award.icon ?? getAwardIcon(award.category)
+          const Icon = getAwardIcon(award.category)
           return (
             <li key={award.id} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
               <div className="flex items-start gap-4">

@@ -1,5 +1,6 @@
 // import { AwardsData } from '@/entities/award';
-// import { getAwardIcon } from '@/shared/ui/award-icons';
+// import { getAwardIcon } from '@/shared/ui/award-icons'
+import { getAwardGradient } from '@/shared/ui/award-styles';
 // import { motion } from 'motion/react';
 // import { Trophy } from 'lucide-react';
 
@@ -40,8 +41,8 @@
 //               className="group relative bg-linear-to-br from-[#FAF8F5] to-white rounded-2xl p-6 border border-gray-100 hover:border-[#E8D09E]/50 hover:shadow-lg transition-all duration-300"
 //             >
 //               <div className="flex items-start gap-4">
-//                 <div className={`w-14 h-14 bg-linear-to-br ${award.gradient} rounded-2xl flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md`}>
-//                   <award.icon />
+//                 <div className={`w-14 h-14 bg-linear-to-br ${getAwardGradient(award.category)} rounded-2xl flex items-center justify-center text-white shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-md`}>
+//                   {createElement(getAwardIcon(award.category), { className: 'w-5 h-5' })}
 //                 </div>
                 
 //                 <div className="flex-1 min-w-0">
@@ -161,7 +162,7 @@ export default function AwardsCertificationsOverviewSection({ navigateDetail = f
         {allRegularAwards.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-8">
             {allRegularAwards.map((award, idx) => {
-              const Icon = award.icon || getAwardIcon(award.category)
+              const Icon = getAwardIcon(award.category)
               const isFeatured = award.featured
               
               return (
@@ -183,12 +184,12 @@ export default function AwardsCertificationsOverviewSection({ navigateDetail = f
                   )}
 
                   {/* Hover Glow untuk semua */}
-                  <div className={`absolute inset-0 bg-linear-to-br ${award.gradient} opacity-0 group-hover:opacity-[0.03] rounded-2xl transition-opacity duration-500 pointer-events-none`} />
+                  <div className={`absolute inset-0 bg-linear-to-br ${getAwardGradient(award.category)} opacity-0 group-hover:opacity-[0.03] rounded-2xl transition-opacity duration-500 pointer-events-none`} />
 
                   <div className="relative flex items-start gap-4">
                     {/* Icon */}
                     <div className="shrink-0">
-                      <div className={`relative w-14 h-14 bg-linear-to-br ${award.gradient} rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                      <div className={`relative w-14 h-14 bg-linear-to-br ${getAwardGradient(award.category)} rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
                         <Icon className="w-6 h-6" />
                         {/* Featured Star Badge */}
                         {isFeatured && (
@@ -345,10 +346,10 @@ function HeroCardContent({ mainFeatured }: { mainFeatured: Award }) {
       <div className="relative z-10 flex flex-col md:flex-row gap-6 md:gap-8 items-start">
         {/* Icon */}
         <div className="shrink-0">
-          <div className={`relative w-20 h-20 md:w-24 md:h-24 bg-linear-to-br ${mainFeatured.gradient} rounded-2xl flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500`}>
-            {createElement(mainFeatured.icon ?? getAwardIcon(mainFeatured.category), { className: 'w-10 h-10 md:w-12 md:h-12 text-white' })}
+          <div className={`relative w-20 h-20 md:w-24 md:h-24 bg-linear-to-br ${getAwardGradient(mainFeatured.category)} rounded-2xl flex items-center justify-center shadow-2xl group-hover:scale-105 transition-transform duration-500`}>
+            {createElement(getAwardIcon(mainFeatured.category), { className: 'w-10 h-10 md:w-12 md:h-12 text-white' })}
             {/* Glow Ring */}
-            <div className={`absolute inset-0 bg-linear-to-br ${mainFeatured.gradient} rounded-2xl blur-xl opacity-40 group-hover:opacity-60 transition-opacity`} />
+            <div className={`absolute inset-0 bg-linear-to-br ${getAwardGradient(mainFeatured.category)} rounded-2xl blur-xl opacity-40 group-hover:opacity-60 transition-opacity`} />
           </div>
         </div>
 
