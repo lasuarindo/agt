@@ -47,7 +47,7 @@ function ClientDetailModal({
   client: Client
   onClose: () => void
 }) {
-  const gradient = client.gradient || getClientGradient(client.category)
+  const gradient = getClientGradient(client.category)
   const badgeStyle = getClientBadgeStyle(client.category)
   const { t } = useTranslation('ourclients')
   const categoryLabel = getClientCategoryLabel(client.category, t)
@@ -552,7 +552,7 @@ function ClientCard({
   idx: number
   onClick: () => void
 }) {
-  const gradient = client.gradient || getClientGradient(client.category)
+  const gradient = getClientGradient(client.category)
   const badgeStyle = getClientBadgeStyle(client.category)
   const { t } = useTranslation('ourclients')
   const categoryLabel = getClientCategoryLabel(client.category, t)
