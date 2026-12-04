@@ -3,12 +3,12 @@ import type { Award } from './model'
 import { AwardsData } from './source'
 
 // ============================================================================
-// I18N HELPERS - Translate display fields (keeps structure/icons/gradients)
+// I18N HELPERS - Translate display fields (keeps structure/identity)
 // ============================================================================
 
 /**
  * Translate display fields of every award (title, description).
- * `organizer`, `year`, `category`, `gradient`, `icon` stay as-is.
+ * `organizer`, `year`, `category`, `url`, `featured` stay as-is.
  * `@i18n` `t`, `data/awards:${id}` keys, `defaultValue`; no side effects.
  */
 export const getAwardsData = (t: TFunction): Award[] =>

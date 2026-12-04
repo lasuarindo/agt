@@ -1,5 +1,3 @@
-import type { LucideIcon } from 'lucide-react'
-
 // ============================================================================
 // TYPES
 // ============================================================================
@@ -19,13 +17,6 @@ export type Award = {
   organizer: string
   category?: AwardCategory
   description?: string
-  /** Compatibility-only hint; rendering maps it in `shared/ui`, not an entity rule.
-   * No lucide value is injected by entity `source`; consumers fall back to
-   * `getAwardIcon` in `@/shared/ui/award-icons`. */
-  icon?: LucideIcon
-  /** Compatibility-only hint; rendering maps it in `shared/ui`, not an entity rule.
-   * Consumers fall back to `getAwardGradient` in `@/shared/ui/award-styles`. */
-  gradient?: string
   url?: string
   featured?: boolean
 }
