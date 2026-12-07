@@ -63,8 +63,7 @@
     "scrollLinked": "home only: one-time section reveals, fact ticker, client marquee, seal rotation, year thread, scroll progress (recorded 2026-12-07)",
     "homeMotion": {
       "reveal": "450ms, once, 16px rise",
-      "factTicker": "55s loop, pauses on hover/focus",
-      "clientMarquee": "48s loop, pauses on hover/focus",
+      "clientMarquee": "slow loop via react-fast-marquee, pauses on hover",
       "seal": "70s rotation",
       "thread": "900ms draw, once"
     },

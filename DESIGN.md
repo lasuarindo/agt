@@ -178,9 +178,9 @@ moment**; everything else is quiet feedback.
 ### Home motion set (recorded 2026-12-07)
 
 The home page carries one controlled layer in addition to the hero entrance: one-time 450ms
-section reveals (`Reveal`), a 55s fact ticker, a 48s client marquee, a 70s seal rotation, a
+section reveals (`Reveal`), a slow client marquee (`react-fast-marquee`), a 70s seal rotation, a
 scroll-drawn year thread and a hairline scroll progress. It uses `transform` and `opacity` only,
-runs once, pauses on hover/focus where it moves continuously, and stops completely under
+runs once, pauses on hover where it moves continuously, and stops completely under
 `prefers-reduced-motion`. No parallax, tilt, count-up, scroll-jacking or autoplay carousel is added.
 
 ### Logo marquee exception
@@ -192,12 +192,6 @@ A single logo strip may scroll automatically, and only under all of these condit
 - Pauses on hover and on keyboard focus; the duplicated track is `aria-hidden`.
 - With `prefers-reduced-motion` the strip becomes a static wrapped grid.
 - It carries no text, figures or claims, and it never blocks reading.
-
-## Home text ticker exception
-
-The home page may carry one text ticker built only from existing i18n facts. It is slow and
-constant (55s), pauses on hover and focus, duplicates its track as `aria-hidden`, and becomes a
-static row under `prefers-reduced-motion`. It carries no new claims or figures.
 
 ## Manual scroll rail exception
 
