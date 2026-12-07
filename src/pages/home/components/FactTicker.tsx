@@ -1,12 +1,14 @@
-import type { CSSProperties } from 'react'
+import { useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import Marquee from '@/vendor/react-fast-marquee'
 
 /**
  * Decorative security tape under the hero: existing facts, a serial `AG`
- * stamp per loop, masked at both edges so nothing looks cut off.
+ * stamp per loop, masked at both edges. Runs on `react-fast-marquee`.
  */
 export function FactTicker() {
   const { t } = useTranslation('home')
+  const reduceMotion = useReducedMotion()
 
   const facts = [
     t('hero.since'),
@@ -19,7 +21,7 @@ export function FactTicker() {
   const mask =
     'linear-gradient(to right, transparent, #000 5rem, #000 calc(100% - 5rem), transparent)'
 
-  const group = () => (
+  const group = (
     <ul className="flex shrink-0 items-center">
       <li className="flex items-center gap-5 px-5">
         <span className="inline-flex h-5 items-center border border-line px-1.5 text-[0.5625rem] font-medium tracking-[0.12em] text-gold-deep">
@@ -41,21 +43,15 @@ export function FactTicker() {
 
   return (
     <div aria-hidden="true" className="border-y border-line bg-cream text-ink">
-      <div
-        className="ag-marquee py-3"
-        style={
-          {
-            '--marquee-duration': '60s',
-            maskImage: mask,
-            WebkitMaskImage: mask,
-          } as CSSProperties
-        }
-      >
-        <div className="ag-marquee-track">
-          {group()}
-          {group()}
+      {reduceMotion ? (
+        <div className="overflow-hidden py-3">{group}</div>
+      ) : (
+        <div style={{ maskImage: mask, WebkitMaskImage: mask }}>
+          <Marquee speed={20} pauseOnHover gradient={false} className="py-3">
+            {group}
+          </Marquee>
         </div>
-      </div>
+      )}
     </div>
   )
 }

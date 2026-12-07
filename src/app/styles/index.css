@@ -163,11 +163,7 @@
     transform: scaleX(1);
   }
 
-  /* Home motion system: marquee, seal and thread; all stop with reduced motion. */
-  .ag-marquee {
-    overflow: hidden;
-  }
-
+  /* Home motion details: hidden scrollbar, loading sweep, seal and thread. */
   .ag-no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -187,26 +183,6 @@
     }
     to {
       transform: translateX(400%);
-    }
-  }
-
-  .ag-marquee-track {
-    display: flex;
-    width: max-content;
-    animation: ag-marquee var(--marquee-duration, 50s) linear infinite;
-  }
-
-  .ag-marquee:hover .ag-marquee-track,
-  .ag-marquee:focus-within .ag-marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes ag-marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
     }
   }
 
@@ -243,7 +219,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ag-marquee-track,
     .ag-seal-ring,
     .ag-thread[data-inview='true'] {
       animation: none;

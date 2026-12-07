@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import type { CSSProperties } from 'react'
 import type { Client } from '@/entities/clients'
+import Marquee from '@/vendor/react-fast-marquee'
 import { clientMeta, type ClientMarqueeVariant } from '@/pages/home/components/client-marquee-meta'
 
 export function ClientMarkLogo({ client }: { client: Client }) {
@@ -87,24 +87,24 @@ export function ClientMarquee({
   since: string
   className?: string
 }) {
-  const track = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0">
-      {clients.map((client) => (
-        <ClientTile
-          key={`${hidden ? 'duplicate-' : ''}${client.id}`}
-          variant={variant}
-          client={client}
-          since={since}
-        />
-      ))}
-    </ul>
-  )
-
   return (
-    <div className={`ag-marquee ${className}`} style={{ '--marquee-duration': '56s' } as CSSProperties}>
-      <div className="ag-marquee-track">
-        {track(false)}
-        {track(true)}
+    <div className={className}>
+      <ul className="sr-only">
+        {clients.map((client) => (
+          <li key={client.id}>
+            {client.name} - {clientMeta(client, since)}
+          </li>
+        ))}
+      </ul>
+
+      <div aria-hidden="true">
+        <Marquee speed={40} pauseOnHover gradient={false}>
+          <ul className="flex shrink-0">
+            {clients.map((client) => (
+              <ClientTile key={client.id} variant={variant} client={client} since={since} />
+            ))}
+          </ul>
+        </Marquee>
       </div>
     </div>
   )
