@@ -1,5 +1,6 @@
 import { AlertTriangle, BadgeCheck, Building2, Calendar, Database, Shield, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Reveal } from '@/shared/ui/Reveal'
 import { Section } from '@/shared/ui/Section'
 
 /**
@@ -26,29 +27,29 @@ export default function ImpactSection() {
   return (
     <Section
       id="impact"
-      index="04"
+      rule="short"
       eyebrow={t('impact.eyebrow')}
       title={`${t('impact.titlePre')} ${t('impact.titleHighlight')}`}
       lead={t('impact.subtitle')}
       tone="cream"
     >
-      <dl className="grid grid-cols-2 gap-px border border-line bg-line md:grid-cols-3">
+      <Reveal>
+        <dl className="grid grid-cols-1 gap-px bg-line sm:grid-cols-2 md:grid-cols-3">
         {FACTS.map((fact) => {
           const Icon = fact.icon
           return (
-            <div key={fact.labelKey} className="u-lift flex flex-col bg-paper p-5 md:p-6">
+            <div key={fact.labelKey} className="flex flex-col bg-cream p-5 transition-colors duration-300 hover:bg-paper md:p-6">
               <dt className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-muted">
-                <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
-                  <Icon className="h-4 w-4" />
-                </span>
+                <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-deep" />
                 {t(fact.labelKey)}
               </dt>
-              <dd className="mt-4 text-3xl font-normal tracking-tight tabular-nums text-ink md:text-4xl">{fact.value}</dd>
+              <dd className="mt-4 text-4xl font-normal tracking-tight tabular-nums text-ink md:text-5xl">{fact.value}</dd>
               <dd className="mt-2 text-xs leading-relaxed text-muted md:text-sm">{t(fact.descKey)}</dd>
             </div>
           )
         })}
-      </dl>
+        </dl>
+      </Reveal>
     </Section>
   )
 }

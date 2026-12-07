@@ -7,16 +7,16 @@ import PeopleSection from '@/pages/about/sections/PeopleSection'
 import OfficesSection from '@/pages/about/sections/OfficesSection'
 import RecognitionSection from '@/pages/about/sections/RecognitionSection'
 import SupportedBySection from '@/pages/about/sections/SupportedBySection'
+import BackedBySection from '@/pages/about/sections/BackedBySection'
 import MediaCoverageSection from '@/pages/about/sections/MediaCoverageSection'
 import AboutContactCtaSection from '@/pages/about/sections/AboutContactCtaSection'
 
 /**
- * `/about` — statement hero (`AG`) + numbered sections, fixed order, built
- * with `Section`/`Button`. `07` `recognition`+certifications padat, `08`
- * `supported-by` (supporters + investors/backers), `09` `media-coverage` (media), `10`
- * `contact-cta`. `03` timeline interactive (`lasuarindo` format, ADR 0011).
- * `/about/our-team` + `/about/awards` standalone; linked from `05` + `07`.
- * Old `src/components/about/*` kept on disk untouched (ADR 0004 pattern).
+ * `/about` - statement hero (`AG`) plus the fixed sections. No section serials
+ * or part markers are rendered; tone and layout contrast carry the grouping.
+ * Timeline is interactive; `/about/our-team` and `/about/awards` are standalone
+ * routes linked from people and recognition. Old `src/components/about/*`
+ * kept on disk untouched (ADR 0004 pattern).
  */
 export default function AboutPage() {
   return (
@@ -30,6 +30,7 @@ export default function AboutPage() {
       <OfficesSection />
       <RecognitionSection />
       <SupportedBySection />
+      <BackedBySection />
       <MediaCoverageSection />
       <AboutContactCtaSection />
     </>

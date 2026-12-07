@@ -13,11 +13,11 @@ export default function AboutContactCtaSection() {
   return (
     <Section
       id="contact-cta"
-      index="10"
+      rule="short"
       eyebrow={t('servicesSection.eyebrow')}
       title={t('ctaSection.title')}
       lead={t('servicesSection.ctaDesc')}
-      tone="ink"
+      tone="ink-soft"
     >
       <Button
         to="/contact"

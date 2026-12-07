@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui/Button'
+import { Guilloche } from '@/shared/ui/Guilloche'
 
 /**
  * `/about` hero (index `AG`, id `about-hero`, cream).
@@ -19,9 +20,10 @@ export default function AboutHeroSection() {
       id="about-hero"
       data-enter
       aria-labelledby="about-hero-h"
-      className="m-enter u-enter flex min-h-[100svh] flex-col justify-center bg-cream text-ink"
+      className="m-enter u-enter relative flex flex-col overflow-hidden bg-cream text-ink"
     >
-      <div className="wrap py-24 md:py-28">
+      <Guilloche className="pointer-events-none absolute -right-40 -top-24 h-[38rem] w-[38rem] text-gold opacity-20 md:-right-24 md:opacity-25" />
+      <div className="wrap relative py-24 md:py-28">
         <div className="mb-8 flex items-center gap-3">
           <span className="inline-flex h-6 items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">
             <span className="inline-flex h-6 items-center border border-line px-2 tabular-nums">AG</span>

@@ -3,9 +3,9 @@
     "label": "Head Office",
     "description": "AuthenticGuards Indonesia's operations and management center",
     "operatingHours": [
-      { "day": "Monday - Thursday", "hours": "09:00 - 17:00" },
-      { "day": "Friday", "hours": "09:00 - 16:30" },
-      { "day": "Saturday - Sunday", "hours": "Closed" }
+      { "day": "Mon - Thu", "hours": "09:00 - 17:00" },
+      { "day": "Fri", "hours": "09:00 - 16:30" },
+      { "day": "Sat - Sun", "hours": "Closed" }
     ],
     "holidays": [
       "Indonesian national holidays",
@@ -17,9 +17,9 @@
     "label": "Branch Office",
     "description": "Branch office for the West Java region",
     "operatingHours": [
-      { "day": "Monday - Thursday", "hours": "09:00 - 17:00" },
-      { "day": "Friday", "hours": "09:00 - 16:30" },
-      { "day": "Saturday - Sunday", "hours": "Closed" }
+      { "day": "Mon - Thu", "hours": "09:00 - 17:00" },
+      { "day": "Fri", "hours": "09:00 - 16:30" },
+      { "day": "Sat - Sun", "hours": "Closed" }
     ],
     "holidays": [
       "Indonesian national holidays",
@@ -31,9 +31,9 @@
     "label": "Regional Office",
     "description": "Regional hub for strategic partnerships in Southeast Asia",
     "operatingHours": [
-      { "day": "Monday - Friday", "hours": "09:00 - 18:00" },
-      { "day": "Saturday", "hours": "10:00 - 14:00" },
-      { "day": "Sunday & Public Holidays", "hours": "Closed" }
+      { "day": "Mon - Fri", "hours": "09:00 - 18:00" },
+      { "day": "Sat", "hours": "10:00 - 14:00" },
+      { "day": "Sun & Holidays", "hours": "Closed" }
     ],
     "holidays": [
       "Singapore public holidays",

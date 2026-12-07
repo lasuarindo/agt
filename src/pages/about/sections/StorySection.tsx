@@ -1,4 +1,3 @@
-import { Quote } from 'lucide-react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Section } from '@/shared/ui/Section'
 
@@ -13,7 +12,7 @@ export default function StorySection() {
   return (
     <Section
       id="story"
-      index="01"
+      rule="short"
       eyebrow={t('story.eyebrow')}
       title={`${t('story.titlePre')} ${t('story.titleHighlight')}`}
       tone="paper"
@@ -29,11 +28,8 @@ export default function StorySection() {
           </p>
         </div>
 
-        <figure className="rounded-[var(--radius-card)] border border-line bg-cream p-6 md:p-8">
-          <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper text-gold-deep">
-            <Quote className="h-5 w-5" />
-          </span>
-          <blockquote className="mt-5 text-lg font-normal leading-relaxed tracking-tight text-ink md:text-xl">
+        <figure className="border-l border-gold pl-6 md:pl-8">
+          <blockquote className="text-xl font-normal leading-snug tracking-tight text-ink md:text-2xl lg:text-3xl">
             {t('story.quote')}
           </blockquote>
           <figcaption className="mt-5 border-t border-line pt-4 text-sm text-muted">

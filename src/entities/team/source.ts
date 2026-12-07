@@ -4,11 +4,11 @@ import type { TeamMember } from './model'
 export const TeamData: TeamMember[] = [
   {
     id: 'ryan-othink',
-    name: 'Ryan Othink',
+    name: 'Mochamad Ryan Januar Akbar',
     role: 'Co-Founder & CEO',
     department: 'Executive',
     category: 'c-level',
-    initial: 'RO',
+    initial: 'MR',
     bio: 'Visioner dengan 17+ tahun pengalaman di e-commerce, pengembangan bisnis digital, dan desain interaksi. Memiliki berbagai lini bisnis dari fashion, properti, hingga digital marketing dengan basis klien yang kuat di Indonesia.',
     experience: '17+ tahun di entrepreneur & digital business',
     education: 'Manajemen Komunikasi & Bisnis',

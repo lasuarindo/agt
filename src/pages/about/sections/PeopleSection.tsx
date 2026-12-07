@@ -1,7 +1,8 @@
-import { ArrowRight, Briefcase, GraduationCap, Users, UserRound } from 'lucide-react'
+import { ArrowRight, Briefcase, Users } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getFeaturedTeam, getTeamData, getUniqueDepartments } from '@/entities/team'
+import { MemberPortrait } from '@/pages/about/pages/our-team/MemberProfile'
 import { Section } from '@/shared/ui/Section'
 
 /**
@@ -27,41 +28,42 @@ export default function PeopleSection() {
   return (
     <Section
       id="people"
-      index="05"
+      rule="short"
       eyebrow={t('overview:team.badge')}
       title={`${t('overview:team.titlePre')} ${t('overview:team.titleHighlight')}`}
       lead={t('overview:team.subtitle')}
       tone="paper"
-      screens={2}
     >
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-6">
+      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {leadership.map((member) => (
-          <li key={member.id} className="u-lift flex flex-col rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-            <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-line bg-cream text-gold-deep" aria-hidden="true">
-              {member.photo ? (
-                <img src={member.photo} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <UserRound className="h-7 w-7" />
-              )}
-            </div>
-            <h3 className="mt-4 text-lg font-normal tracking-tight">{member.name}</h3>
-            <p className="mt-1 text-sm font-medium text-gold-deep">{member.role}</p>
-            {member.department && <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted">{member.department}</p>}
-            <p className="mt-3 text-sm leading-relaxed text-muted">{member.bio}</p>
-            <ul className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs text-muted">
-              {member.experience && (
-                <li className="flex items-start gap-2">
-                  <Briefcase aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
-                  <span>{member.experience}</span>
-                </li>
-              )}
-              {member.education && (
-                <li className="flex items-start gap-2">
-                  <GraduationCap aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
-                  <span>{member.education}</span>
-                </li>
-              )}
-            </ul>
+          <li key={member.id} className="group">
+            <Link
+              to="/about/our-team"
+              aria-label={`${member.name} - ${member.role}`}
+              className="block"
+            >
+              <span className="relative block overflow-hidden">
+                <MemberPortrait member={member} className="aspect-[4/5] w-full" />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 translate-y-full border-t border-line bg-paper px-4 py-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+                >
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">
+                      {member.department}
+                    </span>
+                    {member.joinYear && (
+                      <span className="text-xs tabular-nums text-muted">{member.joinYear}</span>
+                    )}
+                  </span>
+                </span>
+              </span>
+
+              <span className="mt-3 block text-lg font-normal tracking-tight transition-colors duration-300 group-hover:text-gold-deep">
+                {member.name}
+              </span>
+              <span className="mt-0.5 block text-sm font-medium text-gold-deep">{member.role}</span>
+            </Link>
           </li>
         ))}
       </ul>

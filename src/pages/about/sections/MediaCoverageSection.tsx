@@ -1,18 +1,26 @@
-import { Newspaper } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getDisplayTitle, getMediaCoverageData, type MediaCoverage } from '@/entities/media-coverage'
-import { getCoverageIcon } from '@/shared/ui/media-coverage-icons'
 import { Section } from '@/shared/ui/Section'
 
 function coverageYear(coverage: MediaCoverage): string {
   return coverage.year ?? coverage.date?.split('-')[0] ?? ''
 }
 
+/** Outlet monogram used only when no real outlet logo exists. */
+function outletMark(outlet: string): string {
+  return outlet
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
+
 /**
- * `/about` section 09 `media-coverage` (paper). One idea: covered by media. Own
- * section. `getMediaCoverageData` + `overview:media`. Relevant icon stands in
- * for outlet logo; `outletLogo` slot documented; no images rendered; nothing
- * invented. `coverage.url` external link when present; 44px; keyboard.
+ * `/about` section `media-coverage` (paper). One idea: covered by media.
+ * Press index in two columns: outlet mark, year, outlet, title, outbound arrow.
+ * A real `outletLogo` from the data replaces the monogram; nothing is invented.
  */
 export default function MediaCoverageSection() {
   const { t } = useTranslation(['overview', 'data/media-coverage'])
@@ -21,41 +29,66 @@ export default function MediaCoverageSection() {
   return (
     <Section
       id="media-coverage"
-      index="09"
-      eyebrow={t('overview:media.eyebrow')}
+      rule="short"
       title={t('overview:media.title')}
       lead={t('overview:media.footer', { n: new Set(media.map((m) => m.outlet)).size })}
       tone="paper"
-      screens={2}
     >
-      <div className="mb-4 flex items-center gap-3">
-        <Newspaper aria-hidden="true" className="h-4 w-4 text-gold-deep" />
-        <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('overview:media.eyebrow')}</span>
-        <span aria-hidden="true" className="h-px flex-1 bg-line" />
-      </div>
-
-      <ul className="grid gap-3 sm:grid-cols-2 md:gap-4">
+      <ul className="grid gap-x-10 border-t border-line md:grid-cols-2">
         {media.map((coverage) => {
-          const Icon = coverage.icon ?? getCoverageIcon(coverage.category)
           const title = getDisplayTitle(coverage)
           const year = coverageYear(coverage)
+
           const body = (
             <>
-              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-line bg-cream text-gold-deep">
-                <Icon className="h-5 w-5" />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border border-line bg-paper text-[0.625rem] font-medium uppercase tracking-[0.08em] text-gold-deep">
+                {coverage.outletLogo ? (
+                  <img
+                    src={coverage.outletLogo}
+                    alt=""
+                    decoding="async"
+                    className="max-h-6 max-w-6 object-contain"
+                  />
+                ) : (
+                  outletMark(coverage.outlet)
+                )}
               </span>
-              <span className="min-w-0">
-                <span className="block text-xs font-medium uppercase tracking-[0.12em] text-muted">{coverage.outlet}{year ? ` · ${year}` : ''}</span>
-                <span className="mt-0.5 block text-sm leading-relaxed text-ink">{title}</span>
+
+              <span className="min-w-0 flex-1">
+                <span className="flex items-baseline gap-3">
+                  <span className="text-xs font-medium tabular-nums tracking-[0.14em] text-gold-deep">
+                    {year || '—'}
+                  </span>
+                  <span className="text-[0.625rem] font-medium uppercase tracking-[0.16em] text-muted">
+                    {coverage.outlet}
+                  </span>
+                  {coverage.url && (
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="ml-auto h-3.5 w-3.5 shrink-0 text-gold-deep transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  )}
+                </span>
+                <span className="mt-2 block max-w-[54ch] text-sm leading-relaxed text-ink transition-colors duration-300 group-hover:text-gold-deep">
+                  {title}
+                </span>
               </span>
             </>
           )
+
           return (
-            <li key={coverage.id} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-4">
+            <li key={coverage.id} className="border-b border-line">
               {coverage.url ? (
-                <a href={coverage.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-start gap-3 hover:text-gold-deep">{body}</a>
+                <a
+                  href={coverage.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex min-h-11 items-start gap-4 py-5"
+                >
+                  {body}
+                </a>
               ) : (
-                <span className="flex items-start gap-3">{body}</span>
+                <span className="group flex min-h-11 items-start gap-4 py-5">{body}</span>
               )}
             </li>
           )

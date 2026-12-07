@@ -1,4 +1,10 @@
 {
+  "backedByTitle": "Trusted by Investors & Backers",
+  "logoWall": {
+    "comingSoon": "Coming soon",
+    "supporter": "Become a Partner",
+    "investor": "Become an Investor"
+  },
   "hero": {
     "eyebrow": "About Us",
     "titleTop": "Eight Years",
@@ -15,7 +21,7 @@
     "p2": "<strong>PT. Autentikasi Garda Teknologi</strong> was founded with one simple yet ambitious mission: <em>to create an authentication system that is affordable, accurate, and easy for all brands to adopt</em>.",
     "p3": "We began our journey with <strong>3-layer AG algorithm</strong> technology encrypted with MD5 and integrated with a real-time database compliant with <strong>ISO/IEC 27000:2016</strong> standards. This innovation became a game-changer for the anti-counterfeit industry in Indonesia, and gradually expanded across Asia Pacific.",
     "quote": "\"Authentic Guards is the simplest way to validate the authenticity of your products.\"",
-    "quoteAuthor": "Ryan Othink",
+    "quoteAuthor": "Mochamad Ryan Januar Akbar",
     "quoteRole": "Managing Director",
     "statYearLabel": "Year Established",
     "statCodeLabel": "Codes / Day",
@@ -90,7 +96,17 @@
     "detailYear": "Year",
     "detailCategory": "Category",
     "detailMilestone": "Milestone",
-    "detailTags": "Tags"
+    "detailTags": "Tags",
+    "entries": "entries",
+    "openDetail": "View detail",
+    "closeDetail": "Close detail",
+    "categories": {
+      "milestone": "Milestone",
+      "achievement": "Achievement",
+      "partnership": "Partnership",
+      "expansion": "Expansion",
+      "technology": "Technology"
+    }
   },
   "impact": {
     "eyebrow": "Our Impact",
@@ -112,8 +128,8 @@
   },
   "office": {
     "eyebrow": "Our Location",
-    "titlePre": "Head",
-    "titleHighlight": "Office",
+    "titlePre": "Our",
+    "titleHighlight": "Offices",
     "desc": "Headquartered in {{city}}, {{country}}, with strategic access to all of Asia Pacific.",
     "addressLabel": "Address",
     "phoneLabel": "Phone",

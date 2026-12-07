@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { createElement, useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { getTimelineData, type TimelineItem } from '@/entities/timeline'
 import { getTimelineIcon } from '@/shared/ui/timeline-icons'
+import { TIMELINE_CATEGORY_LABELS } from '@/shared/ui/timeline-labels'
 import { Section } from '@/shared/ui/Section'
-
-function timeLabel(item: TimelineItem): string {
-  return item.quarter ? `${item.year} ${item.quarter}` : item.year
-}
 
 function prefersReducedMotion(): boolean {
   return (
@@ -27,183 +24,275 @@ function groupByYear(items: TimelineItem[]): [string, TimelineItem[]][] {
   return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))
 }
 
-/**
- * `/about` section 03 `timeline` (paper). One idea: eight events. One h2.
- *
- * Layout/density + interactivity mirror `lasuarindo` `AboutTimeline`
- * (`timeline-years` scrollable rail + `timeline-year__dot` + hairline,
- * `timeline-year` `aria-pressed`, `timeline-detail` big-year + title + desc +
- * `timeline-detail__rows`/`timeline-detail__row`, prev/next `step`, one-time
- * scroll to latest, `aria-live`) — **but not embla**; hand-rolled with
- * `scrollTo`/`scrollBy`, no new package. NO invented data; labels reuse
- * `about.timeline.*` + data. `prefers-reduced-motion` → instant; 44px; keyboard.
- *
- * **WAIVER (ADR 0011, user-approved):** for `/about` `03` only, this replaces
- * Tier B `ScrollRail`; `carousel`, `content-hiding`, `active-item`,
- * `auto-advance`/auto-scroll(once) + hard `no-carousel`/`content-hiding` +
- * ADR 0008 are waived. `src/ui/ScrollRail.tsx` remains the single general
- * rail. No timer/loop/auto-advancing; no filters; full event list grouped by
- * year still below. Photo slot (per event, none yet): icon; see ADR 0010.
- */
-export default function TimelineSection() {
-  const { t } = useTranslation('about')
-  const items = getTimelineData(t)
-  const grouped = groupByYear(items)
-  const [active, setActive] = useState(items.length - 1)
-  const railRef = useRef<HTMLDivElement>(null)
+function groupByQuarter(items: TimelineItem[]): [string, TimelineItem[]][] {
+  const groups = new Map<string, TimelineItem[]>()
+  for (const item of items) {
+    const key = item.quarter ?? '—'
+    const list = groups.get(key)
+    if (list) list.push(item)
+    else groups.set(key, [item])
+  }
+  return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b))
+}
 
-  const goTo = (index: number, jump = false) => {
-    const clamped = Math.max(0, Math.min(items.length - 1, index))
-    setActive(clamped)
-    const rail = railRef.current
-    const target = rail?.querySelectorAll<HTMLButtonElement>('.timeline-year')[clamped]
-    if (rail && target) {
-      const left = target.offsetLeft - rail.clientWidth / 2 + target.clientWidth / 2
-      rail.scrollTo({ left: Math.max(0, left), behavior: jump || prefersReducedMotion() ? 'auto' : 'smooth' })
-    }
+/**
+ * `/about` section 03 `timeline` (paper). One idea: eight events.
+ *
+ * Reading-first rework: the horizontal rail carries unique years only, the
+ * active year lists its events with the quarter in the row, and one event can
+ * open a native `<dialog>` with the full record. No filters, no timer, no
+ * auto-advance; everything stays in the DOM. Data and labels come from
+ * `getTimelineData` + `about.timeline.*`; nothing is invented.
+ */
+export default function TimelineSection({ items: providedItems }: { items?: TimelineItem[] }) {
+  const { t } = useTranslation('about')
+  const items = providedItems ?? getTimelineData(t)
+  const grouped = groupByYear(items)
+  const [activeYear, setActiveYear] = useState(grouped[grouped.length - 1]?.[0] ?? '')
+  const [detail, setDetail] = useState<TimelineItem | null>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const railRef = useRef<HTMLDivElement>(null)
+  const [lineWidth, setLineWidth] = useState(0)
+
+  const yearIndex = grouped.findIndex(([year]) => year === activeYear)
+  const activeItems = grouped[yearIndex]?.[1] ?? []
+  const quarterGroups = groupByQuarter(activeItems)
+
+  const goYear = (index: number) => {
+    const next = Math.max(0, Math.min(grouped.length - 1, index))
+    const target = grouped[next]
+    if (target) setActiveYear(target[0])
   }
 
-  // One-time scroll to the latest event on mount (not auto-advancing; no timer).
-  const count = items.length
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setActive(count - 1)
-      const rail = railRef.current
-      const target = rail?.querySelectorAll<HTMLButtonElement>('.timeline-year')[count - 1]
-      if (rail && target) {
-        const left = target.offsetLeft - rail.clientWidth / 2 + target.clientWidth / 2
-        rail.scrollTo({ left: Math.max(0, left), behavior: 'auto' })
-      }
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [count])
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (detail && !dialog.open) dialog.showModal()
+    if (!detail && dialog.open) dialog.close()
+  }, [detail])
 
-  const selected = items[active]
-  const SelectedIcon = selected.icon ?? getTimelineIcon(selected.category)
+  useEffect(() => {
+    const rail = railRef.current
+    const button = rail?.querySelector<HTMLButtonElement>(`[data-year="${activeYear}"]`)
+    if (!rail || !button) return
+    const left = button.offsetLeft - rail.clientWidth / 2 + button.clientWidth / 2
+    rail.scrollTo({ left: Math.max(0, left), behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }, [activeYear])
+
+  useEffect(() => {
+    const rail = railRef.current
+    if (!rail) return
+
+    const measure = () => {
+      const buttons = rail.querySelectorAll<HTMLButtonElement>('[data-year]')
+      const last = buttons[buttons.length - 1]
+      setLineWidth(last ? last.offsetLeft + 4 : 0)
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(rail)
+    return () => observer.disconnect()
+  }, [grouped.length])
+
+  const categoryLabel = (item: TimelineItem) =>
+    item.category
+      ? t(`timeline.categories.${item.category}`, { defaultValue: TIMELINE_CATEGORY_LABELS[item.category] })
+      : '—'
 
   return (
     <Section
       id="timeline"
-      index="03"
+      rule="short"
       eyebrow={t('timeline.eyebrow')}
       title={`${t('timeline.titlePre')} ${t('timeline.titleHighlight')}`}
       lead={t('timeline.subtitle')}
       tone="paper"
-      screens={2}
     >
-      <div className="timeline-interactive">
-        <div className="timeline-rail">
-          <div
-            className="timeline-rail__container timeline-years"
-            role="group"
-            aria-label={`${t('timeline.titlePre')} ${t('timeline.titleHighlight')}`}
-            ref={railRef}
-          >
-            {items.map((item, index) => {
-              const Icon = item.icon ?? getTimelineIcon(item.category)
-              return (
-                <button
-                  key={`year-${item.year}-${item.quarter ?? ''}-${item.title}`}
-                  type="button"
-                  className="timeline-year"
-                  aria-pressed={active === index}
-                  onClick={() => goTo(index)}
-                >
-                  <span className="timeline-year__dot" aria-hidden="true" />
-                  <span className="timeline-year__label tabular-nums">{timeLabel(item)}</span>
-                  <Icon aria-hidden="true" className="h-4 w-4 text-gold" />
-                </button>
-              )
-            })}
-          </div>
-        </div>
+      <div
+        ref={railRef}
+        role="group"
+        aria-label={`${t('timeline.titlePre')} ${t('timeline.titleHighlight')}`}
+        className="ag-no-scrollbar relative flex gap-6 overflow-x-auto pt-6 md:gap-8"
+      >
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-3 h-px bg-line"
+          style={{ width: lineWidth }}
+        />
 
-        <div className="timeline-controls">
-          <button type="button" onClick={() => goTo(active - 1)} aria-label={t('timeline.prev')} className="timeline-ctl u-step inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink hover:border-gold hover:bg-cream disabled:pointer-events-none disabled:opacity-40" disabled={active === 0}>
+        {grouped.map(([year, yearItems]) => {
+          const isActive = year === activeYear
+          return (
+            <button
+              key={year}
+              type="button"
+              data-year={year}
+              aria-pressed={isActive}
+              onClick={() => setActiveYear(year)}
+              className={`relative flex min-w-[7.5rem] flex-1 flex-col items-start gap-1 pb-4 text-left transition-colors duration-200 ${
+                isActive ? 'text-gold-deep' : 'text-muted hover:text-gold-deep'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute -top-4 left-0 h-2 w-2 rounded-full border transition-colors duration-200 ${
+                  isActive ? 'border-gold-deep bg-gold-deep' : 'border-line bg-paper'
+                }`}
+              />
+              <span className="text-2xl font-normal tabular-nums tracking-tight md:text-3xl">{year}</span>
+              <span className="mt-2 text-[0.625rem] font-medium uppercase tracking-[0.16em]">
+                {yearItems.length} {t('timeline.entries')}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="mt-8 flex items-end justify-between gap-6 border-b border-line pb-4">
+        <h3 className="text-3xl font-normal tabular-nums tracking-tight md:text-4xl">{activeYear}</h3>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => goYear(yearIndex - 1)}
+            aria-label={t('timeline.prev')}
+            disabled={yearIndex <= 0}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-gold hover:bg-cream disabled:pointer-events-none disabled:opacity-40"
+          >
             <ChevronLeft aria-hidden="true" className="h-5 w-5" />
           </button>
-          <button type="button" onClick={() => goTo(active + 1)} aria-label={t('timeline.next')} className="timeline-ctl u-step inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink hover:border-gold hover:bg-cream disabled:pointer-events-none disabled:opacity-40" disabled={active === items.length - 1}>
+          <button
+            type="button"
+            onClick={() => goYear(yearIndex + 1)}
+            aria-label={t('timeline.next')}
+            disabled={yearIndex >= grouped.length - 1}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-paper text-ink transition-colors hover:border-gold hover:bg-cream disabled:pointer-events-none disabled:opacity-40"
+          >
             <ChevronRight aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>
-
-        <div className="timeline-detail" aria-live="polite">
-          <span className="timeline-detail__year tabular-nums text-gold-deep">{timeLabel(selected)}</span>
-          <div className="flex items-start gap-3">
-            <SelectedIcon aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-gold-deep" />
-            <h3 className="timeline-detail__title">{selected.title}</h3>
-          </div>
-          <p className="timeline-detail__desc text-muted">{selected.desc}</p>
-          <div className="timeline-detail__rows">
-            <div className="timeline-detail__row">
-              <span>{t('timeline.detailCategory')}</span>
-              <p>{selected.category ?? '—'}</p>
-            </div>
-            <div className="timeline-detail__row">
-              <span>{t('timeline.detailMilestone')}</span>
-              <p>{selected.highlight ? t('timeline.milestone') : '—'}</p>
-            </div>
-            <div className="timeline-detail__row">
-              <span>{t('timeline.detailTags')}</span>
-              <p>{selected.tags && selected.tags.length > 0 ? selected.tags.join(', ') : '—'}</p>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div className="mt-10 md:mt-14">
-        <ol className="grid gap-x-8 md:grid-cols-2">
-          {grouped.map(([year, yearItems]) => (
-            <li key={year} className="mb-8 break-inside-avoid">
-              <h3 className="mb-3 border-b border-line pb-2 text-sm font-medium uppercase tracking-[0.18em] text-gold-deep tabular-nums">{year}</h3>
-              <ol className="space-y-4">
-                {yearItems.map((item) => {
-                  const Icon = item.icon ?? getTimelineIcon(item.category)
-                  return (
-                    <li key={`list-${item.year}-${item.quarter ?? ''}-${item.title}`} className="flex items-start gap-3">
-                      <Icon aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-gold" />
+      <ol>
+        {quarterGroups.map(([quarter, quarterItems]) => (
+          <li
+            key={quarter}
+            className="grid gap-2 border-b border-line py-5 md:grid-cols-[4rem_1fr] md:items-start md:gap-6"
+          >
+            <span className="text-xs font-medium uppercase tracking-[0.16em] text-gold-deep tabular-nums">
+              {quarter}
+            </span>
+
+            <ol className="space-y-5">
+              {quarterItems.map((item) => (
+                <li
+                  key={`${item.year}-${item.quarter ?? ''}-${item.title}`}
+                  className="grid gap-2 md:grid-cols-[1fr_auto] md:items-start md:gap-6"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-start gap-3">
+                      {createElement(item.icon ?? getTimelineIcon(item.category), {
+                        'aria-hidden': 'true',
+                        className: 'mt-0.5 h-4 w-4 shrink-0 text-gold-deep',
+                      })}
                       <div className="min-w-0">
-                        <p className="text-sm font-medium tracking-tight">
-                          {timeLabel(item)} · {item.title}
-                          {item.highlight && <span className="ml-2 text-[0.6875rem] font-medium uppercase tracking-[0.12em] text-gold-deep">{t('timeline.milestone')}</span>}
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-muted">{item.desc}</p>
+                        <h4 className="flex flex-wrap items-center gap-2 text-lg font-normal tracking-tight">
+                          {item.title}
+                          {item.highlight && (
+                            <span className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-gold-deep">
+                              {t('timeline.milestone')}
+                            </span>
+                          )}
+                        </h4>
+                        <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-muted">{item.desc}</p>
+                        {item.tags && item.tags.length > 0 && (
+                          <ul className="mt-2 flex flex-wrap gap-2">
+                            {item.tags.map((tag) => (
+                              <li
+                                key={tag}
+                                className="border border-line px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.1em] text-muted"
+                              >
+                                {tag}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
-                    </li>
-                  )
-                })}
-              </ol>
-            </li>
-          ))}
-        </ol>
-      </div>
+                    </div>
+                  </div>
 
-      <style>{TIMELINE_CSS}</style>
+                  <button
+                    type="button"
+                    onClick={() => setDetail(item)}
+                    className="u-underline min-h-11 justify-self-start text-xs font-medium text-gold-deep md:justify-self-end"
+                  >
+                    {t('timeline.openDetail')}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </li>
+        ))}
+      </ol>
+
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="timeline-detail-title"
+        onClose={() => setDetail(null)}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current?.close()
+        }}
+        className="m-auto w-[min(42rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] border border-line bg-paper p-0 text-ink backdrop:bg-ink/40"
+      >
+        {detail && (
+          <div className="p-6 md:p-8">
+            <div className="flex items-start justify-between gap-6">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep tabular-nums">
+                  {detail.year}
+                  {detail.quarter ? ` · ${detail.quarter}` : ''}
+                </p>
+                <h3 id="timeline-detail-title" className="mt-2 text-2xl font-normal tracking-tight">
+                  {detail.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => dialogRef.current?.close()}
+                aria-label={t('timeline.closeDetail')}
+                className="flex h-11 w-11 shrink-0 items-center justify-center border border-line text-ink transition-colors hover:border-gold hover:bg-cream"
+              >
+                <X aria-hidden="true" className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="mt-4 text-sm leading-relaxed text-muted md:text-base">{detail.desc}</p>
+
+            <dl className="mt-6 border-t border-line">
+              <div className="grid gap-1 border-b border-line py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                <dt className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-gold-deep">
+                  {t('timeline.detailCategory')}
+                </dt>
+                <dd className="text-sm text-muted">{categoryLabel(detail)}</dd>
+              </div>
+              <div className="grid gap-1 border-b border-line py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                <dt className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-gold-deep">
+                  {t('timeline.detailMilestone')}
+                </dt>
+                <dd className="text-sm text-muted">{detail.highlight ? t('timeline.milestone') : '—'}</dd>
+              </div>
+              <div className="grid gap-1 border-b border-line py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                <dt className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-gold-deep">
+                  {t('timeline.detailTags')}
+                </dt>
+                <dd className="text-sm text-muted">
+                  {detail.tags && detail.tags.length > 0 ? detail.tags.join(', ') : '—'}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        )}
+      </dialog>
     </Section>
   )
 }
-
-/** Visual format mirroring `lasuarindo` `.timeline-*`, scoped; no new color/font; no gradient/blur. */
-const TIMELINE_CSS = `
-.timeline-interactive { margin-top: 8px; }
-.timeline-rail { position: relative; width: 100%; padding-top: 18px; overflow: hidden; }
-.timeline-rail__container { display: flex; gap: 36px; }
-.timeline-years { display: flex; position: relative; padding-top: 18px; border-top: 1px solid var(--color-line); overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-.timeline-years::before { content: ''; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--color-line); }
-.timeline-year { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: 12px; min-height: 72px; min-width: 132px; padding: 0; border: 0; background: transparent; font-size: 15px; font-weight: 500; color: var(--color-muted); cursor: pointer; text-align: left; scroll-snap-align: start; }
-.timeline-year__dot { position: absolute; top: -25px; left: 0; width: 14px; height: 14px; border: 2px solid var(--color-line); border-radius: 50%; background: var(--color-paper); }
-.timeline-year:hover { color: var(--color-gold-deep); }
-.timeline-year[aria-pressed='true'] { color: var(--color-gold-deep); }
-.timeline-year[aria-pressed='true'] .timeline-year__dot { border-color: var(--color-gold-deep); background: var(--color-gold-deep); }
-.timeline-controls { display: flex; gap: 8px; margin-top: 12px; }
-.timeline-detail { padding-top: 28px; }
-.timeline-detail__year { display: block; font-size: clamp(48px, 7vw, 88px); font-weight: 400; line-height: 1; letter-spacing: -0.04em; }
-.timeline-detail__title { display: block; margin-top: 12px; font-size: 22px; font-weight: 500; color: var(--color-ink); }
-.timeline-detail__desc { display: block; margin-top: 8px; max-width: 62ch; }
-.timeline-detail__rows { margin-top: 24px; border-top: 1px solid var(--color-line); }
-.timeline-detail__row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-line); }
-.timeline-detail__row span { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold-deep); }
-.timeline-detail__row p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--color-muted); }
-@media (max-width: 560px) { .timeline-detail__row { grid-template-columns: 1fr; gap: 4px; } .timeline-year { min-width: 84px; font-size: 12px; } }
-@media (prefers-reduced-motion: reduce) { .timeline-years { scroll-behavior: auto; } }
-`

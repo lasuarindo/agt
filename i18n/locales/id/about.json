@@ -1,4 +1,10 @@
 {
+  "backedByTitle": "Dipercaya oleh Investor & Backer",
+  "logoWall": {
+    "comingSoon": "Segera hadir",
+    "supporter": "Jadi Mitra",
+    "investor": "Jadi Investor"
+  },
   "hero": {
     "eyebrow": "Tentang Kami",
     "titleTop": "Delapan Tahun",
@@ -15,7 +21,7 @@
     "p2": "<strong>PT. Autentikasi Garda Teknologi</strong> didirikan dengan satu misi sederhana namun ambisius: <em>menciptakan sistem autentikasi yang terjangkau, akurat, dan mudah diadopsi oleh semua brand</em>.",
     "p3": "Kami memulai perjalanan dengan teknologi <strong>algoritma AG 3 lapis</strong> yang dienkripsi MD5 dan terintegrasi dengan database real-time berstandar <strong>ISO/IEC 27000:2016</strong>. Inovasi ini menjadi game-changer bagi industri anti-counterfeit di Indonesia, dan perlahan meluas ke seluruh Asia Pasifik.",
     "quote": "\"Authentic Guards adalah cara paling sederhana untuk memvalidasi keaslian produk anda.\"",
-    "quoteAuthor": "Ryan Othink",
+    "quoteAuthor": "Mochamad Ryan Januar Akbar",
     "quoteRole": "Managing Director",
     "statYearLabel": "Tahun Berdiri",
     "statCodeLabel": "Kode / Hari",
@@ -90,7 +96,17 @@
     "detailYear": "Tahun",
     "detailCategory": "Kategori",
     "detailMilestone": "Milestone",
-    "detailTags": "Tag"
+    "detailTags": "Tag",
+    "entries": "catatan",
+    "openDetail": "Lihat detail",
+    "closeDetail": "Tutup detail",
+    "categories": {
+      "milestone": "Milestone",
+      "achievement": "Prestasi",
+      "partnership": "Kemitraan",
+      "expansion": "Ekspansi",
+      "technology": "Teknologi"
+    }
   },
   "impact": {
     "eyebrow": "Dampak Kami",
@@ -112,13 +128,13 @@
   },
   "office": {
     "eyebrow": "Lokasi Kami",
-    "titlePre": "offices",
-    "titleHighlight": "Pusat",
-    "desc": "Beroffices pusat di {{city}}, {{country}}, dengan akses strategis ke seluruh Asia Pasifik.",
+    "titlePre": "Kantor",
+    "titleHighlight": "Kami",
+    "desc": "Berpusat di {{city}}, {{country}}, dengan jangkauan strategis ke seluruh Asia Pasifik.",
     "addressLabel": "Alamat",
     "phoneLabel": "Telepon",
     "emailLabel": "Email",
-    "mapTitle": "offices Pusat",
+    "mapTitle": "Kantor Pusat",
     "mapLink": "Lihat di Google Maps",
     "hoursLabel": "Jam operasional"
   }

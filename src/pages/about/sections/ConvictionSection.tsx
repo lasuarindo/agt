@@ -13,8 +13,9 @@ const CORE_VALUES: { key: string; icon: LucideIcon }[] = [
 ]
 
 /**
- * `/about` section 02 `conviction` (cream). One idea: mission, vision, values.
- * `about.missionVision` rows + `about.coreValues` 3x2 grid. No images.
+ * `/about` section `conviction` (cream). One idea: mission, vision, values.
+ * Mission and vision are a two-column spread split by a hairline; the values
+ * are index rows connected by one continuous thread. No cards, no serials.
  */
 export default function ConvictionSection() {
   const { t } = useTranslation('about')
@@ -27,45 +28,85 @@ export default function ConvictionSection() {
   return (
     <Section
       id="conviction"
-      index="02"
+      rule="short"
       eyebrow={t('missionVision.eyebrow')}
       title={`${t('missionVision.titlePre')} ${t('missionVision.titleHighlight')}`.trim()}
       lead={t('missionVision.subtitle')}
       tone="cream"
-      screens={2}
     >
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        {missionVision.map((row) => {
+      <div className="grid border-t border-line pt-8 md:grid-cols-2 md:gap-0 md:pt-10">
+        {missionVision.map((row, index) => {
           const Icon = row.icon
+          const letter = row.key === 'mission' ? 'M' : 'V'
+
           return (
-            <article key={row.key} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-6 md:p-8">
-              <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
-                <Icon className="h-6 w-6" />
+            <article
+              key={row.key}
+              className={`relative ${index === 1 ? 'mt-8 md:mt-0 md:border-l md:border-line md:pl-10' : 'md:pr-10'}`}
+            >
+              <span
+                aria-hidden="true"
+                style={{ WebkitTextStroke: '1px var(--color-sand)' }}
+                className="pointer-events-none absolute right-0 top-0 select-none text-[5rem] font-normal leading-none text-transparent opacity-60 md:text-[6rem]"
+              >
+                {letter}
               </span>
-              <p className="mt-5 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{row.subtitle}</p>
-              <h3 className="mt-1 text-xl font-normal tracking-tight md:text-2xl">{row.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">{row.content}</p>
+
+              <div className="relative">
+                <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">
+                  <Icon aria-hidden="true" className="h-4 w-4" />
+                  {row.subtitle}
+                </div>
+                <h3 className="mt-4 max-w-[16ch] text-2xl font-normal leading-tight tracking-tight md:text-3xl">
+                  {row.title}
+                </h3>
+                <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-muted md:text-base">
+                  {row.content}
+                </p>
+              </div>
             </article>
           )
         })}
       </div>
 
-      <div className="mt-10 md:mt-14">
-        <div className="mb-6 flex items-center gap-3">
-          <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">{t('coreValues.eyebrow')}</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      <div className="mt-12 md:mt-16">
+        <div className="mb-5 flex items-center gap-3">
+          <span className="text-xs font-medium uppercase tracking-[0.18em] text-gold-deep">
+            {t('coreValues.eyebrow')}
+          </span>
+          <span aria-hidden="true" className="h-px w-16 bg-line" />
         </div>
 
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
-          {CORE_VALUES.map((value) => {
+        <ul>
+          {CORE_VALUES.map((value, index) => {
             const Icon = value.icon
+            const first = index === 0
+            const last = index === CORE_VALUES.length - 1
+
             return (
-              <li key={value.key} className="u-lift rounded-[var(--radius-card)] border border-line bg-paper p-5 md:p-6">
-                <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-cream text-gold-deep">
-                  <Icon className="h-5 w-5" />
+              <li key={value.key} className="group grid grid-cols-[1.5rem_1fr] gap-4">
+                <span className="relative flex justify-center">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-1/2 w-px -translate-x-1/2 bg-line ${first ? 'top-6' : 'top-0'} ${last ? 'h-6' : 'bottom-0'}`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="relative mt-5 h-2 w-2 rotate-45 border border-gold bg-cream transition-colors duration-300 group-hover:bg-gold"
+                  />
                 </span>
-                <h3 className="mt-3 text-lg font-normal tracking-tight md:text-xl">{t(`coreValues.${value.key}Title`)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{t(`coreValues.${value.key}Desc`)}</p>
+
+                <div className="border-b border-line py-5">
+                  <div className="flex items-center gap-3">
+                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-gold-deep" />
+                    <h3 className="text-lg font-normal tracking-tight md:text-xl">
+                      {t(`coreValues.${value.key}Title`)}
+                    </h3>
+                  </div>
+                  <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted">
+                    {t(`coreValues.${value.key}Desc`)}
+                  </p>
+                </div>
               </li>
             )
           })}
