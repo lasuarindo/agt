@@ -3,17 +3,17 @@ import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { ArrowRight, Clock } from 'lucide-react'
 import { getPrivacyData } from '@/pages/legal/pages/privacy-policy/data'
-import PendahuluanRenderer from '@/pages/legal/pages/privacy-policy/sections/PendahuluanRenderer'
-import InformasiDikumpulkanRenderer from '@/pages/legal/pages/privacy-policy/sections/InformasiDikumpulkanRenderer'
-import PenggunaanInformasiRenderer from '@/pages/legal/pages/privacy-policy/sections/PenggunaanInformasiRenderer'
-import BerbagiInformasiRenderer from '@/pages/legal/pages/privacy-policy/sections/BerbagiInformasiRenderer'
-import KeamananDataRenderer from '@/pages/legal/pages/privacy-policy/sections/KeamananDataRenderer'
-import RetensiDataRenderer from '@/pages/legal/pages/privacy-policy/sections/RetensiDataRenderer'
-import HakAndaRenderer from '@/pages/legal/pages/privacy-policy/sections/HakAndaRenderer'
+import IntroductionRenderer from '@/pages/legal/pages/privacy-policy/sections/IntroductionRenderer'
+import InformationCollectedRenderer from '@/pages/legal/pages/privacy-policy/sections/InformationCollectedRenderer'
+import InformationUsageRenderer from '@/pages/legal/pages/privacy-policy/sections/InformationUsageRenderer'
+import InformationSharingRenderer from '@/pages/legal/pages/privacy-policy/sections/InformationSharingRenderer'
+import DataSecurityRenderer from '@/pages/legal/pages/privacy-policy/sections/DataSecurityRenderer'
+import DataRetentionRenderer from '@/pages/legal/pages/privacy-policy/sections/DataRetentionRenderer'
+import YourRightsRenderer from '@/pages/legal/pages/privacy-policy/sections/YourRightsRenderer'
 import CookiesRenderer from '@/pages/legal/pages/privacy-policy/sections/CookiesRenderer'
-import AnakDiBawahUmurRenderer from '@/pages/legal/pages/privacy-policy/sections/AnakDiBawahUmurRenderer'
-import PerubahanKebijakanRenderer from '@/pages/legal/pages/privacy-policy/sections/PerubahanKebijakanRenderer'
-import KontakKamiRenderer from '@/pages/legal/pages/privacy-policy/sections/KontakKamiRenderer'
+import MinorsRenderer from '@/pages/legal/pages/privacy-policy/sections/MinorsRenderer'
+import PolicyChangesRenderer from '@/pages/legal/pages/privacy-policy/sections/PolicyChangesRenderer'
+import ContactUsRenderer from '@/pages/legal/pages/privacy-policy/sections/ContactUsRenderer'
 
 // ============================================================================
 // MAIN CONTENT
@@ -30,17 +30,17 @@ export default function PrivacyPolicyContent() {
       transition={{ duration: 0.5, delay: 0.1 }}
       className="lg:col-span-9 space-y-16"
     >
-      <PendahuluanRenderer />
-      <InformasiDikumpulkanRenderer />
-      <PenggunaanInformasiRenderer />
-      <BerbagiInformasiRenderer />
-      <KeamananDataRenderer />
-      <RetensiDataRenderer />
-      <HakAndaRenderer />
+      <IntroductionRenderer />
+      <InformationCollectedRenderer />
+      <InformationUsageRenderer />
+      <InformationSharingRenderer />
+      <DataSecurityRenderer />
+      <DataRetentionRenderer />
+      <YourRightsRenderer />
       <CookiesRenderer />
-      <AnakDiBawahUmurRenderer />
-      <PerubahanKebijakanRenderer />
-      <KontakKamiRenderer />
+      <MinorsRenderer />
+      <PolicyChangesRenderer />
+      <ContactUsRenderer />
 
       {/* LAST UPDATED */}
       <motion.div
