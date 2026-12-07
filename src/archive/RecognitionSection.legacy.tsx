@@ -37,7 +37,6 @@ export default function RecognitionSection() {
       title={`${t('overview:awards.titlePre')} ${t('overview:awards.titleHighlight')}`}
       lead={t('overview:awards.subtitle')}
       tone="paper"
-      screens={2}
     >
       {/* Awards */}
       <ul className="grid gap-4 md:grid-cols-2 md:gap-6">

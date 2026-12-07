@@ -3,6 +3,7 @@ import { ScrollRestoration, Outlet, useLocation } from 'react-router';
 import HeaderMain from '@/app/layout/Header';
 import FooterMain from '@/app/layout/Footer';
 import RouteLoading from '@/app/layout/RouteLoading';
+import { ScrollToTop } from '@/shared/ui/ScrollToTop';
 
 
 
@@ -21,6 +22,8 @@ export default function LayoutMain() {
       
       <FooterMain />
       
+      <ScrollToTop />
+
       <ScrollRestoration />
     </>
   );
