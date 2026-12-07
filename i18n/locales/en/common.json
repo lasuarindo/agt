@@ -4,6 +4,8 @@
     "tagline": "Technology"
   },
   "language": "Language",
+  "backToTop": "Back to top",
+  "loadingPage": "Loading page...",
   "nav": {
     "home": "Home",
     "about": "About",
@@ -19,7 +21,7 @@
     "copyright": "© {{year}} PT. Autentikasi Garda Teknologi"
   },
   "footer": {
-    "description": "The First Anti-Counterfeit System in Asia Pacific. Protecting products and building consumer trust with advanced authentication technology since 2017.",
+    "description": "The first anti-counterfeit system in Asia Pacific. Protecting products and building consumer trust since 2017.",
     "since2017": "Since 2017",
     "madeInIndonesia": "Made in Indonesia",
     "contact": {
