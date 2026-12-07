@@ -5,7 +5,7 @@ import PolicySection from '@/pages/legal/pages/privacy-policy/components/PolicyS
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 import iconMap from '@/pages/legal/pages/privacy-policy/components/IconMap'
 
-export default function KontakKamiRenderer() {
+export default function ContactUsRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).kontakKami
   const ui = t('ui', { returnObjects: true }) as Record<string, string>

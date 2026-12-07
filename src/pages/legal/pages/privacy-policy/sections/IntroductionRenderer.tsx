@@ -7,7 +7,7 @@ import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 // ============================================================================
 // SECTION RENDERERS
 // ============================================================================
-export default function PendahuluanRenderer() {
+export default function IntroductionRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).pendahuluan
   return (

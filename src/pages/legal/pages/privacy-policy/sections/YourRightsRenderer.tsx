@@ -6,7 +6,7 @@ import CalloutBox from '@/pages/legal/pages/privacy-policy/components/CalloutBox
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 import iconMap from '@/pages/legal/pages/privacy-policy/components/IconMap'
 
-export default function HakAndaRenderer() {
+export default function YourRightsRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).hakAnda
   return (

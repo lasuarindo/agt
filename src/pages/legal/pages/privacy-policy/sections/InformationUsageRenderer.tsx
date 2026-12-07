@@ -5,7 +5,7 @@ import CalloutBox from '@/pages/legal/pages/privacy-policy/components/CalloutBox
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 import iconMap from '@/pages/legal/pages/privacy-policy/components/IconMap'
 
-export default function PenggunaanInformasiRenderer() {
+export default function InformationUsageRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).penggunaanInformasi
   return (

@@ -4,7 +4,7 @@ import PolicySection from '@/pages/legal/pages/privacy-policy/components/PolicyS
 import CalloutBox from '@/pages/legal/pages/privacy-policy/components/CalloutBox'
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 
-export default function AnakDiBawahUmurRenderer() {
+export default function MinorsRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).anakDiBawahUmur
   return (

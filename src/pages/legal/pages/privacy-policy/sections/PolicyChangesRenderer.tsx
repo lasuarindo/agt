@@ -3,7 +3,7 @@ import { getPrivacyData } from '@/pages/legal/pages/privacy-policy/data'
 import PolicySection from '@/pages/legal/pages/privacy-policy/components/PolicySection'
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 
-export default function PerubahanKebijakanRenderer() {
+export default function PolicyChangesRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).perubahanKebijakan
   return (

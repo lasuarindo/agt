@@ -6,7 +6,7 @@ import DataList from '@/pages/legal/pages/privacy-policy/components/DataList'
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 import iconMap from '@/pages/legal/pages/privacy-policy/components/IconMap'
 
-export default function InformasiDikumpulkanRenderer() {
+export default function InformationCollectedRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).informasiYangDikumpulkan
   return (

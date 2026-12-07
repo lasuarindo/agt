@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { getPrivacyData } from '@/pages/legal/pages/privacy-policy/data'
 import PolicySection from '@/pages/legal/pages/privacy-policy/components/PolicySection'
 
-export default function RetensiDataRenderer() {
+export default function DataRetentionRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).retensiData
   const th = data.tableHeaders

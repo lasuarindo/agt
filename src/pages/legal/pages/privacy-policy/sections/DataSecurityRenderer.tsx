@@ -5,7 +5,7 @@ import PolicySection from '@/pages/legal/pages/privacy-policy/components/PolicyS
 import CalloutBox from '@/pages/legal/pages/privacy-policy/components/CalloutBox'
 import RichText from '@/pages/legal/pages/privacy-policy/components/RichText'
 
-export default function KeamananDataRenderer() {
+export default function DataSecurityRenderer() {
   const { t } = useTranslation('privacy')
   const data = getPrivacyData(t).keamananData
   const ui = t('ui', { returnObjects: true }) as Record<string, string>
