@@ -110,6 +110,13 @@
   "ctaSection": {
     "title": "Authentication Consultation"
   },
+  "officesSection": {
+    "eyebrow": "Where We Are",
+    "titlePre": "Three Offices",
+    "titleHighlight": "One Reach",
+    "lead": "Jakarta as the headquarters, Bandung for West Java, and Singapore as the Southeast Asia regional hub.",
+    "mapLink": "Open map"
+  },
   "homeContent": {
     "svc1Industries": "Pharmaceuticals · Cosmetics · Electronics · Spirits",
     "svc2Industries": "Fashion · Apparel · Footwear · Accessories",

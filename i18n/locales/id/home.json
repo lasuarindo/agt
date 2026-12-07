@@ -110,6 +110,13 @@
   "ctaSection": {
     "title": "Konsultasi Autentikasi"
   },
+  "officesSection": {
+    "eyebrow": "Kehadiran Kami",
+    "titlePre": "Tiga Kantor",
+    "titleHighlight": "Satu Jangkauan",
+    "lead": "Jakarta sebagai pusat, Bandung untuk wilayah Jawa Barat, dan Singapura sebagai hub regional Asia Tenggara.",
+    "mapLink": "Buka peta"
+  },
   "homeContent": {
     "svc1Industries": "Farmasi · Kosmetik · Elektronik · Minuman Keras",
     "svc2Industries": "Fashion · Apparel · Footwear · Accessories",
