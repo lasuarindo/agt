@@ -5,7 +5,7 @@ import ErrorPage from '@/pages/error/ErrorPage'
 import { 
   HomePage, AboutPage, ServicesPage, TechnologyPage, PartnersPage, ContactPage,
   FAQPage, PrivacyPolicyPage, TermsPage, OurTeamPage, OurClientsPage, AwardsPage,
-  ServiceHologramDetailPage, ServiceTafetaDetailPage, NotFoundPage
+  ServiceHologramDetailPage, ServiceTafetaDetailPage, NotFoundPage, AboutVisualsPreviewPage, OurTeamPreviewPage
 } from '@/app/router/pages'
 
 export const router = createBrowserRouter([ 
@@ -19,6 +19,12 @@ export const router = createBrowserRouter([
         path: '',
         element: <HomePage />
       },
+      ...(import.meta.env.DEV
+        ? [{ path: '/dev/our-team', element: <OurTeamPreviewPage /> }]
+        : []),
+      ...(import.meta.env.DEV
+        ? [{ path: '/dev/about-visuals', element: <AboutVisualsPreviewPage /> }]
+        : []),
       {
         path: '/about',
         children: [

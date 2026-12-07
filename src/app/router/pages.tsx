@@ -27,6 +27,8 @@ const AwardsPage = lazy(() => import('@/pages/about/pages/awards/Awards'));
 const ServiceHologramDetailPage = lazy(() => import('@/pages/services/pages/hologram/Hologram'));
 const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/pages/tafeta/Tafeta'));
 const NotFoundPage = lazy(() => import('@/pages/not-found/NotFound'));
+const OurTeamPreviewPage = lazy(() => import('@/pages/about/pages/our-team/OurTeamPreview'));
+const AboutVisualsPreviewPage = lazy(() => import('@/pages/about/components/AboutVisualsPreview'));
 
 
 
@@ -59,5 +61,7 @@ export {
   AwardsPage,
   ServiceHologramDetailPage,
   ServiceTafetaDetailPage,
-  NotFoundPage
+  NotFoundPage,
+  AboutVisualsPreviewPage,
+  OurTeamPreviewPage
 }
