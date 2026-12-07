@@ -27,10 +27,14 @@ are not missing polish; they are excluded by kind (`service`, site-kind `other`)
 `src/app/styles/index.css` `@theme` is the single source of truth. `design.tokens.json` mirrors it for
 tools. Do not add a third copy.
 
+Radius follows three tiers: **controls** use `--radius-card` (1rem), **editorial surfaces**
+(panels, ledgers, tags, stamps, modals, logo walls) are square, and only genuinely circular
+shapes (dots, progress ring, avatars) use a full radius.
+
 | Token | Value | CSS variable | Use |
 | --- | --- | --- | --- |
 | ink | `#1a1a1a` | `--color-ink` | primary text, solid button, dark closing section |
-| ink-soft | `#2a2a2a` | `--color-ink-soft` | reserved |
+| ink-soft | `#2a2a2a` | `--color-ink-soft` | CTA band above the footer |
 | gold | `#c5a059` | `--color-gold` | hairlines, diagram ticks |
 | gold-deep | `#8c6f3d` | `--color-gold-deep` | highlights, eyebrow labels, links |
 | cream | `#faf8f5` | `--color-cream` | hero and calm section grounds |
@@ -85,7 +89,11 @@ Order is fixed. Do not add a section between these rows.
 | `technology` | five layers, one system | five stacked bands, `L01`–`L05` | cream | `02` |
 | `company` | eight years of authenticity | three milestones with real descriptions | paper | `03` |
 | `proof` | real brand partners | up to eight client marks: logo, name, since; view-all link | cream | `04` |
-| `contact-cta` | one action: consultation | one outlined button | ink | `05` |
+| `offices` | three offices, one reach | three-column contact ledger: city, address, phone, map | paper | `05` |
+| `contact-cta` | one action: consultation | one outlined button | ink | `06` |
+
+Recorded 2026-12-07: `offices` was added between `proof` and `contact-cta`; the full office
+detail (hours, emails, social) stays on `/about` and `/contact`.
 
 The hero repeats the motif as `AG / 2017 / Asia Pacific` above its fact dock. Supporters, investors,
 media coverage and the timeline belong on `/about`, not here.
@@ -96,19 +104,33 @@ Statement hero `AG` plus numbered sections in fixed order; one idea per section;
 content-sized and may vary in length; no new sections inserted. The hero carries the entrance
 treatment only.
 
+Recorded 2026-12-07: section layouts alternate (editorial spread, fact grid, ledger rows) and no
+serial numbers are rendered on this page. Part markers were tried and removed again because
+their labels duplicated the section eyebrows. Two content blocks (`impact`, `recognition`) use
+the same one-time `Reveal` as the home motion set.
+
+Timeline reworked 2026-12-07 for reading: the rail carries unique years only, the quarter sits in
+each event row, and one event opens a native `<dialog>` with the full record. The duplicated full
+list below the rail was removed; all events stay reachable through the year rail.
+
+Supported-by split 2026-12-07 (user-approved): `supported-by` now carries strategic partner marks
+only, and the new `backed-by` row carries investor and backer marks. This is the one recorded
+exception to "no new sections inserted"; `media-coverage` and `contact-cta` moved to `10`/`11`.
+
 | `id` | One idea | Visual | Tone | Index |
 | --- | --- | --- | --- | --- |
 | `about-hero` | eight years protecting authenticity | hero statement, "Since 2017", one CTA `/contact` | cream | `AG` |
 | `story` | it began with concern | story paragraphs plus a type-led quote | paper | `01` |
 | `conviction` | mission, vision, values | mission/vision plus a 3×2 values grid | cream | `02` |
-| `timeline` | eight events, six highlights | horizontal year rail, year dots, detail panel, prev/next, one-time scroll to latest, `aria-live`; full list grouped by year; no filters | paper | `03` |
+| `timeline` | eight events, six highlights | unique-year rail, active-year event list with the quarter per row, detail dialog, prev/next; no filters | paper | `03` |
 | `impact` | numbers that speak | six static facts, no counters | cream | `04` |
 | `people` | led by experts | four leadership members plus overview; link `/about/our-team` | paper | `05` |
 | `offices` | three offices, one reach | offices, hours and maps | cream | `06` |
 | `recognition` | recognised by industry | awards and certifications, dense; link `/about/awards` | paper | `07` |
-| `supported-by` | supported by | supporters plus investors/backers; overview summaries | cream | `08` |
-| `media-coverage` | covered by media | media coverage; overview summary | paper | `09` |
-| `contact-cta` | one action: consultation | one outlined button `/contact` | ink | `10` |
+| `supported-by` | supported by | strategic partner marks | cream | `08` |
+| `backed-by` | backed by | investor and backer marks | paper | `09` |
+| `media-coverage` | covered by media | two-column press index: year, outlet, title, outbound arrow | paper | `10` |
+| `contact-cta` | one action: consultation | one outlined button `/contact` | ink | `11` |
 
 `/about/our-team` and `/about/awards` remain standalone routes, not anchors. They use the same
 `Section` and `Button` grammar, are richer than the `/about` summaries, and have no filters. When
@@ -151,7 +173,15 @@ moment**; everything else is quiet feedback.
   readable, and a failed script leaves the page visible.
 - **Not allowed:** fade/rise/parallax on scroll, tilt, count-up on scroll, cursor followers,
   scroll-jacking, text scramble, autoplay carousels, timed tabs and gradient blobs. The only
-  exceptions are the manual scroll rail and the logo marquee below.
+  exceptions are the manual scroll rail, the logo marquee and the recorded home motion set below.
+
+### Home motion set (recorded 2026-12-07)
+
+The home page carries one controlled layer in addition to the hero entrance: one-time 450ms
+section reveals (`Reveal`), a 55s fact ticker, a 48s client marquee, a 70s seal rotation, a
+scroll-drawn year thread and a hairline scroll progress. It uses `transform` and `opacity` only,
+runs once, pauses on hover/focus where it moves continuously, and stops completely under
+`prefers-reduced-motion`. No parallax, tilt, count-up, scroll-jacking or autoplay carousel is added.
 
 ### Logo marquee exception
 
@@ -162,6 +192,12 @@ A single logo strip may scroll automatically, and only under all of these condit
 - Pauses on hover and on keyboard focus; the duplicated track is `aria-hidden`.
 - With `prefers-reduced-motion` the strip becomes a static wrapped grid.
 - It carries no text, figures or claims, and it never blocks reading.
+
+## Home text ticker exception
+
+The home page may carry one text ticker built only from existing i18n facts. It is slow and
+constant (55s), pauses on hover and focus, duplicates its track as `aria-hidden`, and becomes a
+static row under `prefers-reduced-motion`. It carries no new claims or figures.
 
 ## Manual scroll rail exception
 
@@ -232,3 +268,4 @@ These are settled. Do not re-deal them without a recorded design decision.
 | palette | client brand (ink/gold/cream) | the dealt `card-pastels` pink clashes with the logo |
 | type pairing | `onest` | calm, readable, trusted for services |
 | moment | `pinned-chapters` | needs three real step photographs |
+| home motion set | reveals + ticker + seal + client marquee | user-approved 2026-12-07; reduced-motion safe |

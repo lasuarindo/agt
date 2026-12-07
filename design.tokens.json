@@ -4,7 +4,7 @@
   "$checkNote": "The helper lives in the uncommitted .opencode workspace; on a fresh clone compare these values with the @theme block in src/index.css.",
   "colors": {
     "ink": { "value": "#1a1a1a", "cssVar": "--color-ink", "use": "text, solid button, dark closing section" },
-    "ink-soft": { "value": "#2a2a2a", "cssVar": "--color-ink-soft", "use": "reserved" },
+    "ink-soft": { "value": "#2a2a2a", "cssVar": "--color-ink-soft", "use": "CTA band above the footer" },
     "gold": { "value": "#c5a059", "cssVar": "--color-gold", "use": "hairlines, diagram ticks" },
     "gold-deep": { "value": "#8c6f3d", "cssVar": "--color-gold-deep", "use": "highlights, labels, links" },
     "cream": { "value": "#faf8f5", "cssVar": "--color-cream", "use": "hero and calm grounds" },
@@ -49,15 +49,25 @@
       "technology": "02",
       "company": "03",
       "proof": "04",
-      "contact-cta": "05"
+      "offices": "05",
+      "contact-cta": "06"
     },
     "layerCodes": "L01-L05",
-    "numerals": "tabular-nums, no extra font"
+    "numerals": "tabular-nums, no extra font",
+    "guilloche": "flat security-print line pattern on the hero ground",
+    "seal": "ring text from existing copy, 70s rotation, still under reduced motion"
   },
   "motion": {
     "heroEnter": "u-enter on #hero only, once on load",
     "hover": ["u-lift", "u-step", "u-zoom", "u-underline"],
-    "scrollLinked": false,
+    "scrollLinked": "home only: one-time section reveals, fact ticker, client marquee, seal rotation, year thread, scroll progress (recorded 2026-12-07)",
+    "homeMotion": {
+      "reveal": "450ms, once, 16px rise",
+      "factTicker": "55s loop, pauses on hover/focus",
+      "clientMarquee": "48s loop, pauses on hover/focus",
+      "seal": "70s rotation",
+      "thread": "900ms draw, once"
+    },
     "reducedMotion": "everything visible and still"
   },
   "frozenDeals": {
