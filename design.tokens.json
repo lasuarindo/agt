@@ -36,8 +36,9 @@
   "layout": {
     "wrapMax": "80rem",
     "gutter": "1rem / 2rem from 768px",
-    "sectionHeight": "calc(var(--h) * 100svh)",
-    "screens": [1, 2],
+    "sectionPad": "clamp(4rem, 8vw, 7rem)",
+    "sectionPadDense": "clamp(3rem, 6vw, 5rem)",
+    "sectionHeight": "content-driven; no min-height: 100svh",
     "tapTargetMin": "44px"
   },
   "motif": {

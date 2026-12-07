@@ -6,7 +6,7 @@
     "titleLine2": "Terdepan di Indonesia",
     "desc": "Teknologi anti-pemalsuan pertama di Indonesia yang membantu produsen dan konsumen bekerja sama mengidentifikasi dan menghentikan aktivitas pemalsuan. Menggabungkan algoritma AG 3 lapis, hash MD5, dan standar ISO/IEC 27000:2016 untuk proteksi supply chain yang tak tertandingi.",
     "stat1": "ISO/IEC 27000:2016",
-    "stat2": "100M+ Kode / Hari",
+    "stat2": "100M Kode / Hari",
     "stat3": "ISO/IEC 18004:2015"
   },
   "core": {
@@ -114,7 +114,7 @@
           "Multi-region availability"
         ],
         "stats": [
-          { "value": "100M+", "label": "Kode / Hari" },
+          { "value": "100M", "label": "Kode / Hari" },
           { "value": "ISO", "label": "27000:2016" }
         ]
       },
