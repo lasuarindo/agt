@@ -9,7 +9,7 @@ import { useContactForm } from './use-contact-form'
  */
 export default function FormFocus({ id = 'contact-form-b' }: { id?: string }) {
   const { t } = useTranslation('contact')
-  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit } = useContactForm()
+  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, clearStatus } = useContactForm()
   const responseTimes = t('form.response', { returnObjects: true }) as { label: string; time: string }[]
   const guarantees = t('form.guarantee', { returnObjects: true }) as string[]
 
@@ -27,7 +27,7 @@ export default function FormFocus({ id = 'contact-form-b' }: { id?: string }) {
     >
       <div className="max-w-3xl">
         <form onSubmit={handleSubmit} className="border border-line bg-cream p-5 md:p-8">
-          <FormStatus status={submitStatus} />
+          <FormStatus status={submitStatus} onDismiss={clearStatus} />
 
           <div className="space-y-6">
             <ContactFields
@@ -41,7 +41,6 @@ export default function FormFocus({ id = 'contact-form-b' }: { id?: string }) {
             <PrivacyNote />
             <SubmitButton
               isSubmitting={isSubmitting}
-              submitStatus={submitStatus}
               className="w-full"
             />
           </div>

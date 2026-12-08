@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { X } from 'lucide-react'
 import { Section } from '@/shared/ui/Section'
 import {
   CategoryPicker,
@@ -47,8 +48,8 @@ const FIELD_LABEL_KEYS: Partial<Record<keyof ContactFormData, string>> = {
  * is a single seam in `useContactForm`; error copy is in i18n.
  */
 export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
-  const { t } = useTranslation('contact')
-  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, retry } =
+  const { t } = useTranslation(['contact', 'common'])
+  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, retry, clearStatus } =
     useContactForm({ draftKey: 'contact-form-draft' })
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, ContactFieldErrorCode>>>({})
   const [trap, setTrap] = useState('')
@@ -108,12 +109,24 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
 
         <div className="grid lg:grid-cols-[1fr_19rem]">
           <form noValidate onSubmit={onSubmit} className="p-5 md:p-8">
-            <FormStatus status={submitStatus} />
+            <FormStatus status={submitStatus} onDismiss={clearStatus} />
 
             {submitStatus === 'error' && (
               <div role="alert" className="mb-6 border border-line bg-cream p-4">
-                <p className="text-sm font-medium">{t('form.errorTitle')}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{t('form.errorDesc')}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{t('form.errorTitle')}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{t('form.errorDesc')}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={clearStatus}
+                    aria-label={t('common:dialog.close')}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-muted transition-colors hover:text-ink"
+                  >
+                    <X aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={retry}
@@ -126,7 +139,17 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
 
             {errorCount > 0 && (
               <div role="alert" className="mb-6 border border-line bg-cream p-4">
-                <p className="text-sm font-medium">{t('form.errorSummary', { n: errorCount })}</p>
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-sm font-medium">{t('form.errorSummary', { n: errorCount })}</p>
+                  <button
+                    type="button"
+                    onClick={() => setErrors({})}
+                    aria-label={t('common:dialog.close')}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-muted transition-colors hover:text-ink"
+                  >
+                    <X aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
                 <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {Object.keys(errors).map((field) => (
                     <li key={field}>
@@ -206,7 +229,7 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
               <div className="max-w-[52ch]">
                 <PrivacyNote />
               </div>
-              <SubmitButton isSubmitting={isSubmitting} submitStatus={submitStatus} className="shrink-0" />
+              <SubmitButton isSubmitting={isSubmitting} className="shrink-0" />
             </div>
           </form>
 

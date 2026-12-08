@@ -9,7 +9,7 @@ import { useContactForm } from './use-contact-form'
  */
 export default function FormRows({ id = 'contact-form-d' }: { id?: string }) {
   const { t } = useTranslation('contact')
-  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit } = useContactForm()
+  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, clearStatus } = useContactForm()
   const responseTimes = t('form.response', { returnObjects: true }) as { label: string; time: string }[]
   const guarantees = t('form.guarantee', { returnObjects: true }) as string[]
 
@@ -27,7 +27,7 @@ export default function FormRows({ id = 'contact-form-d' }: { id?: string }) {
     >
       <div className="grid gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
         <form onSubmit={handleSubmit}>
-          <FormStatus status={submitStatus} />
+          <FormStatus status={submitStatus} onDismiss={clearStatus} />
 
           <div className="border-t border-line">
             <ContactFields
@@ -42,7 +42,7 @@ export default function FormRows({ id = 'contact-form-d' }: { id?: string }) {
             <div className="max-w-[52ch]">
               <PrivacyNote />
             </div>
-            <SubmitButton isSubmitting={isSubmitting} submitStatus={submitStatus} className="shrink-0" />
+            <SubmitButton isSubmitting={isSubmitting} className="shrink-0" />
           </div>
         </form>
 

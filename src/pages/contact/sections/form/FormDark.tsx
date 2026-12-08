@@ -10,7 +10,7 @@ import { useContactForm } from './use-contact-form'
  */
 export default function FormDark({ id = 'contact-form-c' }: { id?: string }) {
   const { t } = useTranslation('contact')
-  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit } = useContactForm()
+  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, clearStatus } = useContactForm()
   const responseTimes = t('form.response', { returnObjects: true }) as { label: string; time: string }[]
   const guarantees = t('form.guarantee', { returnObjects: true }) as string[]
 
@@ -28,7 +28,7 @@ export default function FormDark({ id = 'contact-form-c' }: { id?: string }) {
     >
       <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:gap-12">
         <form onSubmit={handleSubmit} className="border border-sand/30 bg-paper p-5 text-ink md:p-8">
-          <FormStatus status={submitStatus} />
+          <FormStatus status={submitStatus} onDismiss={clearStatus} />
 
           <div className="space-y-6">
             <ContactFields
@@ -42,7 +42,6 @@ export default function FormDark({ id = 'contact-form-c' }: { id?: string }) {
             <PrivacyNote />
             <SubmitButton
               isSubmitting={isSubmitting}
-              submitStatus={submitStatus}
               className="w-full"
             />
           </div>

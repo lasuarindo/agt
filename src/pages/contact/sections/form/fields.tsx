@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Loader2,
   Send,
+  X,
 } from 'lucide-react'
 import { CONTACT_CATEGORIES } from './categories'
 import { MESSAGE_MAX, SUBJECT_MAX } from './limits'
@@ -320,22 +321,38 @@ export function PrivacyNote() {
   )
 }
 
-export function FormStatus({ status }: { status: 'idle' | 'success' | 'error' }) {
-  const { t } = useTranslation('contact')
+export function FormStatus({
+  status,
+  onDismiss,
+}: {
+  status: 'idle' | 'success' | 'error'
+  onDismiss?: () => void
+}) {
+  const { t } = useTranslation(['contact', 'common'])
 
   return (
     <div
       role="status"
       aria-live="polite"
-      className={status === 'success' ? 'border border-line bg-paper p-4' : 'sr-only'}
+      className={status === 'success' ? 'mb-6 border border-line bg-paper p-4' : 'sr-only'}
     >
       {status === 'success' && (
         <div className="flex items-start gap-3">
           <CheckCircle2 aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="text-sm font-medium">{t('form.successTitle')}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{t('form.successDesc')}</p>
           </div>
+          {onDismiss && (
+            <button
+              type="button"
+              onClick={onDismiss}
+              aria-label={t('common:dialog.close')}
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-muted transition-colors hover:text-ink"
+            >
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -344,11 +361,9 @@ export function FormStatus({ status }: { status: 'idle' | 'success' | 'error' })
 
 export function SubmitButton({
   isSubmitting,
-  submitStatus,
   className = '',
 }: {
   isSubmitting: boolean
-  submitStatus: 'idle' | 'success' | 'error'
   className?: string
 }) {
   const { t } = useTranslation('contact')
@@ -356,18 +371,13 @@ export function SubmitButton({
   return (
     <button
       type="submit"
-      disabled={isSubmitting || submitStatus === 'success'}
+      disabled={isSubmitting}
       className={`u-step inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-card)] bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-gold-deep disabled:pointer-events-none disabled:opacity-60 md:text-base ${className}`}
     >
       {isSubmitting ? (
         <>
           <Loader2 aria-hidden="true" className="h-5 w-5 animate-spin" />
           {t('form.sending')}
-        </>
-      ) : submitStatus === 'success' ? (
-        <>
-          <CheckCircle2 aria-hidden="true" className="h-5 w-5" />
-          {t('form.sent')}
         </>
       ) : (
         <>

@@ -119,5 +119,16 @@ export function useContactForm({ draftKey }: { draftKey?: string } = {}) {
     void send()
   }
 
-  return { formData, isSubmitting, submitStatus, setField, handleChange, handleSubmit, retry }
+  const clearStatus = () => setSubmitStatus('idle')
+
+  return {
+    formData,
+    isSubmitting,
+    submitStatus,
+    setField,
+    handleChange,
+    handleSubmit,
+    retry,
+    clearStatus,
+  }
 }

@@ -17,7 +17,7 @@ import { MESSAGE_MAX, SUBJECT_MAX } from './limits'
  */
 export default function FormWide({ id = 'contact-form-f' }: { id?: string }) {
   const { t } = useTranslation('contact')
-  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit } = useContactForm()
+  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, clearStatus } = useContactForm()
   const responseTimes = t('form.response', { returnObjects: true }) as { label: string; time: string }[]
   const guarantees = t('form.guarantee', { returnObjects: true }) as string[]
 
@@ -35,7 +35,7 @@ export default function FormWide({ id = 'contact-form-f' }: { id?: string }) {
     >
       <form onSubmit={handleSubmit} className="border border-line bg-paper">
         <div className="p-5 md:p-8">
-          <FormStatus status={submitStatus} />
+          <FormStatus status={submitStatus} onDismiss={clearStatus} />
 
           <CategoryPicker value={formData.category} onChange={(value) => setField('category', value)} />
 
@@ -109,7 +109,7 @@ export default function FormWide({ id = 'contact-form-f' }: { id?: string }) {
           <div className="max-w-[52ch]">
             <PrivacyNote />
           </div>
-          <SubmitButton isSubmitting={isSubmitting} submitStatus={submitStatus} className="shrink-0" />
+          <SubmitButton isSubmitting={isSubmitting} className="shrink-0" />
         </div>
       </form>
 
