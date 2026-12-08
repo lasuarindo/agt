@@ -100,7 +100,14 @@ export function useContactForm({ draftKey }: { draftKey?: string } = {}) {
     setIsSubmitting(true)
     const result = await sendContactMessage(formData)
     setIsSubmitting(false)
-    setSubmitStatus(result.ok ? 'success' : 'error')
+
+    if (result.ok) {
+      // Flush the form and let the draft effect clear storage, keep the confirmation.
+      setFormData(EMPTY)
+      setSubmitStatus('success')
+    } else {
+      setSubmitStatus('error')
+    }
   }
 
   const handleSubmit = (event: React.FormEvent) => {

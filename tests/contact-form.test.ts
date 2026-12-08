@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, afterEach, vi } from 'vitest'
+import { act, renderHook, waitFor } from '@testing-library/react'
+import type { FormEvent } from 'react'
 import { validateContactForm } from '@/pages/contact/sections/form/validate-contact-form'
-import type { ContactFormData } from '@/pages/contact/sections/form/use-contact-form'
+import { useContactForm, type ContactFormData } from '@/pages/contact/sections/form/use-contact-form'
 
 const valid: ContactFormData = {
   name: 'Rina',
@@ -55,5 +57,69 @@ describe('validateContactForm', () => {
 
   it('does not require company, phone or subject', () => {
     expect(validateContactForm({ ...valid, company: '', phone: '', subject: '' })).toEqual([])
+  })
+})
+
+describe('useContactForm', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const fill = (result: { current: ReturnType<typeof useContactForm> }) => {
+    act(() => {
+      result.current.setField('name', 'Rina')
+      result.current.setField('email', 'rina@example.com')
+      result.current.setField('subject', 'Tanya label')
+      result.current.setField('message', 'Halo, ini pesan uji.')
+    })
+  }
+
+  it('flushes the fields after a successful send', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }))
+    const { result } = renderHook(() => useContactForm())
+    fill(result)
+
+    await act(async () => {
+      result.current.handleSubmit({ preventDefault: () => {} } as FormEvent)
+    })
+
+    await waitFor(() => expect(result.current.submitStatus).toBe('success'))
+    expect(result.current.formData).toEqual({
+      name: '',
+      email: '',
+      company: '',
+      phone: '',
+      category: 'general',
+      subject: '',
+      message: '',
+    })
+  })
+
+  it('keeps the input when the send fails', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false }))
+    const { result } = renderHook(() => useContactForm())
+    fill(result)
+
+    await act(async () => {
+      result.current.handleSubmit({ preventDefault: () => {} } as FormEvent)
+    })
+
+    await waitFor(() => expect(result.current.submitStatus).toBe('error'))
+    expect(result.current.formData.name).toBe('Rina')
+    expect(result.current.formData.message).toBe('Halo, ini pesan uji.')
+  })
+
+  it('clears the stored draft after a successful send', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }))
+    window.localStorage.setItem('test-draft', JSON.stringify({ name: 'Rina' }))
+
+    const { result } = renderHook(() => useContactForm({ draftKey: 'test-draft' }))
+    await act(async () => {
+      result.current.handleSubmit({ preventDefault: () => {} } as FormEvent)
+    })
+
+    await waitFor(() => expect(result.current.submitStatus).toBe('success'))
+    expect(window.localStorage.getItem('test-draft')).toBeNull()
+    window.localStorage.removeItem('test-draft')
   })
 })
