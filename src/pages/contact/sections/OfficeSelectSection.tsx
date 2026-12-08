@@ -41,7 +41,7 @@ export default function OfficeSelectSection({
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveOffice(office)}
-                className={`group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-5 text-left transition-colors duration-200 md:grid-cols-[4rem_1fr_auto] ${
+                className={`group grid w-full grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 px-4 py-5 text-left transition-colors duration-200 md:grid-cols-[4rem_1fr_auto] md:px-6 ${
                   isActive ? 'bg-cream' : 'hover:bg-cream/60'
                 }`}
               >
