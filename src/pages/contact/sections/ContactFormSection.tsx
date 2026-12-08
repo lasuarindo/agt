@@ -24,7 +24,7 @@ const LABEL_CLASS = 'text-xs font-medium uppercase tracking-[0.14em] text-gold-d
  * field and the existing submit behaviour; the response-time and guarantee
  * panels sit beside it as supporting proof.
  */
-export default function ContactFormSection() {
+export default function ContactFormSection({ id = 'contact-form' }: { id?: string } = {}) {
   const { t } = useTranslation('contact')
   const [formData, setFormData] = useState({
     name: '',
@@ -76,7 +76,7 @@ export default function ContactFormSection() {
 
   return (
     <Section
-      id="contact-form"
+      id={id}
       eyebrow={t('form.eyebrow')}
       title={
         <>
