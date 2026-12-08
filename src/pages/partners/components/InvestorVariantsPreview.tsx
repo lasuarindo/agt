@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import InvestorsSection from '@/pages/partners/sections/InvestorsSection'
+import InvestorLedger from '@/pages/partners/sections/investors/InvestorLedger'
 import InvestorFeature from '@/pages/partners/sections/investors/InvestorFeature'
 import InvestorGrid from '@/pages/partners/sections/investors/InvestorGrid'
 import InvestorIndex from '@/pages/partners/sections/investors/InvestorIndex'
@@ -20,9 +20,9 @@ const VARIANTS: Variant[] = [
   {
     code: 'A',
     name: 'Ledger',
-    note: 'Versi sekarang: baris ledger dengan ringkasan di bawah.',
+    note: 'Versi lama: baris ledger dengan ringkasan di bawah, disimpan sebagai pembanding.',
     anchor: 'varian-a',
-    Component: InvestorsSection,
+    Component: InvestorLedger,
   },
   {
     code: 'B',
