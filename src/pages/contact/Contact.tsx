@@ -5,8 +5,6 @@ import HeroContactSection from '@/pages/contact/sections/HeroContactSection'
 import OfficeSelectSection from '@/pages/contact/sections/OfficeSelectSection'
 import OfficeSelectedContactSection from '@/pages/contact/sections/OfficeSelectedContactSection'
 import ContactFormSection from '@/pages/contact/sections/ContactFormSection'
-import OfficeSelectedDetailSection from '@/pages/contact/sections/OfficeSelectedDetailSection'
-import OfficeSelectedSocialSection from '@/pages/contact/sections/OfficeSelectedSocialSection'
 import FAQSection from '@/pages/contact/sections/FAQSection'
 
 // ============================================================================
@@ -29,8 +27,6 @@ export default function ContactPage() {
       >
         <OfficeSelectedContactSection activeOffice={activeOffice} />
       </OfficeSelectSection>
-      <OfficeSelectedDetailSection activeOffice={activeOffice} />
-      <OfficeSelectedSocialSection activeOffice={activeOffice} />
       <ContactFormSection activeOffice={activeOffice} />
       <FAQSection />
     </>

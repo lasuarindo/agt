@@ -21,7 +21,8 @@ const FAQPage = lazy(() => import("@/pages/faq/FAQ"));
 const PrivacyPolicyPage = lazy(() => import("@/pages/legal/pages/privacy-policy/PrivacyPolicy"));
 const TermsPage = lazy(() => import("@/pages/legal/pages/term-conditions/TermConditions"));
 
-const OurTeamPage = lazy(() => import('@/pages/about/pages/our-team/OurTeam'));
+const OurTeamPage = lazy(() => import('@/pages/about/pages/our-team/OurTeam'))
+const OurOfficesPage = lazy(() => import('@/pages/about/pages/offices/OurOffices'));
 const OurClientsPage = lazy(() => import('@/pages/partners/pages/our-clients/OurClients'));
 const AwardsPage = lazy(() => import('@/pages/about/pages/awards/Awards'));
 const ServiceHologramDetailPage = lazy(() => import('@/pages/services/pages/hologram/Hologram'));
@@ -59,6 +60,7 @@ export {
   PrivacyPolicyPage,
   TermsPage,
   OurTeamPage,
+  OurOfficesPage,
   OurClientsPage,
   AwardsPage,
   ServiceHologramDetailPage,

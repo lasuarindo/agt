@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { Check } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import type { OfficeProps } from '@/entities/offices'
 import { Section } from '@/shared/ui/Section'
 
@@ -73,6 +74,14 @@ export default function OfficeSelectSection({
       </ul>
 
       {children}
+
+      <Link
+        to="/about/offices"
+        className="u-underline mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gold-deep"
+      >
+        {t('officeSelect.detailsLink')}
+        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+      </Link>
     </Section>
   )
 }

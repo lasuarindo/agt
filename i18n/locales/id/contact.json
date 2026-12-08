@@ -21,8 +21,9 @@
     "eyebrow": "Lokasi kantor",
     "titlePre": "Pilih kantor",
     "titleHighlight": "Terdekat",
-    "subtitle": "AuthenticGuards hadir di berbagai kota besar Indonesia. Pilih kantor untuk melihat detail lengkap dan cara menghubungi kami.",
+    "subtitle": "AuthenticGuards hadir di beberapa kota di Asia Pasifik. Pilih kantor untuk melihat kanal kontaknya.",
     "pickerTitle": "Pilih kantor ({{n}} Lokasi)",
+    "detailsLink": "Detail kantor dan jam operasional",
     "type": {
       "hq": "HQ",
       "regional": "Regional",

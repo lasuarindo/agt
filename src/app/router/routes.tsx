@@ -4,7 +4,7 @@ import ErrorPage from '@/pages/error/ErrorPage'
 
 import { 
   HomePage, AboutPage, ServicesPage, TechnologyPage, PartnersPage, ContactPage,
-  FAQPage, PrivacyPolicyPage, TermsPage, OurTeamPage, OurClientsPage, AwardsPage,
+  FAQPage, PrivacyPolicyPage, TermsPage, OurTeamPage, OurClientsPage, AwardsPage, OurOfficesPage,
   ServiceHologramDetailPage, ServiceTafetaDetailPage, NotFoundPage, AboutVisualsPreviewPage, OurTeamPreviewPage, ProcessVariantsPreviewPage, InvestorVariantsPreviewPage
 } from '@/app/router/pages'
 
@@ -46,6 +46,10 @@ export const router = createBrowserRouter([
           {
             path: 'awards',
             element: <AwardsPage />
+          },
+          {
+            path: 'offices',
+            element: <OurOfficesPage />
           }
         ]
       },

@@ -136,6 +136,9 @@
     "emailLabel": "Email",
     "mapTitle": "Kantor Pusat",
     "mapLink": "Lihat di Google Maps",
-    "hoursLabel": "Jam operasional"
+    "hoursLabel": "Jam operasional",
+    "viewAll": "Lihat Semua Kantor",
+    "backToContact": "Butuh menghubungi tim atau mengirim pesan?",
+    "contactLink": "Hubungi Kami"
   }
 }

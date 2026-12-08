@@ -21,8 +21,9 @@
     "eyebrow": "Office Location",
     "titlePre": "Choose the",
     "titleHighlight": "Nearest Office",
-    "subtitle": "AuthenticGuards is present in various major cities in Indonesia. Choose an office to see full details and how to contact us.",
+    "subtitle": "AuthenticGuards is present in several cities across Asia Pacific. Choose an office to see its contact channels.",
     "pickerTitle": "Choose Office ({{n}} Locations)",
+    "detailsLink": "Office details and opening hours",
     "type": {
       "hq": "HQ",
       "regional": "Regional",

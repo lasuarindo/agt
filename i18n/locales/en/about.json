@@ -136,6 +136,9 @@
     "emailLabel": "Email",
     "mapTitle": "Head Office",
     "mapLink": "View on Google Maps",
-    "hoursLabel": "Opening hours"
+    "hoursLabel": "Opening hours",
+    "viewAll": "View All Offices",
+    "backToContact": "Need to reach the team or send a message?",
+    "contactLink": "Contact Us"
   }
 }

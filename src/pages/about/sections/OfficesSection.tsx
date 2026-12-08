@@ -1,5 +1,6 @@
-import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { getOfficesData } from '@/entities/offices'
 import { Section } from '@/shared/ui/Section'
 
@@ -95,6 +96,14 @@ export default function OfficesSection() {
           </li>
         ))}
       </ul>
+
+      <Link
+        to="/about/offices"
+        className="u-underline mt-10 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-gold-deep"
+      >
+        {t('about:office.viewAll')}
+        <ArrowRight aria-hidden="true" className="h-4 w-4" />
+      </Link>
     </Section>
   )
 }
