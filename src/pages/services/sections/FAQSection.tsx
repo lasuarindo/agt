@@ -15,7 +15,7 @@ export default function FAQSection() {
       eyebrow={t('faq.eyebrow')}
       title={`${t('faq.titlePre')} ${t('faq.titleHighlight')}`}
       lead={t('faq.subtitle')}
-      tone="cream"
+      tone="paper"
     >
       <ul className="border-t border-line">
         {faqs.map((faq, index) => {
