@@ -28,11 +28,13 @@ const AwardsPage = lazy(() => import('@/pages/about/pages/awards/Awards'));
 const ServiceHologramDetailPage = lazy(() => import('@/pages/services/pages/hologram/Hologram'));
 const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/pages/tafeta/Tafeta'));
 const NotFoundPage = lazy(() => import('@/pages/not-found/NotFound'));
-const OurTeamPreviewPage = lazy(() => import('@/pages/about/pages/our-team/OurTeamPreview'));
-const AboutVisualsPreviewPage = lazy(() => import('@/pages/about/components/AboutVisualsPreview'))
-const ProcessVariantsPreviewPage = lazy(() => import('@/pages/services/components/ProcessVariantsPreview'))
-const InvestorVariantsPreviewPage = lazy(() => import('@/pages/partners/components/InvestorVariantsPreview'))
-const ContactFormVariantsPreviewPage = lazy(() => import('@/pages/contact/components/ContactFormVariantsPreview'));
+
+// Dev previews are commented out now that the variants are chosen.
+// const OurTeamPreviewPage = lazy(() => import('@/pages/about/pages/our-team/OurTeamPreview'));
+// const AboutVisualsPreviewPage = lazy(() => import('@/pages/about/components/AboutVisualsPreview'))
+// const ProcessVariantsPreviewPage = lazy(() => import('@/pages/services/components/ProcessVariantsPreview'))
+// const InvestorVariantsPreviewPage = lazy(() => import('@/pages/partners/components/InvestorVariantsPreview'))
+// const ContactFormVariantsPreviewPage = lazy(() => import('@/pages/contact/components/ContactFormVariantsPreview'));
 
 
 
@@ -66,10 +68,11 @@ export {
   AwardsPage,
   ServiceHologramDetailPage,
   ServiceTafetaDetailPage,
-  NotFoundPage,
-  AboutVisualsPreviewPage,
-  ProcessVariantsPreviewPage,
-  InvestorVariantsPreviewPage,
-  ContactFormVariantsPreviewPage,
-  OurTeamPreviewPage
+  NotFoundPage
+  // Dev previews are commented out now that the variants are chosen.
+  // AboutVisualsPreviewPage,
+  // ProcessVariantsPreviewPage,
+  // InvestorVariantsPreviewPage,
+  // ContactFormVariantsPreviewPage,
+  // OurTeamPreviewPage
 }
