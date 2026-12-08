@@ -1,10 +1,11 @@
-import { motion } from 'motion/react'
+import { Search, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { AlertCircle, BookOpen, Clock, FileText, HelpCircle, Search } from 'lucide-react'
+import { PageHero } from '@/shared/ui/PageHero'
 
-// ============================================================================
-// HERO FAQ SECTION
-// ============================================================================
+/**
+ * FAQ hero: one statement, then the one control that does the work, a search
+ * field. Counts are real (data length), not typed into the copy.
+ */
 export default function HeroFAQSection({ searchQuery, setSearchQuery, faqCount, categoryCount }: {
   searchQuery: string
   setSearchQuery: (query: string) => void
@@ -12,101 +13,59 @@ export default function HeroFAQSection({ searchQuery, setSearchQuery, faqCount, 
   categoryCount: number
 }) {
   const { t } = useTranslation('faq')
+  const facts = [
+    t('hero.statQuestions', { n: faqCount }),
+    t('hero.statCategories', { n: categoryCount }),
+    t('hero.statUpdate'),
+  ]
+
   return (
-    <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden">
-      <div className="absolute inset-0 bg-linear-to-br from-[#FAF8F5] via-[#F5EFE6] to-[#E8D09E]/20" />
-      <div className="absolute top-0 right-0 -mt-32 -mr-32 w-[700px] h-[700px] bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 -mb-32 -ml-32 w-[600px] h-[600px] bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(rgba(26, 26, 26, 1) 1px, transparent 1px), linear-gradient(90deg, rgba(26, 26, 26, 1) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px'
-        }}
-      />
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 md:px-8 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-[#C5A059]/40 px-4 py-2 rounded-full mb-6"
-        >
-          <HelpCircle className="w-4 h-4 text-[#C5A059]" />
-          <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">{t('hero.eyebrow')}</span>
-        </motion.div>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#1A1A1A] leading-[1.1] tracking-tight mb-6"
-        >
-          {t('hero.titleLine1')} <br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] via-[#C5A059] to-[#8C6F3D]">
-            {t('hero.titleHighlight')}
-          </span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl mx-auto mb-10"
-        >
-          {t('hero.desc')}
-        </motion.p>
-
-        {/* Search Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="relative max-w-2xl mx-auto"
-        >
-          <div className="relative">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('hero.searchPlaceholder')}
-              className="w-full pl-14 pr-14 py-5 bg-white border-2 border-[#E8D09E]/40 rounded-2xl text-[#1A1A1A] placeholder-gray-400 focus:border-[#C5A059] focus:ring-4 focus:ring-[#E8D09E]/20 outline-none transition-all shadow-lg"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery('')}
-                className="absolute right-5 top-1/2 -translate-y-1/2 w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center transition-colors"
-              >
-                <AlertCircle className="w-4 h-4 text-gray-500" />
-              </button>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Quick Stats */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-8 text-sm text-gray-600"
-        >
-          <span className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#8C6F3D]" />
-            <span className="font-semibold">{t('hero.statQuestions', { n: faqCount })}</span>
-          </span>
-          <span className="hidden md:inline w-1 h-1 bg-gray-300 rounded-full" />
-          <span className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-[#8C6F3D]" />
-            <span className="font-semibold">{t('hero.statCategories', { n: categoryCount })}</span>
-          </span>
-          <span className="hidden md:inline w-1 h-1 bg-gray-300 rounded-full" />
-          <span className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#8C6F3D]" />
-            <span className="font-semibold">{t('hero.statUpdate')}</span>
-          </span>
-        </motion.div>
+    <PageHero
+      id="faq-hero"
+      eyebrow={t('hero.eyebrow')}
+      title={
+        <>
+          {t('hero.titleLine1')}{' '}
+          <span className="text-gold-deep">{t('hero.titleHighlight')}</span>
+        </>
+      }
+      lead={t('hero.desc')}
+    >
+      <div className="mt-10 max-w-2xl">
+        <label htmlFor="faq-search" className="sr-only">
+          {t('hero.searchPlaceholder')}
+        </label>
+        <div className="relative">
+          <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gold-deep" />
+          <input
+            id="faq-search"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t('hero.searchPlaceholder')}
+            className="min-h-12 w-full rounded-[var(--radius-card)] border border-line bg-paper py-3 pl-12 pr-12 text-sm text-ink placeholder:text-muted focus:border-gold-deep md:text-base"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label={t('searchResults.reset')}
+              className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-muted transition-colors hover:text-ink"
+            >
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
-    </section>
+
+      <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-4 text-xs font-medium uppercase tracking-[0.16em] text-gold-deep">
+        {facts.map((fact) => (
+          <li key={fact} className="inline-flex items-center gap-3">
+            <span aria-hidden="true" className="h-1 w-1 bg-gold" />
+            {fact}
+          </li>
+        ))}
+      </ul>
+    </PageHero>
   )
 }

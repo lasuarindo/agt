@@ -91,8 +91,8 @@
     {
       "id": "about-3",
       "category": "about",
-      "question": "Di mana lokasi offices AuthenticGuards?",
-      "answer": "offices pusat kami berlokasi di District 8 SCBD, Revenue Tower, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan 12190. Kami juga memiliki offices cabang di Jl. Tamblong No.46, Bandung 40112, serta offices regional di Vision Exchange, 2 Venture Drive, Singapore 608526. Jam operasional: Senin–Kamis 09:00–17:00, Jumat 09:00–16:30.",
+      "question": "Di mana lokasi kantor AuthenticGuards?",
+      "answer": "Kantor pusat kami berlokasi di District 8 SCBD, Revenue Tower, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan 12190. Kami juga memiliki kantor cabang di Jl. Tamblong No.46, Bandung 40112, serta kantor regional di Vision Exchange, 2 Venture Drive, Singapore 608526. Jam operasional: Senin–Kamis 09:00–17:00, Jumat 09:00–16:30.",
       "lastUpdated": "2026-06-27",
       "relatedLinks": [
         { "label": "Hubungi Kami", "href": "/contact" }
@@ -104,7 +104,7 @@
       "question": "Apa saja pencapaian AuthenticGuards?",
       "answer": "Sejak berdiri di Bandung pada 2017, kami meraih Top 100 Startup Asia Pacific (Echelon Asia Summit), alumni VIISA Vietnam, alumni Indigo Creative Nation (Telkom Group), kemitraan strategis Telkom Indonesia, adopsi ISO/IEC 18004:2015, dan telah dipercaya oleh berbagai brand terkemuka di Asia Pasifik.",
       "relatedLinks": [
-        { "label": "recognition Kami", "href": "/about/awards" },
+        { "label": "Penghargaan Kami", "href": "/about/awards" },
         { "label": "Timeline Perusahaan", "href": "/about" }
       ]
     },
@@ -112,7 +112,7 @@
       "id": "about-5",
       "category": "about",
       "question": "Di mana saya bisa melihat tim, investor, dan supporter AuthenticGuards?",
-      "answer": "Profil tim leadership tersedia di halaman Our Team. Informasi investor, supporter, media coverage, serta recognition & certifications juga ditampilkan di halaman Tentang Kami dan Partners sebagai referensi kredibilitas perusahaan.",
+      "answer": "Profil tim leadership tersedia di halaman Our Team. Informasi investor, pendukung, liputan media, serta penghargaan & sertifikasi juga ditampilkan di halaman Tentang Kami dan Partners sebagai referensi kredibilitas perusahaan.",
       "relatedLinks": [
         { "label": "Tim Kami", "href": "/about/our-team" },
         { "label": "Halaman Partners", "href": "/partners" }
@@ -184,7 +184,7 @@
       "id": "tech-3",
       "category": "technology",
       "question": "Berapa lama waktu respons verifikasi produk?",
-      "answer": "Sistem kami memiliki response time kurang dari 100ms per verifikasi. Infrastruktur cloud supported-by kemitraan strategis Telkom Indonesia, mampu memproses 100 juta+ kode per hari dengan monitoring server aktif 24/7.",
+      "answer": "Sistem kami memiliki response time kurang dari 100ms per verifikasi. Infrastruktur cloud didukung kemitraan strategis Telkom Indonesia, mampu memproses 100 juta+ kode per hari dengan monitoring server aktif 24/7.",
       "relatedLinks": [
         { "label": "Teknologi & Performa", "href": "/technology" }
       ]
@@ -291,8 +291,8 @@
     {
       "id": "partners-3",
       "category": "partners",
-      "question": "Apakah AuthenticGuards supported-by investor dan partner strategis?",
-      "answer": "Ya, AuthenticGuards supported-by oleh investor dan partner strategis termasuk Telkom Group (Indigo Creative Nation), serta kemitraan infrastruktur cloud dengan Telkom Indonesia. Informasi investor, supporter, dan media coverage tersedia di halaman About dan Partners.",
+      "question": "Apakah AuthenticGuards didukung investor dan partner strategis?",
+      "answer": "Ya, AuthenticGuards didukung oleh investor dan partner strategis termasuk Telkom Group (Indigo Creative Nation), serta kemitraan infrastruktur cloud dengan Telkom Indonesia. Informasi investor, supporter, dan media coverage tersedia di halaman About dan Partners.",
       "relatedLinks": [
         { "label": "Tentang Kami", "href": "/about" },
         { "label": "Partners", "href": "/partners" }

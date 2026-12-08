@@ -2,74 +2,66 @@ import { useEffect } from 'react'
 import { useSearchParams } from 'react-router'
 import type { FAQCategory } from '@/pages/faq/types'
 
-// ============================================================================
-// CATEGORY FILTER
-// ============================================================================
+/**
+ * Category filter as a wrapped row of toggle buttons. Keeps the `?category=`
+ * deep link in sync. No sticky bar, no blur, no horizontal scroll: every
+ * category stays visible and reachable.
+ */
 export default function CategoryFilter({
   activeCategory,
   setActiveCategory,
-  categories
+  categories,
 }: {
   activeCategory: string
   setActiveCategory: (category: string) => void
   categories: FAQCategory[]
 }) {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams()
 
   useEffect(() => {
-    const category = searchParams.get('category') ?? null;
-    if (category && categories.find(v => v.id === category)) {
-      setActiveCategory(category);
+    const category = searchParams.get('category') ?? null
+    if (category && categories.find((c) => c.id === category)) {
+      setActiveCategory(category)
+    } else if (!category || category === 'all') {
+      setActiveCategory('all')
     }
-
-    else if (!category || category === 'all') {
-      setActiveCategory('all');
-    }
-  }, [searchParams]);
+  }, [searchParams, categories, setActiveCategory])
 
   const handleCategoryClick = (categoryId: string) => {
-    const newParams = new URLSearchParams(searchParams);
-
+    const newParams = new URLSearchParams(searchParams)
     if (categoryId === 'all') {
-      newParams.delete('category');
+      newParams.delete('category')
     } else {
-      newParams.set('category', categoryId);
+      newParams.set('category', categoryId)
     }
-
-    setSearchParams(newParams, {
-      replace: true,
-      preventScrollReset: true
-    });
+    setSearchParams(newParams, { replace: true, preventScrollReset: true })
   }
 
   return (
-    <section className="sticky top-20 z-40 bg-white/95 backdrop-blur-md border-b border-[#E8D09E]/30 py-4">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-          {categories.map((category) => (
+    <section aria-label={categories[0]?.label} className="border-b border-line bg-paper">
+      <div className="wrap flex flex-wrap items-center gap-2 py-4">
+        {categories.map((category) => {
+          const active = activeCategory === category.id
+          return (
             <button
               key={category.id}
+              type="button"
+              aria-pressed={active}
               onClick={() => handleCategoryClick(category.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-300 ${
-                activeCategory === category.id
-                  ? 'bg-[#1A1A1A] text-white shadow-md'
-                  : 'bg-[#FAF8F5] text-gray-600 hover:bg-[#E8D09E]/20 hover:text-[#8C6F3D]'
+              className={`inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-card)] border px-4 py-2 text-sm transition-colors duration-200 ${
+                active
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-line bg-paper text-muted hover:border-gold hover:text-ink'
               }`}
             >
-              <span className={activeCategory === category.id ? 'text-[#E8D09E]' : category.color}>
-                {category.icon}
-              </span>
+              <span className={active ? 'text-sand' : 'text-gold-deep'}>{category.icon}</span>
               <span>{category.label}</span>
-              <span className={`text-xs px-1.5 py-0.5 rounded-md ${
-                activeCategory === category.id
-                  ? 'bg-white/20 text-white'
-                  : 'bg-white text-gray-500'
-              }`}>
+              <span className={`text-xs tabular-nums ${active ? 'text-paper/60' : 'text-muted'}`}>
                 {category.count}
               </span>
             </button>
-          ))}
-        </div>
+          )
+        })}
       </div>
     </section>
   )

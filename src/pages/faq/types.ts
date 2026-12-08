@@ -15,8 +15,5 @@ export interface FAQCategory {
   id: string
   label: string
   icon: React.ReactNode
-  color: string
-  bgColor: string
-  borderColor: string
   count: number
 }
