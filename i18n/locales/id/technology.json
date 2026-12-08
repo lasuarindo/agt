@@ -194,7 +194,7 @@
     "eyebrow": "Security & Compliance",
     "titlePre": "Standar Keamanan",
     "titleHighlight": "Kelas Dunia",
-    "desc": "Kami berkomitmen pada standar keamanan dan privasi tertinggi. Cloud database kami tercertifications ISO/IEC 27000:2016 untuk pengamanan informasi maksimum.",
+    "desc": "Kami berkomitmen pada standar keamanan dan privasi tertinggi. Cloud database kami tersertifikasi ISO/IEC 27000:2016 untuk pengamanan informasi maksimum.",
     "protectionTitle": "Multi-Layer Server Protection",
     "protectionDesc": "Server dilindungi pelindung multi-lapisan dari eksploit web umum yang dapat mempengaruhi ketersediaan aplikasi atau memakan sumber daya secara berlebih.",
     "certs": [
@@ -207,7 +207,7 @@
         "desc": "Sistem QR code kami dikembangkan dengan mengacu pada standar internasional ISO/IEC 18004:2015 (QR Code Bar Code Symbology Specification) sebagai rujukan teknis, memastikan interoperabilitas dengan pembaca QR standar di seluruh dunia."
       }
     ],
-    "additionalTitle": "certifications Tambahan",
+    "additionalTitle": "Sertifikasi Tambahan",
     "additionalDesc": "GDPR, SOC 2 Type II, PCI DSS: segera hadir untuk rancangan pengembangan kedepan."
   },
   "performance": {
