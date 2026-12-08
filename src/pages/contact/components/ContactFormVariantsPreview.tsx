@@ -3,6 +3,7 @@ import ContactFormSection from '@/pages/contact/sections/ContactFormSection'
 import FormDark from '@/pages/contact/sections/form/FormDark'
 import FormFocus from '@/pages/contact/sections/form/FormFocus'
 import FormRows from '@/pages/contact/sections/form/FormRows'
+import FormSheet from '@/pages/contact/sections/form/FormSheet'
 
 interface Variant {
   code: string
@@ -40,6 +41,13 @@ const VARIANTS: Variant[] = [
     note: 'Label di kiri, field di kanan, satu hairline per baris seperti dokumen.',
     anchor: 'varian-d',
     Component: FormRows,
+  },
+  {
+    code: 'E',
+    name: 'Refactor',
+    note: 'Field dari konfigurasi, validasi inline lokal, satu lembar dengan strip identitas.',
+    anchor: 'varian-e',
+    Component: FormSheet,
   },
 ]
 

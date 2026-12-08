@@ -40,6 +40,7 @@ interface TextFieldProps {
   placeholder?: string
   autoComplete?: string
   layout?: FieldLayout
+  error?: string
 }
 
 export function TextField({
@@ -52,6 +53,7 @@ export function TextField({
   placeholder,
   autoComplete,
   layout = 'stacked',
+  error,
 }: TextFieldProps) {
   const labelEl = (
     <label htmlFor={id} className={LABEL_CLASS}>
@@ -59,17 +61,26 @@ export function TextField({
     </label>
   )
   const inputEl = (
-    <input
-      id={id}
-      type={type}
-      name={id}
-      required={required}
-      value={value}
-      onChange={onChange}
-      placeholder={placeholder}
-      autoComplete={autoComplete}
-      className={layout === 'rows' ? ROW_INPUT_CLASS : FIELD_CLASS}
-    />
+    <>
+      <input
+        id={id}
+        type={type}
+        name={id}
+        required={required}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        autoComplete={autoComplete}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={layout === 'rows' ? ROW_INPUT_CLASS : FIELD_CLASS}
+      />
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-xs font-medium text-ink">
+          {error}
+        </p>
+      )}
+    </>
   )
 
   return layout === 'rows' ? <Row label={labelEl}>{inputEl}</Row> : (
@@ -90,6 +101,7 @@ interface TextAreaFieldProps {
   rows?: number
   hint?: string
   layout?: FieldLayout
+  error?: string
 }
 
 export function TextAreaField({
@@ -102,6 +114,7 @@ export function TextAreaField({
   rows = 6,
   hint,
   layout = 'stacked',
+  error,
 }: TextAreaFieldProps) {
   const labelEl = (
     <label htmlFor={id} className={LABEL_CLASS}>
@@ -118,8 +131,15 @@ export function TextAreaField({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className={`${layout === 'rows' ? ROW_INPUT_CLASS : FIELD_CLASS} resize-y`}
       />
+      {error && (
+        <p id={`${id}-error`} className="mt-1 text-xs font-medium text-ink">
+          {error}
+        </p>
+      )}
       {hint && <p className="mt-1 text-right text-xs tabular-nums text-muted">{hint}</p>}
     </div>
   )
