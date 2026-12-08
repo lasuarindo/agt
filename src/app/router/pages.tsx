@@ -29,7 +29,8 @@ const ServiceTafetaDetailPage = lazy(() => import('@/pages/services/pages/tafeta
 const NotFoundPage = lazy(() => import('@/pages/not-found/NotFound'));
 const OurTeamPreviewPage = lazy(() => import('@/pages/about/pages/our-team/OurTeamPreview'));
 const AboutVisualsPreviewPage = lazy(() => import('@/pages/about/components/AboutVisualsPreview'))
-const ProcessVariantsPreviewPage = lazy(() => import('@/pages/services/components/ProcessVariantsPreview'));
+const ProcessVariantsPreviewPage = lazy(() => import('@/pages/services/components/ProcessVariantsPreview'))
+const InvestorVariantsPreviewPage = lazy(() => import('@/pages/partners/components/InvestorVariantsPreview'));
 
 
 
@@ -65,5 +66,6 @@ export {
   NotFoundPage,
   AboutVisualsPreviewPage,
   ProcessVariantsPreviewPage,
+  InvestorVariantsPreviewPage,
   OurTeamPreviewPage
 }

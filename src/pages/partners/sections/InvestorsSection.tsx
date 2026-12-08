@@ -8,13 +8,13 @@ import { Section } from '@/shared/ui/Section'
  * Backers and investors on `/partners`, from the investor entity. Real records
  * only; the logo falls back to the recorded monogram, never a stock mark.
  */
-export default function InvestorsSection() {
+export default function InvestorsSection({ id = 'investors' }: { id?: string } = {}) {
   const { t } = useTranslation('partners')
   const investors = getInvestorsData(t)
 
   return (
     <Section
-      id="investors"
+      id={id}
       eyebrow={t('investors.badge')}
       title={`${t('investors.titlePre')} ${t('investors.titleHighlight')}`}
       lead={t('investors.subtitle')}
