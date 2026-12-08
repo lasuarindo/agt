@@ -27,7 +27,7 @@ export default function ContactPage() {
       >
         <OfficeSelectedContactSection activeOffice={activeOffice} />
       </OfficeSelectSection>
-      <ContactFormSection activeOffice={activeOffice} />
+      <ContactFormSection />
       <FAQSection />
     </>
   )

@@ -42,7 +42,7 @@
     "eyebrow": "Kirim Pesan",
     "titleTop": "Ceritakan",
     "titleHighlight": "Kebutuhan Anda",
-    "desc": "Isi formulir di samping dan pesan Anda akan diteruskan ke kantor {{city}} dalam 1x24 jam kerja.",
+    "desc": "Isi formulir dan pesan Anda akan diteruskan ke tim kami dalam 1x24 jam kerja.",
     "activeTeam": "Tim Aktif",
     "responseTitle": "Waktu Respons",
     "response": [
@@ -59,7 +59,7 @@
       "Tim ahli dengan pengalaman 8+ tahun"
     ],
     "successTitle": "Pesan Terkirim!",
-    "successDesc": "Terima kasih. Tim {{city}} akan merespon pesan Anda dalam 1x24 jam kerja.",
+    "successDesc": "Terima kasih. Tim kami akan merespon pesan Anda dalam 1x24 jam kerja.",
     "categoryLabel": "Kategori Pertanyaan",
     "categories": [
       { "value": "general", "label": "Pertanyaan Umum" },
@@ -86,7 +86,7 @@
     "privacySuffix": "kami. Data Anda akan diproses dengan aman dan hanya digunakan untuk merespon pertanyaan Anda.",
     "sending": "Mengirim Pesan...",
     "sent": "Pesan Terkirim!",
-    "submit": "Kirim Pesan ke {{city}}"
+    "submit": "Kirim Pesan"
   },
   "detail": {
     "eyebrow": "Detail kantor",

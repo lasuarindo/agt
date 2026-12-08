@@ -42,7 +42,7 @@
     "eyebrow": "Send Message",
     "titleTop": "Tell Us About",
     "titleHighlight": "Your Needs",
-    "desc": "Fill out the form and your message will be forwarded to the {{city}} office within 1x24 business hours.",
+    "desc": "Fill out the form and your message will be forwarded to our team within 1x24 business hours.",
     "activeTeam": "Team Active",
     "responseTitle": "Response Time",
     "response": [
@@ -59,7 +59,7 @@
       "Expert team with 8+ years of experience"
     ],
     "successTitle": "Message Sent!",
-    "successDesc": "Thank you. The {{city}} team will respond to your message within 1x24 business hours.",
+    "successDesc": "Thank you. Our team will respond to your message within 1x24 business hours.",
     "categoryLabel": "Question Category",
     "categories": [
       { "value": "general", "label": "General Question" },
@@ -86,7 +86,7 @@
     "privacySuffix": ". Your data will be processed securely and used only to respond to your inquiry.",
     "sending": "Sending Message...",
     "sent": "Message Sent!",
-    "submit": "Send Message to {{city}}"
+    "submit": "Send Message"
   },
   "detail": {
     "eyebrow": "Office Details",

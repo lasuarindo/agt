@@ -12,7 +12,6 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react'
-import type { OfficeProps } from '@/entities/offices'
 import { Section } from '@/shared/ui/Section'
 
 const FIELD_CLASS =
@@ -21,11 +20,11 @@ const FIELD_CLASS =
 const LABEL_CLASS = 'text-xs font-medium uppercase tracking-[0.14em] text-gold-deep'
 
 /**
- * Contact form. One idea: send a message to the selected office. Keeps every
+ * Contact form. One idea: send a message. Keeps every
  * field and the existing submit behaviour; the response-time and guarantee
  * panels sit beside it as supporting proof.
  */
-export default function ContactFormSection({ activeOffice }: { activeOffice: OfficeProps }) {
+export default function ContactFormSection() {
   const { t } = useTranslation('contact')
   const [formData, setFormData] = useState({
     name: '',
@@ -85,7 +84,7 @@ export default function ContactFormSection({ activeOffice }: { activeOffice: Off
           <span className="text-gold-deep">{t('form.titleHighlight')}</span>
         </>
       }
-      lead={t('form.desc', { city: activeOffice.city })}
+      lead={t('form.desc')}
       tone="paper"
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
@@ -103,7 +102,7 @@ export default function ContactFormSection({ activeOffice }: { activeOffice: Off
                   <div>
                     <p className="text-sm font-medium">{t('form.successTitle')}</p>
                     <p className="mt-1 text-sm leading-relaxed text-muted">
-                      {t('form.successDesc', { city: activeOffice.city })}
+                      {t('form.successDesc')}
                     </p>
                   </div>
                 </div>
@@ -265,7 +264,7 @@ export default function ContactFormSection({ activeOffice }: { activeOffice: Off
                 </>
               ) : (
                 <>
-                  {t('form.submit', { city: activeOffice.city })}
+                  {t('form.submit')}
                   <Send aria-hidden="true" className="h-4 w-4" />
                 </>
               )}
