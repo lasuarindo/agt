@@ -1,12 +1,12 @@
 {
   "hero": {
-    "badge": "recognition & Prestasi",
+    "badge": "Penghargaan & Prestasi",
     "titlePre": "Diakui oleh",
     "titleHighlight": "Industri",
     "titlePost": "Nasional & Internasional",
-    "desc": "Perjalanan kami dalam menghadirkan inovasi autentikasi terbaik telah diakui melalui berbagai recognition bergengsi dari lembaga nasional dan internasional.",
-    "statAwards": "{{n}}+ recognition",
-    "statFeatured": "{{n}} Featured",
+    "desc": "Perjalanan kami dalam menghadirkan inovasi autentikasi terbaik telah diakui melalui berbagai penghargaan bergengsi dari lembaga nasional dan internasional.",
+    "statAwards": "{{n}}+ penghargaan",
+    "statFeatured": "{{n}} Unggulan",
     "statYears": "{{n}}+ Tahun"
   },
   "stats": {
@@ -15,8 +15,8 @@
     "titleHighlight": "Berbicara",
     "subtitle": "Delapan tahun dedikasi dalam menghadirkan solusi autentikasi terbaik di Asia Pasifik.",
     "items": [
-      { "label": "Total recognition", "desc": "Dari berbagai kategori" },
-      { "label": "Featured Awards", "desc": "recognition unggulan" },
+      { "label": "Total penghargaan", "desc": "Dari berbagai kategori" },
+      { "label": "Penghargaan Unggulan", "desc": "penghargaan unggulan" },
       { "label": "Tahun Berprestasi", "desc": "Konsistensi prestasi" },
       { "label": "Tahun Pengalaman", "desc": "Sejak didirikan" }
     ]
@@ -24,35 +24,35 @@
   "filter": {
     "all": "Semua",
     "achievement": "Pencapaian",
-    "certification": "certifications",
+    "certification": "Sertifikasi",
     "partnership": "Kemitraan",
     "innovation": "Inovasi",
     "startup": "Startup",
-    "featuredOnly": "Featured Only",
-    "searchPlaceholder": "Cari recognition..."
+    "featuredOnly": "Hanya Unggulan",
+    "searchPlaceholder": "Cari penghargaan..."
   },
   "card": {
-    "featuredAward": "Featured Award",
+    "featuredAward": "Penghargaan Unggulan",
     "by": "oleh"
   },
   "grid": {
-    "emptyTitle": "Tidak ada recognition ditemukan",
+    "emptyTitle": "Tidak ada penghargaan ditemukan",
     "emptyDesc": "Coba ubah filter atau kata kunci pencarian Anda",
-    "featured": "Featured"
+    "featured": "Unggulan"
   },
   "timeline": {
     "eyebrow": "Perjalanan Prestasi",
     "titlePre": "Timeline",
-    "titleHighlight": "recognition",
+    "titleHighlight": "penghargaan",
     "subtitle": "Jejak prestasi kami dari tahun ke tahun dalam menghadirkan solusi autentikasi terbaik.",
-    "count": "{{n}} recognition"
+    "count": "{{n}} penghargaan"
   },
-  "certifications": {
-    "eyebrow": "certifications Resmi",
+  "Sertifikasi": {
+    "eyebrow": "Sertifikasi Resmi",
     "titlePre": "Standar Keamanan",
     "titleHighlight": "Kelas Dunia",
-    "desc": "Kami berkomitmen pada standar keamanan dan privasi tertinggi. Semua sistem dan proses kami diaudit secara independen dan tercertifications oleh lembaga internasional.",
-    "licensedTitle": "Licensed Standards",
+    "desc": "Kami berkomitmen pada standar keamanan dan privasi tertinggi. Semua sistem dan proses kami diaudit secara independen dan tersertifikasi oleh lembaga internasional.",
+    "licensedTitle": "Standar Berlisensi",
     "licensedDesc": "Kami memiliki lisensi resmi untuk standar internasional yang digunakan dalam sistem kami, menjamin kualitas dan interoperabilitas global.",
     "items": [
       { "title": "ISO/IEC 27000:2016", "desc": "Standar pengamanan informasi maksimum yang diterapkan pada cloud database Authentic Guards." },
