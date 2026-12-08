@@ -1,72 +1,52 @@
-import { ChartColumn, Package, Smartphone, Tags } from 'lucide-react'
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { ChartColumn, Package, Smartphone, Tags, type LucideIcon } from 'lucide-react'
+import { Section } from '@/shared/ui/Section'
 import type { ServiceData } from '@/pages/services/pages/hologram/types'
 
+const ICONS: LucideIcon[] = [Tags, Package, Smartphone, ChartColumn]
+
+interface GalleryItem {
+  title: string
+  description: string
+}
+
 /**
- * Hologram gallery — 4-column placeholder tiles marked coming soon.
+ * Gallery placeholders. There are no real client photos yet, so each slot is
+ * type-led and labelled coming soon; nothing pretends to be documentation.
  */
 export default function GallerySection({ data }: { data: ServiceData }) {
   const { t } = useTranslation('hologram')
-  const { gallery, color } = data
-  const placeholders = [
-    <Tags className="w-12 h-12 opacity-60" />,
-    <Package className="w-12 h-12 opacity-60" />,
-    <Smartphone className="w-12 h-12 opacity-60" />,
-    <ChartColumn className="w-12 h-12 opacity-60" />
-  ]
+  const { gallery } = data
 
   return (
-    <section className="py-16 md:py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-12 space-y-4"
-        >
-          <p className={`text-xs font-bold ${color.text} uppercase tracking-widest`}>{t('ui.galleryEyebrow')}</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
-            {gallery.title}
-          </h2>
-          <p className="text-gray-500 text-lg leading-relaxed">
-            {gallery.description}
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {gallery.items.map((item: any, idx: number) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="group relative aspect-square bg-linear-to-br from-[#FAF8F5] to-white rounded-2xl border-2 border-dashed border-[#E8D09E]/40 hover:border-[#C5A059]/60 flex flex-col items-center justify-center p-6 transition-all duration-300 hover:shadow-md"
-            >
-              <div className="text-6xl mb-3">{placeholders[idx % placeholders.length]}</div>
-              <h4 className="font-bold text-[#1A1A1A] text-center mb-1">{item.title}</h4>
-              <p className="text-xs text-gray-500 text-center">{item.description}</p>
-              <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-[10px] font-bold text-[#8C6F3D] bg-[#E8D09E]/20 px-2 py-0.5 rounded">
+    <Section
+      id="gallery"
+      eyebrow={t('ui.galleryEyebrow')}
+      title={gallery.title}
+      lead={gallery.description}
+      tone="paper"
+    >
+      <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {(gallery.items as GalleryItem[]).map((item, index) => {
+          const Icon = ICONS[index % ICONS.length]
+          return (
+            <li key={item.title} className="flex min-h-44 flex-col justify-between bg-cream p-5">
+              <div className="flex items-start justify-between gap-3">
+                <Icon aria-hidden="true" className="h-6 w-6 text-gold-deep" />
+                <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">
                   {t('ui.comingSoon')}
                 </span>
               </div>
-            </motion.div>
-          ))}
-        </div>
+              <div>
+                <h3 className="text-base tracking-tight">{item.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{item.description}</p>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-8 text-center"
-        >
-          <p className="text-sm text-gray-500 italic">
-            {t('ui.galleryNote')}
-          </p>
-        </motion.div>
-      </div>
-    </section>
+      <p className="mt-4 text-xs leading-relaxed text-muted">{t('ui.galleryNote')}</p>
+    </Section>
   )
 }

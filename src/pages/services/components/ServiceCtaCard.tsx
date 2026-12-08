@@ -1,42 +1,34 @@
 import { ArrowRight } from 'lucide-react'
-import { motion } from 'motion/react'
 import { Link } from 'react-router'
 
 /**
- * Shared CTA card for the service detail sections (Hologram, Tafeta).
- * Renders the same `motion.div` + `Link` pair both sections used inline;
- * `delay` is the only per-section difference.
+ * Shared CTA row for the service detail blocks. One action, verb + object,
+ * carried by the arrow; no motion beyond the hover step.
  */
 export default function ServiceCtaCard({
   to,
   title,
   desc,
-  delay
 }: {
   to: string
   title: string
   desc: string
-  delay: number
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay }}
+    <Link
+      to={to}
+      className="group flex min-h-11 items-center gap-4 border border-line bg-paper p-5 transition-colors duration-200 hover:bg-cream md:p-6"
     >
-      <Link
-        to={to}
-        className="group flex gap-4 p-4 bg-[#1A1A1A] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#8C6F3D] transition-all duration-300 shadow-lg hover:shadow-[#8C6F3D]/30 hover:-translate-y-0.5"
+      <span className="min-w-0 flex-1">
+        <span className="block text-base font-medium tracking-tight md:text-lg">{title}</span>
+        <span className="mt-1 block text-sm leading-relaxed text-muted">{desc}</span>
+      </span>
+      <span
+        aria-hidden="true"
+        className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-line bg-cream text-gold-deep transition-transform duration-300 group-hover:translate-x-1"
       >
-        <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center shrink-0">
-          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-        </div>
-        <div>
-          <h4 className="font-bold mb-1">{title}</h4>
-          <p className="text-sm leading-relaxed">{desc}</p>
-        </div>
-      </Link>
-    </motion.div>
+        <ArrowRight className="h-4 w-4" />
+      </span>
+    </Link>
   )
 }

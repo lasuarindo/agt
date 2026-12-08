@@ -1,182 +1,102 @@
-import { motion } from 'motion/react'
-import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import {
-  ArrowRight,
-  Boxes,
-  Clock,
-  FileCheck,
-  Handshake,
-  Lightbulb,
-  Package,
-  Sparkles,
-  Users,
-  Zap
-} from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight, Clock } from 'lucide-react'
+import { Section } from '@/shared/ui/Section'
 
-// ============================================================================
-// PROCESS SECTION
-// ============================================================================
+interface Step {
+  title: string
+  desc: string
+  duration: string
+  highlight?: boolean
+}
+
+interface Support {
+  title: string
+  desc: string
+}
+
+/**
+ * Implementation process: six ordered stages with their real durations, then
+ * the three support services and the total time. Sequence numbers are earned.
+ */
 export default function ProcessSection() {
   const { t } = useTranslation('services')
-  const steps = t('process.steps', { returnObjects: true }) as { title: string; desc: string; duration: string; highlight?: boolean }[]
-  const support = t('process.support', { returnObjects: true }) as { title: string; desc: string }[]
-  const stepIcons = [
-    <Handshake className="w-6 h-6" />,
-    <Lightbulb className="w-6 h-6" />,
-    <Sparkles className="w-6 h-6" />,
-    <FileCheck className="w-6 h-6" />,
-    <Boxes className="w-6 h-6" />,
-    <Package className="w-6 h-6" />
-  ]
-  const supportIcons = [
-    <Handshake className="w-5 h-5" />,
-    <Users className="w-5 h-5" />,
-    <Lightbulb className="w-5 h-5" />
-  ]
+  const steps = t('process.steps', { returnObjects: true }) as Step[]
+  const support = t('process.support', { returnObjects: true }) as Support[]
 
   return (
-    <section className="py-16 md:py-24 bg-white relative">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
+    <Section
+      id="process"
+      eyebrow={t('process.eyebrow')}
+      title={`${t('process.titlePre')} ${t('process.titleHighlight')}`}
+      lead={t('process.subtitle')}
+      tone="paper"
+    >
+      <ol className="border-t border-line">
+        {steps.map((step, index) => (
+          <li
+            key={step.title}
+            className="grid gap-3 border-b border-line py-5 md:grid-cols-[4rem_1fr_9rem] md:items-baseline md:gap-6"
+          >
+            <span
+              className={`text-xs font-medium tabular-nums tracking-[0.18em] ${
+                step.highlight ? 'text-gold-deep' : 'text-muted'
+              }`}
+            >
+              0{index + 1}
+            </span>
 
-      <div className="relative max-w-7xl mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
-        >
-          <div className="inline-flex items-center gap-2 bg-[#FAF8F5] border border-[#E8D09E]/40 px-4 py-2 rounded-full">
-            <Zap className="w-4 h-4 text-[#8C6F3D]" />
-            <span className="text-xs font-bold text-[#8C6F3D] uppercase tracking-widest">{t('process.eyebrow')}</span>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight">
-            {t('process.titlePre')} <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] to-[#C5A059]">{t('process.titleHighlight')}</span>
-          </h2>
-          <p className="text-gray-500 text-lg leading-relaxed">
-            {t('process.subtitle')}
-          </p>
-        </motion.div>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 className="text-lg tracking-tight md:text-xl">{step.title}</h3>
+                {step.highlight && (
+                  <span className="inline-flex h-5 items-center border border-gold px-1.5 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-gold-deep">
+                    {t('process.milestone')}
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-muted">{step.desc}</p>
+            </div>
 
-        {/* Timeline Steps */}
-        <div className="relative max-w-5xl mx-auto">
-          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-[#C5A059] via-[#E8D09E] to-transparent" />
+            <span className="text-xs tabular-nums text-muted md:text-right">{step.duration}</span>
+          </li>
+        ))}
+      </ol>
 
-          <div className="space-y-6 lg:space-y-12">
-            {steps.map((step, idx) => {
-              const isLeft = idx % 2 === 0
-              return (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className={`relative flex items-start gap-6 lg:gap-0 ${
-                    isLeft ? 'lg:flex-row' : 'lg:flex-row-reverse'
-                  }`}
-                >
-                  <div className={`absolute left-6 lg:left-1/2 lg:-translate-x-1/2 w-12 h-12 bg-white border-2 ${
-                    step.highlight ? 'border-[#C5A059] scale-110' : 'border-[#E8D09E]/50'
-                  } rounded-xl flex items-center justify-center ${
-                    step.highlight ? 'text-[#8C6F3D]' : 'text-gray-400'
-                  } shadow-md z-10`}>
-                    {stepIcons[idx]}
-                  </div>
+      <div className="mt-10">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-gold-deep">
+          {t('process.supportTitle')} {t('process.supportHighlight')}
+        </p>
+        <p className="mt-2 max-w-[62ch] text-sm text-muted">{t('process.supportSubtitle')}</p>
 
-                  <div className={`pl-20 lg:pl-0 lg:w-1/2 ${isLeft ? 'lg:pr-12' : 'lg:pl-12'}`}>
-                    <div className={`bg-white rounded-2xl p-6 border ${
-                      step.highlight ? 'border-[#E8D09E]/50 shadow-lg' : 'border-gray-100 shadow-sm'
-                    } hover:shadow-xl transition-shadow`}>
-                      <div className="flex items-center gap-2 mb-3 flex-wrap">
-                        <span className="text-xs font-extrabold text-[#C5A059] bg-[#E8D09E]/20 px-2.5 py-1 rounded-md tracking-wider">
-                          {t('process.stagePrefix')} {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span className="text-xs font-bold text-gray-500 bg-gray-100 px-2.5 py-1 rounded-md">
-                          {step.duration}
-                        </span>
-                        {step.highlight && (
-                          <span className="text-[10px] font-bold text-[#8C6F3D] bg-[#E8D09E]/20 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                            {t('process.milestone')}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="font-bold text-[#1A1A1A] text-lg mb-2">{step.title}</h3>
-                      <p className="text-sm text-gray-600 leading-relaxed">{step.desc}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              )
-            })}
+        <ul className="mt-4 grid gap-px border border-line bg-line md:grid-cols-3">
+          {support.map((service) => (
+            <li key={service.title} className="bg-paper p-5">
+              <h3 className="text-base tracking-tight">{service.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{service.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 flex flex-col gap-4 border border-line bg-cream p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+        <div className="flex items-start gap-3">
+          <Clock aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">
+              {t('process.totalTimeLabel')}
+            </p>
+            <p className="mt-1 text-sm tabular-nums md:text-base">{t('process.totalTimeValue')}</p>
           </div>
         </div>
-
-        {/* Support Services */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-20"
+        <Link
+          to="/contact"
+          className="u-step inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[var(--radius-card)] bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-gold-deep"
         >
-          <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-[#1A1A1A] mb-2">
-              {t('process.supportTitle')} <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] to-[#C5A059]">{t('process.supportHighlight')}</span>
-            </h3>
-            <p className="text-gray-500">{t('process.supportSubtitle')}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {support.map((service, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="group flex gap-4 p-5 bg-[#FAF8F5] rounded-2xl border border-gray-100 hover:border-[#E8D09E]/40 hover:shadow-md transition-all"
-              >
-                <div className="w-10 h-10 bg-[#E8D09E]/30 text-[#8C6F3D] rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                  {supportIcons[idx]}
-                </div>
-                <div>
-                  <h4 className="font-bold text-[#1A1A1A] mb-1 text-sm">{service.title}</h4>
-                  <p className="text-xs text-gray-600 leading-relaxed">{service.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Timeline Summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-12 max-w-3xl mx-auto"
-        >
-          <div className="bg-linear-to-r from-[#FAF8F5] to-white rounded-2xl border border-dashed border-[#E8D09E]/60 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-[#E8D09E]/30 text-[#8C6F3D] rounded-xl flex items-center justify-center shrink-0">
-                <Clock className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-bold text-[#1A1A1A] text-sm">{t('process.totalTimeLabel')}</p>
-                <p className="text-xs text-gray-600">{t('process.totalTimeValue')}</p>
-              </div>
-            </div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#8C6F3D] hover:text-[#C5A059] transition-colors shrink-0"
-            >
-              <span>{t('process.startConsult')}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </motion.div>
+          {t('process.startConsult')}
+          <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </Link>
       </div>
-    </section>
+    </Section>
   )
 }

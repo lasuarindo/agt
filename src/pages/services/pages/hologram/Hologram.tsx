@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import type { ServiceData } from '@/pages/services/pages/hologram/types'
 import BenefitsSection from '@/pages/services/pages/hologram/sections/BenefitsSection'
 import CustomSolutionSection from '@/pages/services/pages/hologram/sections/CustomSolutionSection'
 import FAQDetailSection from '@/pages/services/pages/hologram/sections/FAQDetailSection'
@@ -17,7 +18,7 @@ import UseCasesSection from '@/pages/services/pages/hologram/sections/UseCasesSe
 // ============================================================================
 export default function ServiceHologramDetailPage() {
   const { t } = useTranslation('hologram')
-  const data = t('data', { returnObjects: true })
+  const data = t('data', { returnObjects: true }) as unknown as ServiceData
 
   return (
     <>

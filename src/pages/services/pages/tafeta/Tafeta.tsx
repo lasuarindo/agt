@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import type { ServiceData } from '@/pages/services/pages/tafeta/types'
 import BenefitsSection from '@/pages/services/pages/tafeta/sections/BenefitsSection'
 import CustomSolutionSection from '@/pages/services/pages/tafeta/sections/CustomSolutionSection'
 import FAQDetailSection from '@/pages/services/pages/tafeta/sections/FAQDetailSection'
@@ -17,7 +18,7 @@ import UseCasesSection from '@/pages/services/pages/tafeta/sections/UseCasesSect
 // ============================================================================
 export default function ServiceTafetaDetailPage() {
   const { t } = useTranslation('tafeta')
-  const data = t('data', { returnObjects: true })
+  const data = t('data', { returnObjects: true }) as unknown as ServiceData
 
   return (
     <>

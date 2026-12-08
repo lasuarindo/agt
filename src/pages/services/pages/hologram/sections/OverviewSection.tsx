@@ -1,64 +1,44 @@
-import { CheckCircle2 } from 'lucide-react'
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { CheckCircle2 } from 'lucide-react'
+import { Section } from '@/shared/ui/Section'
 import type { ServiceData } from '@/pages/services/pages/hologram/types'
 
 /**
- * Hologram overview — narrative column + sticky highlights panel.
+ * Hologram overview: the narrative column plus the highlight ledger. Paragraphs
+ * and highlights both map from `overview`.
  */
 export default function OverviewSection({ data }: { data: ServiceData }) {
   const { t } = useTranslation('hologram')
-  const { overview, color } = data
+  const { overview } = data
 
   return (
-    <section className="py-16 md:py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2 space-y-6"
-          >
-            <div>
-              <p className={`text-xs font-bold ${color.text} uppercase tracking-widest mb-3`}>{t('ui.overviewLabel')}</p>
-              <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] leading-tight tracking-tight mb-6">
-                {overview.title}
-              </h2>
-            </div>
+    <Section
+      id="overview"
+      eyebrow={t('ui.overviewLabel')}
+      title={overview.title}
+      tone="paper"
+    >
+      <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+        <div className="max-w-[68ch] space-y-4 text-base leading-relaxed text-muted md:text-lg">
+          {(overview.description as string[]).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
 
-            <div className="space-y-4">
-              {overview.description.map((paragraph: string, idx: number) => (
-                <p key={idx} className="text-gray-600 leading-relaxed text-lg">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-1"
-          >
-            <div className={`${color.bg} rounded-3xl p-6 border ${color.border} sticky top-24`}>
-              <h4 className="font-bold text-[#1A1A1A] mb-4 flex items-center gap-2">
-                <CheckCircle2 className={`w-5 h-5 ${color.text}`} />
-                {t('ui.highlightsTitle')}
-              </h4>
-              <div className="space-y-3">
-                {overview.highlights.map((highlight: string, idx: number) => (
-                  <div key={idx} className="flex items-start gap-2">
-                    <div className={`w-1.5 h-1.5 ${color.text.replace('text-', 'bg-')} rounded-full mt-2 shrink-0`} />
-                    <span className="text-sm text-gray-700">{highlight}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+        <div className="self-start border border-line bg-cream p-5 md:p-6">
+          <h3 className="border-b border-line pb-3 text-xs font-medium uppercase tracking-[0.16em] text-gold-deep">
+            {t('ui.highlightsTitle')}
+          </h3>
+          <ul className="mt-3 space-y-2.5">
+            {(overview.highlights as string[]).map((highlight) => (
+              <li key={highlight} className="flex items-start gap-2 text-sm leading-relaxed text-ink">
+                <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-deep" />
+                {highlight}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

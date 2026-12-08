@@ -1,79 +1,47 @@
-import { CheckCircle2, FileCheck, Handshake, Hash, Lightbulb, Package, Sparkles } from 'lucide-react'
-import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import IconByName from '@/pages/services/pages/hologram/components/IconByName'
+import { Section } from '@/shared/ui/Section'
 import type { ServiceData } from '@/pages/services/pages/hologram/types'
 
+interface Step {
+  num: string
+  title: string
+  description: string
+  duration: string
+}
+
 /**
- * Hologram implementation flow — dark section with numbered step cards.
+ * Implementation flow on the dark band: six ordered stages, each with its
+ * stated duration. Sequence numbers come from the data.
  */
 export default function ImplementationSection({ data }: { data: ServiceData }) {
   const { t } = useTranslation('hologram')
-  const { implementation, color } = data
-
-  const icons: Record<string, ReactNode> = {
-    Handshake: <Handshake className="w-6 h-6" />,
-    Lightbulb: <Lightbulb className="w-6 h-6" />,
-    Hash: <Hash className="w-6 h-6" />,
-    Sparkles: <Sparkles className="w-6 h-6" />,
-    FileCheck: <FileCheck className="w-6 h-6" />,
-    Package: <Package className="w-6 h-6" />
-  }
+  const { implementation } = data
 
   return (
-    <section className="py-16 md:py-24 bg-linear-to-br from-[#1A1A1A] to-[#2a2a2a] relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#C5A059]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#8C6F3D]/5 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
-        >
-          <p className="text-[#E8D09E] font-bold tracking-widest uppercase text-xs">{t('ui.implementationEyebrow')}</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-            {implementation.title}
-          </h2>
-          <p className="text-gray-400 text-lg leading-relaxed">
-            {implementation.description}
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {implementation.steps.map((step: any, idx: number) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group relative bg-white/5 backdrop-blur-sm border border-white/10 rounded-3xl p-6 hover:bg-white/10 hover:border-[#E8D09E]/30 transition-all"
-            >
-              <div className="absolute top-4 right-4 text-5xl font-extrabold text-white/5 group-hover:text-[#E8D09E]/10 transition-colors">
-                {step.num}
-              </div>
-
-              <div className="relative z-10">
-                <div className="w-12 h-12 bg-[#E8D09E]/20 text-[#E8D09E] rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <IconByName name={step.icon} icons={icons} fallback={<CheckCircle2 className="w-6 h-6" />} />
-                </div>
-
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs font-bold text-[#E8D09E] bg-[#E8D09E]/20 px-2 py-0.5 rounded">
-                    {step.duration}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-bold text-white mb-2">{step.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{step.description}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+    <Section
+      id="implementation"
+      eyebrow={t('ui.implementationEyebrow')}
+      title={implementation.title}
+      lead={implementation.description}
+      tone="ink-soft"
+    >
+      <ol className="border-t border-sand/30">
+        {(implementation.steps as Step[]).map((step) => (
+          <li
+            key={step.num}
+            className="grid gap-3 border-b border-sand/30 py-5 md:grid-cols-[4rem_1fr_8rem] md:items-baseline md:gap-6"
+          >
+            <span className="text-xl font-normal tabular-nums tracking-tight text-sand">{step.num}</span>
+            <div className="min-w-0">
+              <h3 className="text-lg tracking-tight text-paper md:text-xl">{step.title}</h3>
+              <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-paper/70">
+                {step.description}
+              </p>
+            </div>
+            <span className="text-xs tabular-nums text-sand/80 md:text-right">{step.duration}</span>
+          </li>
+        ))}
+      </ol>
+    </Section>
   )
 }
