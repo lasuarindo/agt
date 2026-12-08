@@ -1,56 +1,34 @@
-import { motion } from 'motion/react'
-import { Calendar, CheckCircle2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import type { Client } from '@/entities/clients'
 
-import { type Client } from '@/entities/clients'
-
-// ============================================================================
-// CLIENT CARD
-// ============================================================================
-export function ClientCard({
-  client,
-  idx,
-  onClick
-}: {
-  client: Client
-  idx: number
-  onClick: () => void
-}) {
+/** One client as a compact ledger tile; the whole tile opens the record. */
+export function ClientCard({ client, onClick }: { client: Client; onClick: () => void }) {
   const { t } = useTranslation('partners')
 
   return (
-    <motion.div
-      key={client.name}
-      layout
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.3, delay: idx * 0.05 }}
+    <button
+      type="button"
       onClick={onClick}
-      className="group relative bg-white rounded-2xl p-5 border border-gray-100 hover:border-[#E8D09E]/50 hover:shadow-lg transition-all duration-300 cursor-pointer"
+      className="group flex h-full w-full flex-col items-start gap-4 bg-paper p-5 text-left transition-colors duration-200 hover:bg-cream"
     >
-      <div className="flex items-start gap-3">
-        <div className="w-12 h-12 bg-linear-to-br from-[#1A1A1A] to-[#2a2a2a] rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-          <span className="text-[#E8D09E] font-extrabold text-lg">{client.name.charAt(0)}</span>
-        </div>
-        
-        <div className="flex-1 min-w-0">
-          <h3 className="font-bold text-[#1A1A1A] text-base mb-1 truncate group-hover:text-[#8C6F3D] transition-colors">
-            {client.name}
-          </h3>
-          <p className="text-xs text-gray-500 mb-2">{client.industry}</p>
-          <div className="flex items-center gap-3 text-[10px] text-gray-400">
-            <div className="flex items-center gap-1">
-              <Calendar className="w-3 h-3" />
-              <span className="font-semibold">{t('clients.since')} {client.since}</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <span
+        aria-hidden="true"
+        className="flex h-12 w-12 items-center justify-center border border-gold/40 text-lg font-medium text-gold-deep"
+      >
+        {client.name.charAt(0)}
+      </span>
 
-      <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
-        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-      </div>
-    </motion.div>
+      <span className="min-w-0 w-full">
+        <span className="block truncate text-base font-medium tracking-tight transition-colors group-hover:text-gold-deep">
+          {client.name}
+        </span>
+        <span className="mt-1 block truncate text-xs uppercase tracking-[0.12em] text-muted">
+          {client.industry}
+        </span>
+        <span className="mt-3 block text-[0.625rem] uppercase tracking-[0.14em] text-gold-deep">
+          {t('clients.since')} {client.since}
+        </span>
+      </span>
+    </button>
   )
 }

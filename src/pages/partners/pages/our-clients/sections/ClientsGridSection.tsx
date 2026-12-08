@@ -1,287 +1,208 @@
-import { useState, useMemo } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Filter, Search, X } from 'lucide-react'
 import {
-  Search,
-  Filter,
-  X,
-  Building2
-} from 'lucide-react'
-import {
-  getClientsData,
+  filterClientsByCategory,
   getClientCategories,
   getClientCategoryLabel,
-  filterClientsByCategory,
+  getClientsData,
   getUniqueClientCategories,
   sortClientsByYear,
   type Client,
-  type ClientCategory
+  type ClientCategory,
 } from '@/entities/clients'
-import { useTranslation } from 'react-i18next'
 import ClientCard from '@/pages/partners/pages/our-clients/components/ClientCard'
-import ClientDetailModal from '@/pages/partners/pages/our-clients/components/ClientDetailModal'
+import { ClientDialog } from '@/pages/partners/components/ClientDialog'
+import { Section } from '@/shared/ui/Section'
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-50px" },
-  transition: { duration: 0.5, ease: "easeOut" }
-}
-
-// ============================================================================
-// CLIENTS GRID SECTION - Main Focus (matching TeamGridSection)
-// ============================================================================
+/**
+ * Full client directory: search, sort and category filter over the entity list,
+ * one native dialog per record. All copy comes from `ourclients`.
+ */
 export default function ClientsGridSection() {
-  const { t } = useTranslation('ourclients')
+  const { t } = useTranslation(['ourclients', 'common'])
   const clients = useMemo(() => getClientsData(t), [t])
   const [activeFilter, setActiveFilter] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState<string>('')
   const [sortBy, setSortBy] = useState<'name' | 'year'>('year')
   const [selectedClient, setSelectedClient] = useState<Client | null>(null)
 
-  // Get unique categories for filter pills
   const categories = new Set(getUniqueClientCategories(clients))
   const categoryData = getClientCategories(t).filter(
-    v => v.id === 'all' || categories.has(v.id as ClientCategory)
+    (c) => c.id === 'all' || categories.has(c.id as ClientCategory),
   )
 
-  // Filter & Search clients
   const filteredClients = useMemo(() => {
     let result = filterClientsByCategory(clients, activeFilter as ClientCategory | 'all')
 
-    // Search filter
     if (searchQuery) {
       const query = searchQuery.toLowerCase()
-      result = result.filter(client =>
-        client.name.toLowerCase().includes(query) ||
-        client.industry.toLowerCase().includes(query) ||
-        client.description?.toLowerCase().includes(query)
+      result = result.filter(
+        (client) =>
+          client.name.toLowerCase().includes(query) ||
+          client.industry.toLowerCase().includes(query) ||
+          client.description?.toLowerCase().includes(query),
       )
     }
 
-    // Sort
-    if (sortBy === 'name') {
-      result = [...result].sort((a, b) => a.name.localeCompare(b.name))
-    } else {
-      result = sortClientsByYear(result, 'desc')
-    }
-
-    return result
+    return sortBy === 'name'
+      ? [...result].sort((a, b) => a.name.localeCompare(b.name))
+      : sortClientsByYear(result, 'desc')
   }, [clients, activeFilter, searchQuery, sortBy])
 
+  const isFiltering = activeFilter !== 'all' || Boolean(searchQuery)
+
+  const reset = () => {
+    setActiveFilter('all')
+    setSearchQuery('')
+  }
+
   return (
-    <>
-      <motion.section
-        className="py-16 md:py-24 bg-white relative"
-        variants={fadeInUp}
-        initial="initial"
-        whileInView="whileInView"
-        viewport={{ once: true }}
-      >
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-10"
-          >
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-              {/* Left: Title */}
-              <div>
-                <div className="inline-flex items-center gap-2 text-[#8C6F3D] mb-3">
-                  <Building2 className="w-4 h-4" />
-                  <span className="text-xs font-bold uppercase tracking-widest">
-                    {t('grid.eyebrow')}
-                  </span>
-                </div>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] tracking-tight mb-2">
-                  {t('grid.titlePre')}{' '}
-                  <span className="text-transparent bg-clip-text bg-linear-to-r from-[#8C6F3D] to-[#C5A059]">
-                    {t('grid.titleHighlight')}
-                  </span>
-                </h2>
-                <p className="text-gray-500 text-base leading-relaxed max-w-2xl">
-                  {t('grid.subtitle')}
-                </p>
-              </div>
-
-              {/* Right: Results Count */}
-              <div className="flex items-center gap-3 shrink-0">
-                <div className="h-8 w-px bg-gray-200" />
-                <div className="text-right">
-                  <div className="text-2xl font-extrabold text-[#8C6F3D]">
-                    {filteredClients.length}
-                  </div>
-                  <div className="text-xs text-gray-500">{t('grid.resultsLabel')}</div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Search & Filter Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-8 space-y-4"
-          >
-            {/* Search & Sort Row */}
-            <div className="flex flex-col md:flex-row gap-3">
-              {/* Search */}
-              <div className="flex-1 relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={t('grid.searchPlaceholder')}
-                  className="w-full pl-11 pr-10 py-2.5 rounded-full border border-gray-200 focus:border-[#8C6F3D] focus:ring-2 focus:ring-[#E8D09E]/50 outline-none transition-all bg-white text-sm"
-                />
-                {searchQuery && (
-                  <button
-                    onClick={() => setSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
-                  >
-                    <X className="w-3 h-3 text-gray-500" />
-                  </button>
-                )}
-              </div>
-
-              {/* Sort */}
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as 'name' | 'year')}
-                className="px-4 py-2.5 rounded-full border border-gray-200 focus:border-[#8C6F3D] focus:ring-2 focus:ring-[#E8D09E]/50 outline-none transition-all bg-white text-sm font-medium hover:border-[#E8D09E]/50"
-              >
-                <option value="year">{t('grid.sortNewest')}</option>
-                <option value="name">{t('grid.sortName')}</option>
-              </select>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-2 text-sm font-semibold text-gray-700 shrink-0 mr-1">
-                <Filter className="w-4 h-4 text-[#8C6F3D]" />
-                <span className="text-xs">{t('grid.filterLabel')}</span>
-              </div>
-              {categoryData.map((filter) => (
-                <button
-                  key={filter.id}
-                  onClick={() => setActiveFilter(filter.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 ${
-                    activeFilter === filter.id
-                      ? 'bg-[#1A1A1A] text-white shadow-md'
-                      : 'bg-[#FAF8F5] text-gray-600 hover:bg-[#E8D09E]/20 hover:text-[#8C6F3D]'
-                  }`}
-                >
-                  {filter.label}
-                </button>
-              ))}
-
-              {/* Reset Button */}
-              {(activeFilter !== 'all' || searchQuery) && (
-                <button
-                  onClick={() => {
-                    setActiveFilter('all')
-                    setSearchQuery('')
-                  }}
-                  className="px-3.5 py-1.5 rounded-full bg-[#E8D09E]/20 text-[#8C6F3D] text-xs font-bold hover:bg-[#E8D09E]/30 transition-colors ml-auto"
-                >
-                  {t('grid.reset')}
-                </button>
-              )}
-            </div>
-
-            {/* Active Filters Display */}
-            {(activeFilter !== 'all' || searchQuery) && (
-              <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-gray-100">
-                <span className="text-xs text-gray-500">{t('grid.activeLabel')}</span>
-                {activeFilter !== 'all' && (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#8C6F3D] bg-[#E8D09E]/20 px-2.5 py-1 rounded-full">
-                    {getClientCategoryLabel(activeFilter as ClientCategory, t)}
-                    <button
-                      onClick={() => setActiveFilter('all')}
-                      className="hover:text-[#6b5530] ml-0.5"
-                    >
-                      ×
-                    </button>
-                  </span>
-                )}
-                {searchQuery && (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#8C6F3D] bg-[#E8D09E]/20 px-2.5 py-1 rounded-full">
-                    "{searchQuery}"
-                    <button
-                      onClick={() => setSearchQuery('')}
-                      className="hover:text-[#6b5530] ml-0.5"
-                    >
-                      ×
-                    </button>
-                  </span>
-                )}
-              </div>
-            )}
-          </motion.div>
-
-          {/* Clients Grid */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${activeFilter}-${searchQuery}-${sortBy}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
+    <Section
+      id="clients-grid"
+      eyebrow={t('ourclients:grid.eyebrow')}
+      title={`${t('ourclients:grid.titlePre')} ${t('ourclients:grid.titleHighlight')}`}
+      lead={t('ourclients:grid.subtitle')}
+      tone="paper"
+    >
+      {/* Toolbar */}
+      <div className="flex flex-col gap-3 border-y border-line py-4 md:flex-row md:items-center">
+        <div className="relative flex-1">
+          <label htmlFor="client-search" className="sr-only">
+            {t('ourclients:grid.searchPlaceholder')}
+          </label>
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-deep"
+          />
+          <input
+            id="client-search"
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={t('ourclients:grid.searchPlaceholder')}
+            className="min-h-11 w-full rounded-[var(--radius-card)] border border-line bg-paper py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-muted focus:border-gold-deep"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label={t('ourclients:grid.reset')}
+              className="absolute right-1.5 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center text-muted hover:text-ink"
             >
-              {filteredClients.map((client, idx) => (
-                <ClientCard
-                  key={client.id}
-                  client={client}
-                  idx={idx}
-                  onClick={() => setSelectedClient(client)}
-                />
-              ))}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Empty State */}
-          {filteredClients.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-center py-16"
-            >
-              <div className="w-20 h-20 bg-[#FAF8F5] rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Search className="w-10 h-10 text-[#8C6F3D]" />
-              </div>
-              <h3 className="text-xl font-bold text-[#1A1A1A] mb-2">
-                {t('grid.emptyTitle')}
-              </h3>
-              <p className="text-sm text-gray-500 mb-6">
-                {t('grid.emptyDesc')}
-              </p>
-              <button
-                onClick={() => {
-                  setActiveFilter('all')
-                  setSearchQuery('')
-                }}
-                className="inline-flex items-center gap-2 bg-[#C5A059] text-[#1A1A1A] px-6 py-3 rounded-xl font-bold text-sm hover:bg-[#E8D09E] transition-all duration-300"
-              >
-                <span>{t('grid.reset')}</span>
-              </button>
-            </motion.div>
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
           )}
         </div>
-      </motion.section>
 
-      {/* Modal */}
-      <AnimatePresence>
-        {selectedClient && (
-          <ClientDetailModal
-            client={selectedClient}
-            onClose={() => setSelectedClient(null)}
-          />
+        <div className="flex items-center gap-2">
+          <label
+            htmlFor="client-sort"
+            className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted"
+          >
+            {t('ourclients:grid.filterLabel')}
+          </label>
+          <select
+            id="client-sort"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as 'name' | 'year')}
+            className="min-h-11 rounded-[var(--radius-card)] border border-line bg-paper px-3 text-sm hover:border-gold focus:border-gold-deep"
+          >
+            <option value="year">{t('ourclients:grid.sortNewest')}</option>
+            <option value="name">{t('ourclients:grid.sortName')}</option>
+          </select>
+        </div>
+      </div>
+
+      {/* Category filter */}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="mr-1 inline-flex items-center gap-2 text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">
+          <Filter aria-hidden="true" className="h-3.5 w-3.5 text-gold-deep" />
+          {t('ourclients:grid.filterLabel')}
+        </span>
+        {categoryData.map((filter) => {
+          const active = activeFilter === filter.id
+          return (
+            <button
+              key={filter.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setActiveFilter(filter.id)}
+              className={`inline-flex min-h-11 items-center rounded-[var(--radius-card)] border px-3.5 py-2 text-xs transition-colors duration-200 ${
+                active
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-line bg-paper text-muted hover:border-gold hover:text-ink'
+              }`}
+            >
+              {filter.label}
+            </button>
+          )
+        })}
+        {isFiltering && (
+          <button
+            type="button"
+            onClick={reset}
+            className="ml-auto inline-flex min-h-11 items-center px-3 text-xs font-medium text-gold-deep underline-offset-4 hover:underline"
+          >
+            {t('ourclients:grid.reset')}
+          </button>
         )}
-      </AnimatePresence>
-    </>
+      </div>
+
+      {/* Count */}
+      <div className="mt-8 flex items-baseline justify-between gap-4 border-b border-line pb-3">
+        <p className="text-[0.625rem] font-medium uppercase tracking-[0.16em] text-muted">
+          {t('ourclients:grid.eyebrow')}
+        </p>
+        <p className="text-sm tabular-nums text-gold-deep">
+          {filteredClients.length} {t('ourclients:grid.resultsLabel')}
+        </p>
+      </div>
+
+      {/* Grid */}
+      {filteredClients.length > 0 ? (
+        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+          {filteredClients.map((client) => (
+            <li key={client.id}>
+              <ClientCard client={client} onClick={() => setSelectedClient(client)} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-6 border border-line bg-cream px-6 py-16 text-center">
+          <Search aria-hidden="true" className="mx-auto h-8 w-8 text-gold-deep" />
+          <h3 className="mt-4 text-xl font-normal tracking-tight">{t('ourclients:grid.emptyTitle')}</h3>
+          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-relaxed text-muted">
+            {t('ourclients:grid.emptyDesc')}
+          </p>
+          <button
+            type="button"
+            onClick={reset}
+            className="u-step mt-6 inline-flex min-h-12 items-center justify-center rounded-[var(--radius-card)] bg-ink px-6 py-3 text-sm font-medium text-paper hover:bg-gold-deep"
+          >
+            {t('ourclients:grid.reset')}
+          </button>
+        </div>
+      )}
+
+      {selectedClient && (
+        <ClientDialog
+          client={selectedClient}
+          categoryLabel={getClientCategoryLabel(selectedClient.category, t)}
+          onClose={() => setSelectedClient(null)}
+          copy={{
+            verified: t('ourclients:modal.verified'),
+            category: t('ourclients:modal.category'),
+            industry: t('ourclients:modal.industry'),
+            since: t('ourclients:modal.since'),
+            location: t('ourclients:modal.location'),
+            locationFallback: t('ourclients:modal.locationFallback'),
+            about: t('ourclients:modal.about'),
+            website: t('ourclients:modal.website'),
+            close: t('common:dialog.close'),
+          }}
+        />
+      )}
+    </Section>
   )
 }

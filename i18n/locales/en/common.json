@@ -4,6 +4,9 @@
     "tagline": "Technology"
   },
   "language": "Language",
+  "dialog": {
+    "close": "Close"
+  },
   "backToTop": "Back to top",
   "loadingPage": "Loading page...",
   "nav": {

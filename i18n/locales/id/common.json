@@ -4,6 +4,9 @@
     "tagline": "Technology"
   },
   "language": "Bahasa",
+  "dialog": {
+    "close": "Tutup"
+  },
   "backToTop": "Kembali ke atas",
   "loadingPage": "Memuat halaman...",
   "nav": {

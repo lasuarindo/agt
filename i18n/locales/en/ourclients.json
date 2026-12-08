@@ -5,6 +5,7 @@
     "industry": "Industry",
     "since": "Joined Since",
     "location": "Location",
+    "locationFallback": "Indonesia",
     "about": "About Partner",
     "website": "Visit Website"
   },
