@@ -132,8 +132,9 @@ exception to "no new sections inserted"; `media-coverage` and `contact-cta` move
 | `media-coverage` | covered by media | two-column press index: year, outlet, title, outbound arrow | paper | `10` |
 | `contact-cta` | one action: consultation | one outlined button `/contact` | ink | `11` |
 
-`/about/our-team` and `/about/awards` remain standalone routes, not anchors. They use the same
-`Section` and `Button` grammar, are richer than the `/about` summaries, and have no filters. When
+`/about/our-team`, `/about/awards` and `/about/offices` remain standalone routes, not anchors. They use the same
+`Section` and `Button` grammar, are richer than the `/about` summaries, and have no filters.
+`/contact` keeps the form and the office picker; address, hours, holidays, maps and social for each office live on `/about/offices`. When
 client photography is unavailable, icons and type stand in; photo slots are reserved for real client
 assets and nothing is invented.
 
