@@ -5,7 +5,7 @@
     "featuresEyebrow": "Featured Capabilities",
     "featuresTitlePre": "Feature",
     "featuresTitleHighlight": "Details",
-    "featuresSubtitle": "Every feature is designed to provide maximum protection and an easy verification experience.",
+    "featuresSubtitle": "Every feature is designed to provide layered protection and an easy verification experience.",
     "detailTech": "Technical Details",
     "specsEyebrow": "Technical Specs",
     "implementationEyebrow": "Implementation",
@@ -52,7 +52,7 @@
     "hero": {
       "badge": "Flagship Product",
       "title": "Hologram with QR Code",
-      "subtitle": "Premium authentication solution with 2 layers of protection",
+      "subtitle": "Authentication solution with 2 layers of protection",
       "description": "A combination of multi-layer hologram with an integrated QR code to create a dual security layer that is almost impossible to counterfeit. Ideal solution for premium, high-value products, and industries requiring maximum protection.",
       "stats": [
         { "value": "99.9%", "label": "Counterfeit Difficulty" },

@@ -88,7 +88,7 @@
     "options": [
       {
         "title": "Hologram dengan QR",
-        "desc": "Kombinasi hologram premium dengan kode QR untuk lapisan keamanan ganda yang sulit dipalsukan."
+        "desc": "Kombinasi hologram dengan kode QR untuk lapisan keamanan ganda yang sulit dipalsukan."
       },
       {
         "title": "Label Tafeta dengan QR",
@@ -228,7 +228,7 @@
     "eyebrow": "Integration",
     "titlePre": "Integrasi",
     "titleHighlight": "End-to-End",
-    "desc": "Sistem kami dirancang untuk integrasi yang mulus dengan infrastruktur existing Anda, dari produksi kode hingga pencetakan label pada kemasan produk.",
+    "desc": "Sistem kami dirancang untuk terhubung dengan infrastruktur yang sudah Anda pakai, dari produksi kode hingga pencetakan label pada kemasan produk.",
     "flow": "AG System Flow",
     "integrations": [
       { "title": "Printer Driver Integration", "desc": "Platform komunikasi yang menghubungkan Authentic Guards dengan driver printer klien untuk pengiriman kode QR pencetakan label." },

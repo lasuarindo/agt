@@ -88,7 +88,7 @@
     "options": [
       {
         "title": "Hologram with QR",
-        "desc": "A combination of premium hologram with QR code for dual security layers that are hard to counterfeit."
+        "desc": "A combination of hologram with QR code for dual security layers that are hard to counterfeit."
       },
       {
         "title": "Tafeta Label with QR",
@@ -228,7 +228,7 @@
     "eyebrow": "Integration",
     "titlePre": "End-to-End",
     "titleHighlight": "Integration",
-    "desc": "Our system is designed for seamless integration with your existing infrastructure, from code production to label printing on product packaging.",
+    "desc": "Our system is designed to connect with the infrastructure you already use, from code production to label printing on product packaging.",
     "flow": "AG System Flow",
     "integrations": [
       { "title": "Printer Driver Integration", "desc": "A communication platform connecting Authentic Guards with the client's printer driver for delivering QR printing codes." },

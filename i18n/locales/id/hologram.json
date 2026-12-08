@@ -5,7 +5,7 @@
     "featuresEyebrow": "Fitur Unggulan",
     "featuresTitlePre": "Fitur",
     "featuresTitleHighlight": "Detail",
-    "featuresSubtitle": "Setiap fitur dirancang untuk memberikan proteksi maksimal dan pengalaman verifikasi yang mudah.",
+    "featuresSubtitle": "Setiap fitur dirancang untuk memberikan proteksi berlapis dan verifikasi yang mudah.",
     "detailTech": "Detail Teknis",
     "specsEyebrow": "Technical Specs",
     "implementationEyebrow": "Implementation",
@@ -52,7 +52,7 @@
     "hero": {
       "badge": "Flagship Product",
       "title": "Hologram dengan QR Code",
-      "subtitle": "Solusi autentikasi premium dengan 2 lapis proteksi",
+      "subtitle": "Solusi autentikasi dengan 2 lapis proteksi",
       "description": "Kombinasi hologram multi-layer dengan kode QR terintegrasi untuk menciptakan lapisan keamanan ganda yang hampir mustahil dipalsukan. Solusi ideal untuk produk premium, high-value, dan industri yang membutuhkan proteksi maksimal.",
       "stats": [
         { "value": "99.9%", "label": "Tingkat Kesulitan Palsu" },
