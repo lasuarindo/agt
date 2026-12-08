@@ -138,16 +138,52 @@ export default function ClientsGridSection() {
             </button>
           )
         })}
-        {isFiltering && (
+      </div>
+
+      {/* Active filters */}
+      {isFiltering && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
+          <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">
+            {t('ourclients:grid.activeLabel')}
+          </span>
+
+          {activeFilter !== 'all' && (
+            <span className="inline-flex h-8 items-center gap-1.5 border border-line bg-cream px-2.5 text-xs text-gold-deep">
+              {getClientCategoryLabel(activeFilter as ClientCategory, t)}
+              <button
+                type="button"
+                onClick={() => setActiveFilter('all')}
+                aria-label={t('ourclients:grid.reset')}
+                className="inline-flex h-6 w-6 items-center justify-center hover:text-ink"
+              >
+                <X aria-hidden="true" className="h-3 w-3" />
+              </button>
+            </span>
+          )}
+
+          {searchQuery && (
+            <span className="inline-flex h-8 items-center gap-1.5 border border-line bg-cream px-2.5 text-xs text-gold-deep">
+              "{searchQuery}"
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={t('ourclients:grid.reset')}
+                className="inline-flex h-6 w-6 items-center justify-center hover:text-ink"
+              >
+                <X aria-hidden="true" className="h-3 w-3" />
+              </button>
+            </span>
+          )}
+
           <button
             type="button"
             onClick={reset}
-            className="ml-auto inline-flex min-h-11 items-center px-3 text-xs font-medium text-gold-deep underline-offset-4 hover:underline"
+            className="ml-auto inline-flex min-h-11 items-center px-2 text-xs font-medium text-gold-deep underline-offset-4 hover:underline"
           >
             {t('ourclients:grid.reset')}
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Count */}
       <div className="mt-8 flex items-baseline justify-between gap-4 border-b border-line pb-3">

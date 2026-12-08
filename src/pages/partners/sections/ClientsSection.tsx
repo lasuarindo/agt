@@ -28,6 +28,8 @@ export default function ClientsSection() {
   const categories = new Set(getUniqueClientCategories(clients))
   const categoryData = getClientCategories(t).filter((c) => c.id === 'all' || categories.has(c.id))
   const filteredClients = filterClientsByCategory(clients, activeFilter as ClientCategory | 'all')
+  const countFor = (id: string) =>
+    id === 'all' ? clients.length : clients.filter((client) => client.category === id).length
 
   const stats = [
     { value: t('partners:clients.stat1Value'), label: t('partners:clients.stat1Label') },
@@ -60,6 +62,9 @@ export default function ClientsSection() {
               }`}
             >
               {filter.label}
+              <span className={`ml-2 text-xs tabular-nums ${active ? 'text-paper/60' : 'text-muted'}`}>
+                {countFor(filter.id)}
+              </span>
             </button>
           )
         })}
