@@ -84,7 +84,9 @@
     "charCountLimit": "{{n}} / {{max}} characters",
     "errors": {
       "required": "Required",
-      "email": "Enter a valid email address"
+      "email": "Enter a valid email address",
+      "min": "At least {{min}} characters",
+      "max": "At most {{max}} characters"
     },
     "errorSummary": "Check the {{n}} marked fields.",
     "errorTitle": "Message not sent",

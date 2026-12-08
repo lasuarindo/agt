@@ -10,6 +10,7 @@ import {
   TextField,
 } from './fields'
 import { useContactForm, type ContactFormData } from './use-contact-form'
+import { MESSAGE_MAX, MESSAGE_MIN, SUBJECT_MAX } from './limits'
 import {
   validateContactForm,
   type ContactFieldErrorCode,
@@ -39,9 +40,6 @@ const FIELD_LABEL_KEYS: Partial<Record<keyof ContactFormData, string>> = {
   message: 'form.messageLabel',
 }
 
-const MAX_SUBJECT = 120
-const MAX_MESSAGE = 2000
-
 /**
  * Variant E, the refactor. Fields come from a config list, validation is a pure
  * function with an inline error summary, the submit has explicit success and
@@ -60,7 +58,9 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
   const errorCount = Object.keys(errors).length
 
   const errorFor = (field: keyof ContactFormData) =>
-    errors[field] ? t(`form.errors.${errors[field]}`) : undefined
+    errors[field]
+      ? t(`form.errors.${errors[field]}`, { min: MESSAGE_MIN, max: MESSAGE_MAX })
+      : undefined
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -183,11 +183,10 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
               <TextField
                 id="subject"
                 label={t('form.subjectLabel')}
-                required
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder={t('form.subjectPlaceholder')}
-                maxLength={MAX_SUBJECT}
+                maxLength={SUBJECT_MAX}
                 error={errorFor('subject')}
               />
               <TextAreaField
@@ -197,8 +196,8 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder={t('form.messagePlaceholder')}
-                maxLength={MAX_MESSAGE}
-                hint={t('form.charCountLimit', { n: formData.message.length, max: MAX_MESSAGE })}
+                maxLength={MESSAGE_MAX}
+                hint={t('form.charCountLimit', { n: formData.message.length, max: MESSAGE_MAX })}
                 error={errorFor('message')}
               />
             </div>

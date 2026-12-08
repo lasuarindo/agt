@@ -9,6 +9,7 @@ import {
   TextField,
 } from './fields'
 import { useContactForm } from './use-contact-form'
+import { MESSAGE_MAX, SUBJECT_MAX } from './limits'
 
 /**
  * Variant F, wide. A three-column field grid keeps the form short, and the
@@ -82,10 +83,10 @@ export default function FormWide({ id = 'contact-form-f' }: { id?: string }) {
               <TextField
                 id="subject"
                 label={t('form.subjectLabel')}
-                required
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder={t('form.subjectPlaceholder')}
+                maxLength={SUBJECT_MAX}
               />
             </div>
           </div>
@@ -98,7 +99,8 @@ export default function FormWide({ id = 'contact-form-f' }: { id?: string }) {
               value={formData.message}
               onChange={handleChange}
               placeholder={t('form.messagePlaceholder')}
-              hint={t('form.charCount', { n: formData.message.length })}
+              maxLength={MESSAGE_MAX}
+              hint={t('form.charCountLimit', { n: formData.message.length, max: MESSAGE_MAX })}
             />
           </div>
         </div>

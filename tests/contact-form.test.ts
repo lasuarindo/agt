@@ -17,9 +17,9 @@ describe('validateContactForm', () => {
     expect(validateContactForm(valid)).toEqual([])
   })
 
-  it('flags every required field when empty', () => {
+  it('flags name, email and message when empty', () => {
     const errors = validateContactForm({ ...valid, name: '', email: '', subject: '', message: '' })
-    expect(errors.map((error) => error.field)).toEqual(['name', 'email', 'subject', 'message'])
+    expect(errors.map((error) => error.field)).toEqual(['name', 'email', 'message'])
     expect(errors.every((error) => error.code === 'required')).toBe(true)
   })
 
@@ -37,7 +37,23 @@ describe('validateContactForm', () => {
     ])
   })
 
-  it('does not require company or phone', () => {
-    expect(validateContactForm({ ...valid, company: '', phone: '' })).toEqual([])
+  it('flags a message shorter than the minimum', () => {
+    expect(validateContactForm({ ...valid, message: 'pendek' })).toEqual([
+      { field: 'message', code: 'min' },
+    ])
+  })
+
+  it('accepts a message at the minimum boundary', () => {
+    expect(validateContactForm({ ...valid, message: '0123456789' })).toEqual([])
+  })
+
+  it('flags a message over the maximum', () => {
+    expect(validateContactForm({ ...valid, message: 'a'.repeat(2001) })).toEqual([
+      { field: 'message', code: 'max' },
+    ])
+  })
+
+  it('does not require company, phone or subject', () => {
+    expect(validateContactForm({ ...valid, company: '', phone: '', subject: '' })).toEqual([])
   })
 })

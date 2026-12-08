@@ -8,6 +8,7 @@ import {
   Send,
 } from 'lucide-react'
 import { CONTACT_CATEGORIES } from './categories'
+import { MESSAGE_MAX, SUBJECT_MAX } from './limits'
 
 export type FieldLayout = 'stacked' | 'rows'
 
@@ -278,10 +279,10 @@ export function ContactFields({
       <TextField
         id="subject"
         label={t('form.subjectLabel')}
-        required
         value={formData.subject}
         onChange={handleChange}
         placeholder={t('form.subjectPlaceholder')}
+        maxLength={SUBJECT_MAX}
         layout={layout}
       />
 
@@ -292,7 +293,8 @@ export function ContactFields({
         value={formData.message}
         onChange={handleChange}
         placeholder={t('form.messagePlaceholder')}
-        hint={t('form.charCount', { n: formData.message.length })}
+        maxLength={MESSAGE_MAX}
+        hint={t('form.charCountLimit', { n: formData.message.length, max: MESSAGE_MAX })}
         layout={layout}
       />
     </>
@@ -301,6 +303,7 @@ export function ContactFields({
 
 export function PrivacyNote() {
   const { t } = useTranslation('contact')
+  const suffix = t('form.privacySuffix')
 
   return (
     <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
@@ -310,7 +313,8 @@ export function PrivacyNote() {
         <Link to="/privacy-policy" className="font-medium text-gold-deep underline underline-offset-2">
           {t('form.privacyLink')}
         </Link>
-        {t('form.privacySuffix')}
+        {suffix.startsWith('.') ? '' : ' '}
+        {suffix}
       </span>
     </p>
   )

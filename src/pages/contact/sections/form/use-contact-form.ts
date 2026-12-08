@@ -28,16 +28,27 @@ export interface ContactSubmitResult {
 const CONTACT_ENDPOINT = 'https://mail.authenticguards.com/contact'
 
 /**
- * Submit to the contact API. The endpoint accepts JSON over CORS. A non-2xx
+ * Submit to the contact API. The contract is `name`, `email`, `message`
+ * (10 to 2000 characters) plus optional `company`, `phone` and `subject`.
+ * `category` is not part of the contract yet, so it is not sent. A non-2xx
  * response or a network failure returns { ok: false }; the form keeps the input
  * and offers a retry.
  */
 async function sendContactMessage(data: ContactFormData): Promise<ContactSubmitResult> {
+  const payload = {
+    name: data.name.trim(),
+    email: data.email.trim(),
+    message: data.message.trim(),
+    ...(data.company.trim() ? { company: data.company.trim() } : {}),
+    ...(data.phone.trim() ? { phone: data.phone.trim() } : {}),
+    ...(data.subject.trim() ? { subject: data.subject.trim() } : {}),
+  }
+
   try {
     const response = await fetch(CONTACT_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data),
+      body: JSON.stringify(payload),
     })
     return { ok: response.ok }
   } catch {
