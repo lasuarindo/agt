@@ -81,6 +81,15 @@
     "messageLabel": "Message",
     "messagePlaceholder": "Describe your needs or questions in detail...",
     "charCount": "{{n}} characters",
+    "charCountLimit": "{{n}} / {{max}} characters",
+    "errors": {
+      "required": "Required",
+      "email": "Enter a valid email address"
+    },
+    "errorSummary": "Check the {{n}} marked fields.",
+    "errorTitle": "Message not sent",
+    "errorDesc": "Something went wrong while sending. Your input is kept, please try again.",
+    "retry": "Try Again",
     "privacyPrefix": "By submitting this form, you agree to our",
     "privacyLink": "Privacy Policy",
     "privacySuffix": ". Your data will be processed securely and used only to respond to your inquiry.",

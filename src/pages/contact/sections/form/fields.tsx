@@ -11,7 +11,6 @@ import {
   Loader2,
   Newspaper,
   Send,
-  type LucideIcon,
 } from 'lucide-react'
 
 export type FieldLayout = 'stacked' | 'rows'
@@ -41,6 +40,7 @@ interface TextFieldProps {
   autoComplete?: string
   layout?: FieldLayout
   error?: string
+  maxLength?: number
 }
 
 export function TextField({
@@ -54,6 +54,7 @@ export function TextField({
   autoComplete,
   layout = 'stacked',
   error,
+  maxLength,
 }: TextFieldProps) {
   const labelEl = (
     <label htmlFor={id} className={LABEL_CLASS}>
@@ -71,6 +72,7 @@ export function TextField({
         onChange={onChange}
         placeholder={placeholder}
         autoComplete={autoComplete}
+        maxLength={maxLength}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         className={layout === 'rows' ? ROW_INPUT_CLASS : FIELD_CLASS}
@@ -102,6 +104,7 @@ interface TextAreaFieldProps {
   hint?: string
   layout?: FieldLayout
   error?: string
+  maxLength?: number
 }
 
 export function TextAreaField({
@@ -115,6 +118,7 @@ export function TextAreaField({
   hint,
   layout = 'stacked',
   error,
+  maxLength,
 }: TextAreaFieldProps) {
   const labelEl = (
     <label htmlFor={id} className={LABEL_CLASS}>
@@ -131,6 +135,7 @@ export function TextAreaField({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
+        maxLength={maxLength}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         className={`${layout === 'rows' ? ROW_INPUT_CLASS : FIELD_CLASS} resize-y`}
@@ -152,7 +157,13 @@ export function TextAreaField({
   )
 }
 
-const CATEGORY_ICONS: LucideIcon[] = [HelpCircle, Handshake, HeadphonesIcon, Building2, Newspaper]
+const CATEGORIES = [
+  { value: 'general', Icon: HelpCircle },
+  { value: 'sales', Icon: Handshake },
+  { value: 'support', Icon: HeadphonesIcon },
+  { value: 'enterprise', Icon: Building2 },
+  { value: 'media', Icon: Newspaper },
+] as const
 
 export function CategoryPicker({
   value,
@@ -168,8 +179,7 @@ export function CategoryPicker({
 
   const buttons = (
     <div className="flex flex-wrap gap-2">
-      {CATEGORY_ICONS.map((Icon, index) => {
-        const categoryValue = ['general', 'sales', 'support', 'enterprise', 'media'][index]
+      {CATEGORIES.map(({ value: categoryValue, Icon }, index) => {
         const selected = value === categoryValue
         return (
           <button

@@ -10,6 +10,10 @@ import {
   TextField,
 } from './fields'
 import { useContactForm, type ContactFormData } from './use-contact-form'
+import {
+  validateContactForm,
+  type ContactFieldErrorCode,
+} from './validate-contact-form'
 
 interface FieldConfig {
   id: 'name' | 'email' | 'company' | 'phone'
@@ -28,40 +32,51 @@ const TEXT_FIELDS: FieldConfig[] = [
   { id: 'phone', labelKey: 'form.phoneLabel', placeholderKey: 'form.phonePlaceholder', type: 'tel', autoComplete: 'tel' },
 ]
 
+const FIELD_LABEL_KEYS: Partial<Record<keyof ContactFormData, string>> = {
+  name: 'form.nameLabel',
+  email: 'form.emailLabel',
+  subject: 'form.subjectLabel',
+  message: 'form.messageLabel',
+}
+
+const MAX_SUBJECT = 120
+const MAX_MESSAGE = 2000
+
 /**
- * Variant E, the refactor. Fields come from a config list, validation is local
- * and inline, and the whole form is one sheet with an identity strip instead of
- * a card beside a card. Error copy is inline for now; it moves to i18n when the
- * variant is implemented.
+ * Variant E, the refactor. Fields come from a config list, validation is a pure
+ * function with an inline error summary, the submit has explicit success and
+ * failure states with retry, and the draft survives a reload. The API endpoint
+ * is a single seam in `useContactForm`; error copy is in i18n.
  */
 export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
   const { t } = useTranslation('contact')
-  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit } = useContactForm()
-  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({})
+  const { formData, isSubmitting, submitStatus, handleChange, setField, handleSubmit, retry } =
+    useContactForm({ draftKey: 'contact-form-draft' })
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, ContactFieldErrorCode>>>({})
+  const [trap, setTrap] = useState('')
 
   const responseTimes = t('form.response', { returnObjects: true }) as { label: string; time: string }[]
   const guarantees = t('form.guarantee', { returnObjects: true }) as string[]
+  const errorCount = Object.keys(errors).length
 
-  const validate = (): boolean => {
-    const next: Partial<Record<keyof ContactFormData, string>> = {}
-    if (!formData.name.trim()) next.name = 'Wajib diisi'
-    if (!formData.email.trim()) next.email = 'Wajib diisi'
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) next.email = 'Format email tidak valid'
-    if (!formData.subject.trim()) next.subject = 'Wajib diisi'
-    if (!formData.message.trim()) next.message = 'Wajib diisi'
-
-    setErrors(next)
-    const first = Object.keys(next)[0]
-    if (first) document.getElementById(first)?.focus()
-    return Object.keys(next).length === 0
-  }
+  const errorFor = (field: keyof ContactFormData) =>
+    errors[field] ? t(`form.errors.${errors[field]}`) : undefined
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    if (!validate()) {
-      event.preventDefault()
+    event.preventDefault()
+    if (trap.trim()) return
+
+    const list = validateContactForm(formData)
+    const next: Partial<Record<keyof ContactFormData, ContactFieldErrorCode>> = {}
+    for (const item of list) next[item.field] = item.code
+    setErrors(next)
+
+    if (list.length > 0) {
+      document.getElementById(list[0].field)?.focus()
       return
     }
-    void handleSubmit(event)
+
+    handleSubmit(event)
   }
 
   return (
@@ -95,6 +110,55 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
           <form noValidate onSubmit={onSubmit} className="p-5 md:p-8">
             <FormStatus status={submitStatus} />
 
+            {submitStatus === 'error' && (
+              <div role="alert" className="mb-6 border border-line bg-cream p-4">
+                <p className="text-sm font-medium">{t('form.errorTitle')}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{t('form.errorDesc')}</p>
+                <button
+                  type="button"
+                  onClick={retry}
+                  className="u-step mt-3 inline-flex min-h-11 items-center gap-2 border border-line bg-paper px-4 text-sm font-medium hover:border-gold"
+                >
+                  {t('form.retry')}
+                </button>
+              </div>
+            )}
+
+            {errorCount > 0 && (
+              <div role="alert" className="mb-6 border border-line bg-cream p-4">
+                <p className="text-sm font-medium">{t('form.errorSummary', { n: errorCount })}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {Object.keys(errors).map((field) => (
+                    <li key={field}>
+                      <a
+                        href={`#${field}`}
+                        className="text-gold-deep underline underline-offset-4"
+                      >
+                        {t(FIELD_LABEL_KEYS[field as keyof ContactFormData] ?? 'form.subjectLabel')}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Honeypot: hidden from people, filled by bots. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+            >
+              <label htmlFor="company-website">Website</label>
+              <input
+                id="company-website"
+                name="company-website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={trap}
+                onChange={(event) => setTrap(event.target.value)}
+              />
+            </div>
+
             <CategoryPicker value={formData.category} onChange={(value) => setField('category', value)} />
 
             {/* Fields from config */}
@@ -110,7 +174,7 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
                   autoComplete={field.autoComplete}
                   value={formData[field.id]}
                   onChange={handleChange}
-                  error={errors[field.id]}
+                  error={errorFor(field.id)}
                 />
               ))}
             </div>
@@ -123,7 +187,8 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
                 value={formData.subject}
                 onChange={handleChange}
                 placeholder={t('form.subjectPlaceholder')}
-                error={errors.subject}
+                maxLength={MAX_SUBJECT}
+                error={errorFor('subject')}
               />
               <TextAreaField
                 id="message"
@@ -132,8 +197,9 @@ export default function FormSheet({ id = 'contact-form-e' }: { id?: string }) {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder={t('form.messagePlaceholder')}
-                hint={t('form.charCount', { n: formData.message.length })}
-                error={errors.message}
+                maxLength={MAX_MESSAGE}
+                hint={t('form.charCountLimit', { n: formData.message.length, max: MAX_MESSAGE })}
+                error={errorFor('message')}
               />
             </div>
 

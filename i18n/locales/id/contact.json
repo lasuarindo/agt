@@ -81,6 +81,15 @@
     "messageLabel": "Pesan",
     "messagePlaceholder": "Ceritakan kebutuhan atau pertanyaan Anda secara detail...",
     "charCount": "{{n}} karakter",
+    "charCountLimit": "{{n}} / {{max}} karakter",
+    "errors": {
+      "required": "Wajib diisi",
+      "email": "Format email tidak valid"
+    },
+    "errorSummary": "Periksa {{n}} field yang ditandai.",
+    "errorTitle": "Pesan gagal dikirim",
+    "errorDesc": "Terjadi kendala saat mengirim. Data Anda tetap tersimpan, silakan coba lagi.",
+    "retry": "Coba Lagi",
     "privacyPrefix": "Dengan mengirim formulir ini, Anda menyetujui",
     "privacyLink": "Kebijakan Privasi",
     "privacySuffix": "kami. Data Anda akan diproses dengan aman dan hanya digunakan untuk merespon pertanyaan Anda.",
