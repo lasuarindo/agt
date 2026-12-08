@@ -41,7 +41,7 @@
       "location": "Location",
       "locationFallback": "Indonesia",
       "aboutTitle": "ABOUT PARTNER",
-      "aboutDescription": "{{description}} {{name}} is committed to giving every consumer peace of mind through AG code verification connected to the AuthenticGuards cloud database on every product.",
+      "aboutDescription": "{{description}} {{name}} connects its products to AG code verification in the AuthenticGuards cloud database, so consumers can confirm authenticity.",
       "contact": "Contact Partner",
       "website": "Visit Website"
     }

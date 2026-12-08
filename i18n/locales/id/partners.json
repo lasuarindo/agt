@@ -41,7 +41,7 @@
       "location": "Lokasi",
       "locationFallback": "Indonesia",
       "aboutTitle": "TENTANG PARTNER",
-      "aboutDescription": "{{description}} {{name}} berkomitmen memberikan ketenangan pikiran bagi setiap konsumen melalui verifikasi kode AG yang terhubung ke database cloud AuthenticGuards pada setiap produknya.",
+      "aboutDescription": "{{description}} {{name}} menghubungkan produknya dengan verifikasi kode AG di database cloud AuthenticGuards, sehingga konsumen bisa memastikan keasliannya.",
       "contact": "Hubungi Partner",
       "website": "Kunjungi Website"
     }
