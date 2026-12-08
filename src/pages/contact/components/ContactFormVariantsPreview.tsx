@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react'
-import ContactFormSection from '@/pages/contact/sections/ContactFormSection'
 import FormDark from '@/pages/contact/sections/form/FormDark'
 import FormFocus from '@/pages/contact/sections/form/FormFocus'
 import FormRows from '@/pages/contact/sections/form/FormRows'
@@ -15,13 +14,6 @@ interface Variant {
 }
 
 const VARIANTS: Variant[] = [
-  {
-    code: 'A',
-    name: 'Split',
-    note: 'Versi sekarang: form di kiri, waktu respons dan jaminan di rail kanan.',
-    anchor: 'varian-a',
-    Component: ContactFormSection,
-  },
   {
     code: 'B',
     name: 'Focus',
@@ -72,10 +64,10 @@ export default function ContactFormVariantsPreview() {
             Dev preview
           </p>
           <h1 className="mt-6 max-w-[22ch] text-3xl font-normal leading-tight tracking-[-0.03em] md:text-5xl">
-            Form kontak: empat varian
+            Form kontak: lima varian
           </h1>
           <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-muted">
-            Field, validasi, dan perilaku kirim yang sama, ditata dengan empat komposisi berbeda.
+            Field, validasi, dan perilaku kirim yang sama, ditata dengan beberapa komposisi berbeda.
           </p>
 
           <ul className="mt-8 flex flex-wrap gap-2">

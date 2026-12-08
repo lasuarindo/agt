@@ -3,15 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import type { ContactFormData } from './use-contact-form'
 import {
-  Building2,
   CheckCircle2,
-  Handshake,
-  HeadphonesIcon,
-  HelpCircle,
   Loader2,
-  Newspaper,
   Send,
 } from 'lucide-react'
+import { CONTACT_CATEGORIES } from './categories'
 
 export type FieldLayout = 'stacked' | 'rows'
 
@@ -157,13 +153,7 @@ export function TextAreaField({
   )
 }
 
-const CATEGORIES = [
-  { value: 'general', Icon: HelpCircle },
-  { value: 'sales', Icon: Handshake },
-  { value: 'support', Icon: HeadphonesIcon },
-  { value: 'enterprise', Icon: Building2 },
-  { value: 'media', Icon: Newspaper },
-] as const
+const CATEGORIES = CONTACT_CATEGORIES
 
 export function CategoryPicker({
   value,

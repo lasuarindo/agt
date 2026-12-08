@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { DEFAULT_CONTACT_CATEGORY } from './categories'
 
 export interface ContactFormData {
   name: string
@@ -15,7 +16,7 @@ const EMPTY: ContactFormData = {
   email: '',
   company: '',
   phone: '',
-  category: 'general',
+  category: DEFAULT_CONTACT_CATEGORY,
   subject: '',
   message: '',
 }
