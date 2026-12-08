@@ -4,6 +4,7 @@ import FormDark from '@/pages/contact/sections/form/FormDark'
 import FormFocus from '@/pages/contact/sections/form/FormFocus'
 import FormRows from '@/pages/contact/sections/form/FormRows'
 import FormSheet from '@/pages/contact/sections/form/FormSheet'
+import FormWide from '@/pages/contact/sections/form/FormWide'
 
 interface Variant {
   code: string
@@ -48,6 +49,13 @@ const VARIANTS: Variant[] = [
     note: 'Field dari konfigurasi, validasi inline lokal, satu lembar dengan strip identitas.',
     anchor: 'varian-e',
     Component: FormSheet,
+  },
+  {
+    code: 'F',
+    name: 'Wide',
+    note: 'Grid field tiga kolom, aksi di band cream bawah, paling padat.',
+    anchor: 'varian-f',
+    Component: FormWide,
   },
 ]
 

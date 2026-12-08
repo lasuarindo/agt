@@ -24,15 +24,24 @@ export interface ContactSubmitResult {
   ok: boolean
 }
 
+const CONTACT_ENDPOINT = 'https://mail.authenticguards.com/contact'
+
 /**
- * Submit seam. The API endpoint is still being built, so this resolves after a
- * short delay. When it exists, replace the body with the real request and map a
- * non-2xx response to { ok: false }. Nothing else in the form needs to change.
+ * Submit to the contact API. The endpoint accepts JSON over CORS. A non-2xx
+ * response or a network failure returns { ok: false }; the form keeps the input
+ * and offers a retry.
  */
 async function sendContactMessage(data: ContactFormData): Promise<ContactSubmitResult> {
-  void data
-  await new Promise((resolve) => setTimeout(resolve, 1500))
-  return { ok: true }
+  try {
+    const response = await fetch(CONTACT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data),
+    })
+    return { ok: response.ok }
+  } catch {
+    return { ok: false }
+  }
 }
 
 function readDraft(key: string): ContactFormData {
