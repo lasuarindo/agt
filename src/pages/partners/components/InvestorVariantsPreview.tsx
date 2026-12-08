@@ -3,6 +3,7 @@ import InvestorsSection from '@/pages/partners/sections/InvestorsSection'
 import InvestorFeature from '@/pages/partners/sections/investors/InvestorFeature'
 import InvestorGrid from '@/pages/partners/sections/investors/InvestorGrid'
 import InvestorIndex from '@/pages/partners/sections/investors/InvestorIndex'
+import InvestorCompactGrid from '@/pages/partners/sections/investors/InvestorCompactGrid'
 import InvestorRail from '@/pages/partners/sections/investors/InvestorRail'
 import InvestorRegister from '@/pages/partners/sections/investors/InvestorRegister'
 import InvestorSplitIndex from '@/pages/partners/sections/investors/InvestorSplitIndex'
@@ -64,6 +65,13 @@ const VARIANTS: Variant[] = [
     note: 'Kolom baca tunggal dengan indeks lengket dan satu aksi di samping.',
     anchor: 'varian-g',
     Component: InvestorSplitIndex,
+  },
+  {
+    code: 'H',
+    name: 'Grid rapat',
+    note: 'Tiga kolom kecil, tanpa panel CTA besar; paling ringan untuk dibaca.',
+    anchor: 'varian-h',
+    Component: InvestorCompactGrid,
   },
 ]
 
