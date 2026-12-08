@@ -1,65 +1,53 @@
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { Globe } from 'lucide-react'
-import { getSocialIcon, getSocialColor, type OfficeProps, type SocialMedia } from '@/entities/offices'
+import { ArrowUpRight } from 'lucide-react'
+import { getSocialIcon, type OfficeProps, type SocialMedia } from '@/entities/offices'
+import { Section } from '@/shared/ui/Section'
 
-// ============================================================================
-// SOCIAL MEDIA SECTION - Dinamis per offices
-// ============================================================================
+/**
+ * Social channels of the selected office. One idea per section: follow this
+ * office. Platform icons come from the shared entity helper; no brand colours.
+ */
 export default function OfficeSelectedSocialSection({ activeOffice }: { activeOffice: OfficeProps }) {
   const { t } = useTranslation('contact')
+
   if (!activeOffice.socialMedia || activeOffice.socialMedia.length === 0) {
     return null
   }
 
   return (
-    <section className="py-16 md:py-24 bg-[#FAF8F5] relative">
-      <div className="max-w-5xl mx-auto px-4 md:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-white rounded-3xl p-6 md:p-10 border border-[#E8D09E]/30 shadow-sm"
-        >
-          <div className="flex items-start gap-3 mb-6">
-            <div className="p-2.5 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-xl">
-              <Globe className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
-                {t('social.title', { city: activeOffice.city })}
-              </h3>
-              <p className="text-sm text-gray-500">
-                {t('social.subtitle', { city: activeOffice.city })}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            {activeOffice.socialMedia.map((social: SocialMedia, idx: number) => {
-              const Icon = getSocialIcon(social.platform)
-              const colorClass = getSocialColor(social.platform)
-              return (
-                <a
-                  key={idx}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group flex items-center gap-2.5 px-4 py-3 rounded-xl border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${colorClass}`}
-                  title={social.label || social.username}
-                >
-                  <div className="p-1.5 bg-white rounded-lg shadow-sm">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <span className="text-sm font-semibold truncate max-w-[140px]">
-                    {social.username}
+    <Section
+      id="office-social"
+      title={t('social.title', { city: activeOffice.city })}
+      lead={t('social.subtitle', { city: activeOffice.city })}
+      tone="paper"
+    >
+      <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {activeOffice.socialMedia.map((social: SocialMedia, index: number) => {
+          const Icon = getSocialIcon(social.platform)
+          return (
+            <li key={`${activeOffice.id}-social-${index}`} className="bg-paper">
+              <a
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-h-14 items-center gap-3 px-4 py-3 transition-colors duration-200 hover:bg-cream"
+              >
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-gold-deep" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[0.625rem] font-medium uppercase tracking-[0.16em] text-muted">
+                    {social.platform}
                   </span>
-                </a>
-              )
-            })}
-          </div>
-        </motion.div>
-      </div>
-    </section>
+                  <span className="block truncate text-sm text-ink">{social.label || social.username}</span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 text-muted transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </Section>
   )
 }

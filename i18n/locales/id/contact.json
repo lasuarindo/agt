@@ -12,17 +12,17 @@
     "eyebrow": "Hubungi Kami",
     "titleLine1": "Mari Berdiskusi Tentang",
     "titleHighlight": "Solusi Anda",
-    "desc": "Tim kami siap membantu Anda menemukan solusi autentikasi yang tepat. Pilih offices terdekat atau cara komunikasi yang paling nyaman untuk Anda.",
+    "desc": "Tim kami siap membantu Anda menemukan solusi autentikasi yang tepat. Pilih kantor terdekat atau cara komunikasi yang paling nyaman untuk Anda.",
     "stat1": "Response < 24 Jam",
-    "statOffices": "{{n}} offices di Indonesia",
+    "statOffices": "{{n}} kantor di Indonesia",
     "stat3": "Konsultasi Gratis"
   },
   "officeSelect": {
-    "eyebrow": "Lokasi offices",
-    "titlePre": "Pilih offices",
+    "eyebrow": "Lokasi kantor",
+    "titlePre": "Pilih kantor",
     "titleHighlight": "Terdekat",
-    "subtitle": "AuthenticGuards hadir di berbagai kota besar Indonesia. Pilih offices untuk melihat detail lengkap dan cara menghubungi kami.",
-    "pickerTitle": "Pilih offices ({{n}} Lokasi)",
+    "subtitle": "AuthenticGuards hadir di berbagai kota besar Indonesia. Pilih kantor untuk melihat detail lengkap dan cara menghubungi kami.",
+    "pickerTitle": "Pilih kantor ({{n}} Lokasi)",
     "type": {
       "hq": "HQ",
       "regional": "Regional",
@@ -33,7 +33,7 @@
     "phoneTitle": "Telepon",
     "phoneDesc": "Respon cepat untuk pertanyaan umum dan bantuan teknis.",
     "phoneCta": "Hubungi Sekarang",
-    "emailTitle": "Email offices",
+    "emailTitle": "Email kantor",
     "emailDesc": "Untuk pertanyaan formal, kemitraan, dan laporan hukum.",
     "emailCta": "Kirim Email"
   },
@@ -41,7 +41,7 @@
     "eyebrow": "Kirim Pesan",
     "titleTop": "Ceritakan",
     "titleHighlight": "Kebutuhan Anda",
-    "desc": "Isi formulir di samping dan pesan Anda akan diteruskan ke offices {{city}} dalam 1x24 jam kerja.",
+    "desc": "Isi formulir di samping dan pesan Anda akan diteruskan ke kantor {{city}} dalam 1x24 jam kerja.",
     "activeTeam": "Tim Aktif",
     "responseTitle": "Waktu Respons",
     "response": [
@@ -88,21 +88,21 @@
     "submit": "Kirim Pesan ke {{city}}"
   },
   "detail": {
-    "eyebrow": "Detail offices",
+    "eyebrow": "Detail kantor",
     "titlePre": "Kunjungi",
-    "titleHighlight": "offices {{city}}",
-    "subtitle": "Informasi lengkap alamat, jam operasional, dan cara menghubungi offices {{city}}.",
+    "titleHighlight": "kantor {{city}}",
+    "subtitle": "Informasi lengkap alamat, jam operasional, dan cara menghubungi kantor {{city}}.",
     "mapCta": "Buka di Google Maps",
     "hoursTitle": "Jam Operasional",
     "today": "Hari Ini",
     "holidaysTitle": "Hari Libur",
     "visitTitle": "Kunjungan Bisnis",
-    "visitDesc": "Untuk kunjungan bisnis atau meeting di offices {{city}}, harap buat janji terlebih dahulu melalui email atau telepon.",
+    "visitDesc": "Untuk kunjungan bisnis atau meeting di kantor {{city}}, harap buat janji terlebih dahulu melalui email atau telepon.",
     "visitCta": "Buat Janji"
   },
   "social": {
     "title": "Media Sosial - {{city}}",
-    "subtitle": "Ikuti kami untuk update terbaru dari offices {{city}}"
+    "subtitle": "Ikuti kami untuk update terbaru dari kantor {{city}}"
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -110,9 +110,9 @@
     "titleHighlight": "Umum",
     "subtitle": "Jawaban untuk pertanyaan yang sering diajukan sebelum menghubungi kami.",
     "items": [
-      { "q": "Berapa lama waktu respons untuk pertanyaan saya?", "a": "Kami berkomitmen untuk merespon semua pertanyaan dalam waktu 1x24 jam kerja. Untuk pertanyaan mendesak, Anda dapat menghubungi kami langsung melalui telepon di offices terdekat pada jam operasional." },
+      { "q": "Berapa lama waktu respons untuk pertanyaan saya?", "a": "Kami berkomitmen untuk merespon semua pertanyaan dalam waktu 1x24 jam kerja. Untuk pertanyaan mendesak, Anda dapat menghubungi kami langsung melalui telepon di kantor terdekat pada jam operasional." },
       { "q": "Apakah konsultasi awal berbayar?", "a": "Tidak, konsultasi awal sepenuhnya gratis tanpa komitmen. Tim kami akan membantu memahami kebutuhan Anda dan merekomendasikan solusi yang paling sesuai sebelum Anda membuat keputusan." },
-      { "q": "Apakah saya harus datang ke offices untuk konsultasi?", "a": "Tidak perlu. Kami menyediakan konsultasi online melalui video call untuk kenyamanan Anda. Namun, jika Anda ingin mengunjungi offices kami di kota manapun, silakan buat janji terlebih dahulu." },
+      { "q": "Apakah saya harus datang ke kantor untuk konsultasi?", "a": "Tidak perlu. Kami menyediakan konsultasi online melalui video call untuk kenyamanan Anda. Namun, jika Anda ingin mengunjungi kantor kami di kota manapun, silakan buat janji terlebih dahulu." },
       { "q": "Apakah AuthenticGuards melayani klien di luar Indonesia?", "a": "Ya, kami melayani klien di seluruh Asia Pasifik termasuk Malaysia, Singapura, Thailand, dan Vietnam. Tim kami dapat berkomunikasi dalam Bahasa Indonesia dan English." }
     ]
   }

@@ -26,13 +26,12 @@ export default function ContactPage() {
         activeOffice={activeOffice}
         setActiveOffice={setActiveOffice}
         offices={offices}
-      />
-      <OfficeSelectedContactSection activeOffice={activeOffice} />
+      >
+        <OfficeSelectedContactSection activeOffice={activeOffice} />
+      </OfficeSelectSection>
       <OfficeSelectedDetailSection activeOffice={activeOffice} />
       <OfficeSelectedSocialSection activeOffice={activeOffice} />
-      <div id="contact-form">
-        <ContactFormSection activeOffice={activeOffice} />
-      </div>
+      <ContactFormSection activeOffice={activeOffice} />
       <FAQSection />
     </>
   )
