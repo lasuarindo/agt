@@ -3,6 +3,9 @@ import InvestorsSection from '@/pages/partners/sections/InvestorsSection'
 import InvestorFeature from '@/pages/partners/sections/investors/InvestorFeature'
 import InvestorGrid from '@/pages/partners/sections/investors/InvestorGrid'
 import InvestorIndex from '@/pages/partners/sections/investors/InvestorIndex'
+import InvestorRail from '@/pages/partners/sections/investors/InvestorRail'
+import InvestorRegister from '@/pages/partners/sections/investors/InvestorRegister'
+import InvestorSplitIndex from '@/pages/partners/sections/investors/InvestorSplitIndex'
 
 interface Variant {
   code: string
@@ -40,6 +43,27 @@ const VARIANTS: Variant[] = [
     note: 'Ledger di atas bidang ink, penutup halaman terasa lebih tegas.',
     anchor: 'varian-d',
     Component: InvestorIndex,
+  },
+  {
+    code: 'E',
+    name: 'Rail',
+    note: 'Garis waktu vertikal dengan node berlian, tahun memimpin tiap baris.',
+    anchor: 'varian-e',
+    Component: InvestorRail,
+  },
+  {
+    code: 'F',
+    name: 'Register',
+    note: 'Satu baris padat per mitra dengan kolom sejajar, tanpa kartu.',
+    anchor: 'varian-f',
+    Component: InvestorRegister,
+  },
+  {
+    code: 'G',
+    name: 'Split index',
+    note: 'Kolom baca tunggal dengan indeks lengket dan satu aksi di samping.',
+    anchor: 'varian-g',
+    Component: InvestorSplitIndex,
   },
 ]
 
