@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
-import NotFound from '@/view/NotFound'
+import NotFound from '@/pages/not-found/NotFound'
 
 describe('NotFound page', () => {
   it('renders the 404 heading, message, and a link back home', () => {

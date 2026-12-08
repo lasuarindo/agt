@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": "AuthenticGuards",
+    "tagline": "Technology"
+  },
+  "language": "Bahasa",
+  "dialog": {
+    "close": "Tutup"
+  },
+  "backToTop": "Kembali ke atas",
+  "loadingPage": "Memuat halaman...",
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "services": "Layanan",
+    "technology": "Teknologi",
+    "partners": "Mitra",
+    "contact": "Kontak"
+  },
+  "menu": {
+    "open": "Open Menu",
+    "close": "Close Menu",
+    "rightsReserved": "All Rights Reserved",
+    "copyright": "© {{year}} PT. Autentikasi Garda Teknologi"
+  },
+  "footer": {
+    "description": "Sistem anti-counterfeit pertama di Asia Pasifik. Melindungi produk dan membangun kepercayaan konsumen sejak 2017.",
+    "since2017": "Since 2017",
+    "madeInIndonesia": "Made in Indonesia",
+    "contact": {
+      "address": "Alamat",
+      "phone": "Telepon",
+      "email": "Email"
+    },
+    "sections": {
+      "services": "Layanan",
+      "company": "Perusahaan",
+      "resources": "Sumber Daya",
+      "help": "Bantuan"
+    },
+    "links": {
+      "hologramSticker": "Sticker Hologram",
+      "tafetaLabel": "Tafeta Label",
+      "aboutUs": "Tentang Kami",
+      "technology": "Teknologi",
+      "ourPartners": "Mitra Kami",
+      "iso27000": "ISO/IEC 27000",
+      "iso18004": "ISO/IEC 18004",
+      "gs1": "GS1 Standards",
+      "nib": "NIB 9120107221893",
+      "hki": "HKI IDM000836339",
+      "contactUs": "Hubungi Kami",
+      "privacyPolicy": "Kebijakan Privasi",
+      "terms": "Syarat & Ketentuan",
+      "faq": "Pusat FAQ"
+    },
+    "bottom": {
+      "copyright": "© {{year}} PT. Autentikasi Garda Teknologi. Hak cipta dilindungi.",
+      "pioneer": "Pionir Anti-Counterfeit Asia Pasifik",
+      "privacy": "Privasi",
+      "terms": "Ketentuan",
+      "faq": "FAQ"
+    }
+  },
+  "aboutJoinUs": {
+    "default": {
+      "badgeText": "Bergabung Bersama Kami",
+      "titleLine1": "Siap Menjadi Bagian dari",
+      "titleLine2": "Ekosistem Kami?",
+      "description": "Baik sebagai mitra strategis, brand partner, atau investor, kami selalu terbuka untuk kolaborasi yang saling menguntungkan.",
+      "primaryCtaText": "Hubungi Tim Kami",
+      "secondaryCtaText": "Lihat Layanan",
+      "benefits": ["Konsultasi Gratis", "Custom Solution", "Dukungan 24/7"]
+    },
+    "home": {
+      "badgeText": "Mulai Kolaborasi",
+      "titleLine1": "Siap Berkolaborasi",
+      "titleLine2": "Membangun Masa Depan?",
+      "description": "Bergabunglah dengan ekosistem brand terpercaya yang telah mempercayakan perlindungan produk mereka kepada kami.",
+      "primaryCtaText": "Hubungi Tim Kami",
+      "secondaryCtaText": "Lihat Layanan",
+      "benefits": ["Konsultasi Gratis", "Response < 24 Jam", "Tanpa Komitmen"]
+    },
+    "about": {
+      "badgeText": "Bergabung Bersama Kami",
+      "titleLine1": "Menjadi Bagian dari",
+      "titleLine2": "Perjalanan Kami",
+      "description": "Kami selalu terbuka untuk kolaborasi dengan mitra strategis, brand, dan investor yang sejalan dengan visi kami.",
+      "primaryCtaText": "Hubungi Tim Kami",
+      "secondaryCtaText": "Tentang Kami",
+      "benefits": ["Visi Jangka Panjang", "Kemitraan Strategis", "Pertumbuhan Bersama"]
+    },
+    "partner": {
+      "badgeText": "Ekosistem Mitra",
+      "titleLine1": "Bergabung dengan",
+      "titleLine2": "Ekosistem Mitra Kami",
+      "description": "Dapatkan akses ke teknologi autentikasi AG, dukungan marketing, dan jaringan bisnis global.",
+      "primaryCtaText": "Jadi Mitra",
+      "secondaryCtaText": "Pelajari Program",
+      "benefits": ["Akses Teknologi", "Dukungan Marketing", "Jaringan Global"]
+    }
+  }
+}

@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* One system: brand tokens shared by every new component. */
+@theme {
+  --color-ink: #1a1a1a;
+  --color-ink-soft: #2a2a2a;
+  --color-gold: #c5a059;
+  --color-gold-deep: #8c6f3d;
+  --color-cream: #faf8f5;
+  --color-sand: #e8d09e;
+  --color-paper: #ffffff;
+  --color-muted: #6b6b6b;
+  --color-line: #e8d09e;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(26 26 26 / 0.05), 0 12px 30px rgb(26 26 26 / 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* First tab stop: visible at once, never hidden under the sticky header. */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 100;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Equal left and right content edges on every section. */
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Global hero entrance hook; no fade-ins tied to scroll. */
+  .m-enter { animation: u-enter 700ms ease-out both; }
+
+  /* The hero enters once on load; no fade-ins tied to scroll. */
+  .u-enter {
+    animation: u-enter 700ms ease-out both;
+  }
+
+  @keyframes u-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* One hover layer: linked cards lift, photos zoom, buttons step and press. */
+  .u-lift {
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  }
+
+  .u-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .u-step {
+    transition: transform 150ms ease, background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .u-step:hover {
+    transform: translateY(-2px);
+  }
+
+  .u-step:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .u-zoom {
+    overflow: hidden;
+  }
+
+  .u-zoom img {
+    transition: transform 350ms ease;
+  }
+
+  .u-zoom:hover img {
+    transform: scale(1.03);
+  }
+
+  .u-underline {
+    position: relative;
+  }
+
+  .u-underline::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 150ms ease;
+  }
+
+  .u-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Home motion details: hidden scrollbar, loading sweep, seal and thread. */
+  .ag-no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .ag-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ag-load {
+    animation: ag-load 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  @keyframes ag-load {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(400%);
+    }
+  }
+
+  .ag-seal-ring {
+    transform-origin: 60px 60px;
+    animation: ag-seal 70s linear infinite;
+  }
+
+  @keyframes ag-seal {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .ag-thread[data-inview='false'] {
+    transform: scaleY(0);
+  }
+
+  .ag-thread[data-inview='true'] {
+    animation: ag-thread 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes ag-thread {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ag-seal-ring,
+    .ag-thread[data-inview='true'] {
+      animation: none;
+    }
+
+    .ag-load {
+      animation: none;
+      width: 100%;
+    }
+  }
+}

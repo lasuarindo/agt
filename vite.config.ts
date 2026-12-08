@@ -11,6 +11,7 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
+      "@i18n": path.resolve(import.meta.dirname, 'i18n'),
       "@": path.resolve(import.meta.dirname, './src'),
     }
   },
@@ -20,9 +21,9 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // Code splitting via Rolldown `advancedChunks` (menggantikan `manualChunks` yang deprecated).
-        // Setiap grup menangkap modul berdasarkan pola path; `priority` menentukan grup yang menang lebih dulu.
-        advancedChunks: {
+        // Code splitting via Rolldown `codeSplitting` (replaces deprecated `advancedChunks`).
+        // Each group matches modules by path pattern; `priority` decides which group wins first.
+        codeSplitting: {
           groups: [
             {
               name: 'vendor/@react',
@@ -48,11 +49,6 @@ export default defineConfig({
               name: 'vendor/@axios',
               test: /node_modules[\\/](axios|zod)[\\/]/,
               priority: 20
-            },
-            {
-              name: 'vendor/@html5-qrcode',
-              test: /node_modules[\\/]html5-qrcode[\\/]/,
-              priority: 15
             }
           ]
         }

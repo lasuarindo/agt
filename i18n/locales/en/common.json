@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": "AuthenticGuards",
+    "tagline": "Technology"
+  },
+  "language": "Language",
+  "dialog": {
+    "close": "Close"
+  },
+  "backToTop": "Back to top",
+  "loadingPage": "Loading page...",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "technology": "Technology",
+    "partners": "Partners",
+    "contact": "Contact"
+  },
+  "menu": {
+    "open": "Open Menu",
+    "close": "Close Menu",
+    "rightsReserved": "All Rights Reserved",
+    "copyright": "© {{year}} PT. Autentikasi Garda Teknologi"
+  },
+  "footer": {
+    "description": "The first anti-counterfeit system in Asia Pacific. Protecting products and building consumer trust since 2017.",
+    "since2017": "Since 2017",
+    "madeInIndonesia": "Made in Indonesia",
+    "contact": {
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email"
+    },
+    "sections": {
+      "services": "Services",
+      "company": "Company",
+      "resources": "Resources",
+      "help": "Help"
+    },
+    "links": {
+      "hologramSticker": "Hologram Sticker",
+      "tafetaLabel": "Tafeta Label",
+      "aboutUs": "About Us",
+      "technology": "Technology",
+      "ourPartners": "Our Partners",
+      "iso27000": "ISO/IEC 27000",
+      "iso18004": "ISO/IEC 18004",
+      "gs1": "GS1 Standards",
+      "nib": "NIB 9120107221893",
+      "hki": "HKI IDM000836339",
+      "contactUs": "Contact Us",
+      "privacyPolicy": "Privacy Policy",
+      "terms": "Terms & Conditions",
+      "faq": "FAQ Center"
+    },
+    "bottom": {
+      "copyright": "© {{year}} PT. Autentikasi Garda Teknologi. All rights reserved.",
+      "pioneer": "Asia Pacific Anti-Counterfeit Pioneer",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "faq": "FAQ"
+    }
+  },
+  "aboutJoinUs": {
+    "default": {
+      "badgeText": "Join Us",
+      "titleLine1": "Ready to Be Part of",
+      "titleLine2": "Our Ecosystem?",
+      "description": "As a strategic partner, brand partner, or investor, we are always open to mutually beneficial collaboration.",
+      "primaryCtaText": "Contact Our Team",
+      "secondaryCtaText": "See Services",
+      "benefits": ["Free Consultation", "Custom Solution", "24/7 Support"]
+    },
+    "home": {
+      "badgeText": "Start Collaboration",
+      "titleLine1": "Ready to Collaborate",
+      "titleLine2": "Building the Future?",
+      "description": "Join an ecosystem of trusted brands that have entrusted their product protection to us.",
+      "primaryCtaText": "Contact Our Team",
+      "secondaryCtaText": "See Services",
+      "benefits": ["Free Consultation", "Response < 24 Hours", "No Commitment"]
+    },
+    "about": {
+      "badgeText": "Join Us",
+      "titleLine1": "Be Part of",
+      "titleLine2": "Our Journey",
+      "description": "We are always open to collaboration with strategic partners, brands, and investors aligned with our vision.",
+      "primaryCtaText": "Contact Our Team",
+      "secondaryCtaText": "About Us",
+      "benefits": ["Long-Term Vision", "Strategic Partnership", "Shared Growth"]
+    },
+    "partner": {
+      "badgeText": "Partner Ecosystem",
+      "titleLine1": "Join",
+      "titleLine2": "Our Partner Ecosystem",
+      "description": "Get access to AG authentication technology, marketing support, and a global business network.",
+      "primaryCtaText": "Become a Partner",
+      "secondaryCtaText": "Learn About the Program",
+      "benefits": ["Technology Access", "Marketing Support", "Global Network"]
+    }
+  }
+}
