@@ -1,7 +1,5 @@
-import { Link } from 'react-router'
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Clock } from 'lucide-react'
+import { Clock } from 'lucide-react'
 import { getPrivacyData } from '@/pages/legal/pages/privacy-policy/data'
 import IntroductionRenderer from '@/pages/legal/pages/privacy-policy/sections/IntroductionRenderer'
 import InformationCollectedRenderer from '@/pages/legal/pages/privacy-policy/sections/InformationCollectedRenderer'
@@ -14,22 +12,16 @@ import CookiesRenderer from '@/pages/legal/pages/privacy-policy/sections/Cookies
 import MinorsRenderer from '@/pages/legal/pages/privacy-policy/sections/MinorsRenderer'
 import PolicyChangesRenderer from '@/pages/legal/pages/privacy-policy/sections/PolicyChangesRenderer'
 import ContactUsRenderer from '@/pages/legal/pages/privacy-policy/sections/ContactUsRenderer'
+import { Button } from '@/shared/ui/Button'
 
-// ============================================================================
-// MAIN CONTENT
-// ============================================================================
+/** The policy body: eleven sections, the document stamp, then one action. */
 export default function PrivacyPolicyContent() {
   const { t } = useTranslation('privacy')
   const { meta } = getPrivacyData(t)
   const ui = t('ui', { returnObjects: true }) as Record<string, string>
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: 0.1 }}
-      className="lg:col-span-9 space-y-16"
-    >
+    <div className="order-1 space-y-14 lg:order-2 lg:col-span-9">
       <IntroductionRenderer />
       <InformationCollectedRenderer />
       <InformationUsageRenderer />
@@ -42,37 +34,21 @@ export default function PrivacyPolicyContent() {
       <PolicyChangesRenderer />
       <ContactUsRenderer />
 
-      {/* LAST UPDATED */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="bg-[#FAF8F5] border border-[#E8D09E]/30 rounded-2xl p-6 text-center"
-      >
-        <div className="flex items-center justify-center gap-2 mb-3">
-          <Clock className="w-5 h-5 text-[#8C6F3D]" />
-          <p className="text-sm font-bold text-[#1A1A1A]">{ui.lastDocTitle}</p>
+      <div className="border border-line bg-cream p-6 text-center">
+        <div className="flex items-center justify-center gap-2 text-gold-deep">
+          <Clock aria-hidden="true" className="h-4 w-4" />
+          <p className="text-xs font-medium uppercase tracking-[0.14em]">{ui.lastDocTitle}</p>
         </div>
-        <p className="text-lg font-extrabold text-[#1A1A1A] mb-1">{meta.lastUpdated}</p>
-        <p className="text-xs text-gray-500">{t('ui.versionSuffix', { version: meta.version, company: meta.company })}</p>
-      </motion.div>
+        <p className="mt-3 text-2xl font-normal tabular-nums tracking-tight">{meta.lastUpdated}</p>
+        <p className="mt-1 text-xs text-muted">
+          {t('ui.versionSuffix', { version: meta.version, company: meta.company })}
+        </p>
+      </div>
 
-      {/* CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center"
-      >
-        <p className="text-gray-500 mb-4">{ui.ctaText}</p>
-        <Link
-          to="/contact"
-          className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#8C6F3D] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
-        >
-          <span>{ui.ctaButton}</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </motion.div>
-    </motion.div>
+      <div className="flex flex-col items-start gap-4 border-t border-line pt-6">
+        <p className="text-sm text-muted">{ui.ctaText}</p>
+        <Button to="/contact">{ui.ctaButton}</Button>
+      </div>
+    </div>
   )
 }

@@ -9,13 +9,13 @@ export default function MinorsRenderer() {
   const data = getPrivacyData(t).anakDiBawahUmur
   return (
     <PolicySection id="anak-di-bawah-umur" title={data.title} icon={data.icon}>
-      <div className="text-gray-600 leading-relaxed space-y-4">
-        {data.paragraphs.map((para: any, idx: number) => (
+      <div className="text-muted leading-relaxed space-y-4">
+        {data.paragraphs.map((para: { content: string }, idx: number) => (
           <p key={idx}><RichText content={para.content} /></p>
         ))}
       </div>
       {data.callout && (
-        <CalloutBox type={data.callout.type as any} title={data.callout.title}>
+        <CalloutBox type={data.callout.type} title={data.callout.title}>
           <RichText content={data.callout.content} />
         </CalloutBox>
       )}

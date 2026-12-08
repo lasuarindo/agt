@@ -13,31 +13,31 @@ export default function PaymentPricingRenderer() {
   const th = data.tableHeaders
   return (
     <TermsSection id="paymentPricing" title={data.title} icon={data.icon}>
-      <div className="text-gray-600 leading-relaxed space-y-4">
+      <div className="text-muted leading-relaxed space-y-4">
         <p>{data.intro}</p>
       </div>
       <div className="overflow-x-auto my-6">
-        <table className="w-full border border-gray-200 rounded-xl overflow-hidden">
-          <thead className="bg-[#FAF8F5]">
+        <table className="w-full border border-line overflow-hidden">
+          <thead className="bg-cream">
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">{th.aspect}</th>
-              <th className="px-4 py-3 text-left text-xs font-bold text-gray-700 uppercase tracking-wider">{th.terms}</th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-ink uppercase tracking-wider">{th.aspect}</th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-ink uppercase tracking-wider">{th.terms}</th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
-            {data.table.map((row: any, idx: number) => (
-              <tr key={idx} className="hover:bg-[#FAF8F5] transition-colors">
-                <td className="px-4 py-3 text-sm font-semibold text-[#1A1A1A]">{row.aspect}</td>
-                <td className="px-4 py-3 text-sm text-gray-600">{row.terms}</td>
+          <tbody className="bg-paper divide-y divide-line">
+            {data.table.map((row: { aspect: string; terms: string }, idx: number) => (
+              <tr key={idx} className="hover:bg-cream transition-colors">
+                <td className="px-4 py-3 text-sm font-semibold text-ink">{row.aspect}</td>
+                <td className="px-4 py-3 text-sm text-muted">{row.terms}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <CalloutBox type={data.callout.type as any} title={data.callout.title}>
+      <CalloutBox type={data.callout.type} title={data.callout.title}>
         <RichText content={data.callout.content} />
       </CalloutBox>
-      <div className="text-gray-600 leading-relaxed space-y-4">
+      <div className="text-muted leading-relaxed space-y-4">
         <p>{data.priceChange}</p>
       </div>
     </TermsSection>

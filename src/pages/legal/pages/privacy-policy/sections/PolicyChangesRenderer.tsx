@@ -8,8 +8,8 @@ export default function PolicyChangesRenderer() {
   const data = getPrivacyData(t).perubahanKebijakan
   return (
     <PolicySection id="perubahan-kebijakan" title={data.title} icon={data.icon}>
-      <div className="text-gray-600 leading-relaxed space-y-4">
-        {data.paragraphs.map((para: any, idx: number) => {
+      <div className="text-muted leading-relaxed space-y-4">
+        {data.paragraphs.map((para: { type?: string; items?: string[]; content?: string }, idx: number) => {
           if (para.type === 'list' && para.items) {
             return (
               <ul key={idx} className="list-disc list-inside space-y-2 ml-4">

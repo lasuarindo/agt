@@ -6,6 +6,7 @@ import { getHQOffice } from '@/entities/offices'
 // ============================================================================
 export const getTermsData = (t: TFunction) => {
   const office = getHQOffice()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- locale JSON is a dynamic tree
   const data = t('data', { returnObjects: true }) as any
   const labels = data.contactUs.contactLabels as string[]
   data.contactUs.contacts = [

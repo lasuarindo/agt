@@ -12,8 +12,8 @@ export default function IntroductionRenderer() {
   const data = getPrivacyData(t).pendahuluan
   return (
     <PolicySection id="pendahuluan" title={data.title} icon={data.icon}>
-      <div className="text-gray-600 leading-relaxed space-y-4">
-        {data.paragraphs.map((para: any, idx: number) => {
+      <div className="text-muted leading-relaxed space-y-4">
+        {data.paragraphs.map((para: { type?: string; items?: string[]; content?: string }, idx: number) => {
           if (para.type === 'list' && para.items) {
             return (
               <ul key={idx} className="list-disc list-inside space-y-2 ml-4">
@@ -27,7 +27,7 @@ export default function IntroductionRenderer() {
         })}
       </div>
       {data.callout && (
-        <CalloutBox type={data.callout.type as any} title={data.callout.title}>
+        <CalloutBox type={data.callout.type} title={data.callout.title}>
           <RichText content={data.callout.content} />
         </CalloutBox>
       )}

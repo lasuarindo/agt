@@ -12,14 +12,14 @@ export default function ChangesToTermsRenderer() {
   const data = getTermsData(t).changesToTerms
   return (
     <TermsSection id="changesToTerms" title={data.title} icon={data.icon}>
-      <div className="text-gray-600 leading-relaxed space-y-4">
+      <div className="text-muted leading-relaxed space-y-4">
         <p>{data.intro}</p>
       </div>
       <NumberedList items={data.procedures} />
-      <CalloutBox type={data.callout.type as any} title={data.callout.title}>
+      <CalloutBox type={data.callout.type} title={data.callout.title}>
         <p>{data.callout.content}</p>
       </CalloutBox>
-      <div className="text-gray-600 leading-relaxed space-y-4">
+      <div className="text-muted leading-relaxed space-y-4">
         <p>{data.closing}</p>
       </div>
     </TermsSection>

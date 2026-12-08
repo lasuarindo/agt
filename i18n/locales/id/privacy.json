@@ -64,7 +64,7 @@
           "icon": "Users",
           "items": [
             { "icon": "Users", "title": "Data Identitas", "desc": "Nama lengkap, username, alamat email, nomor telepon, tanggal lahir" },
-            { "icon": "MapPin", "title": "Data Alamat", "desc": "Alamat rumah/offices untuk pengiriman dan verifikasi" },
+            { "icon": "MapPin", "title": "Data Alamat", "desc": "Alamat rumah/kantor untuk pengiriman dan verifikasi" },
             { "icon": "FileText", "title": "Data Perusahaan", "desc": "Nama perusahaan, jabatan, dan informasi bisnis untuk klien B2B" },
             { "icon": "Lock", "title": "Data Autentikasi", "desc": "Password (terenkripsi), PIN verifikasi, dan data keamanan akun" }
           ]
@@ -137,7 +137,7 @@
       "standards": [
         { "label": "Enkripsi Data", "value": "AES-256 bit" },
         { "label": "Protokol Transfer", "value": "TLS 1.3" },
-        { "label": "certifications", "value": "ISO 27001:2022" },
+        { "label": "Sertifikasi", "value": "ISO 27001:2022" },
         { "label": "Uptime SLA", "value": "99.99%" },
         { "label": "Backup", "value": "Multi-region" },
         { "label": "Audit", "value": "Independen berkala" }
@@ -238,7 +238,7 @@
       "title": "Hubungi Kami",
       "icon": "MessageCircle",
       "intro": "Jika Anda memiliki pertanyaan, kekhawatiran, atau permintaan terkait Kebijakan Privasi ini atau praktik privasi kami, jangan ragu untuk menghubungi kami melalui:",
-      "contactLabels": ["Email (Respon < 24 jam)", "Telepon", "Alamat offices"],
+      "contactLabels": ["Email (Respon < 24 jam)", "Telepon", "Alamat kantor"],
       "closing": "Untuk permintaan terkait hak privasi (akses, koreksi, penghapusan data), silakan gunakan subjek email <strong>\"Permintaan Hak Privasi\"</strong> agar dapat diproses dengan cepat oleh tim kami."
     }
   }

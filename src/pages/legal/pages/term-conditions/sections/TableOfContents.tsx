@@ -1,45 +1,36 @@
-import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { ChevronRight, FileText } from 'lucide-react'
 import iconMap from '@/pages/legal/pages/term-conditions/components/IconMap'
 import { getTermsData } from '@/pages/legal/pages/term-conditions/data'
 
-// ============================================================================
-// TABLE OF CONTENTS
-// ============================================================================
+/**
+ * Sticky in-page contents on the left rail. Plain anchors, 44px rows, no active
+ * tracking script: the browser's own fragment navigation is enough.
+ */
 export default function TableOfContents() {
   const { t } = useTranslation('terms')
   const { tableOfContents } = getTermsData(t)
   const ui = t('ui', { returnObjects: true }) as Record<string, string>
 
   return (
-    <motion.aside
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5 }}
-      className="lg:col-span-3"
-    >
-      <div className="sticky top-28 bg-white border border-[#E8D09E]/30 rounded-2xl p-6 shadow-sm">
-        <div className="flex items-center gap-2 mb-4">
-          <FileText className="w-5 h-5 text-[#8C6F3D]" />
-          <h3 className="font-bold text-[#1A1A1A]">{ui.tocTitle}</h3>
-        </div>
-        <nav className="space-y-1">
-          {tableOfContents.map((section: any) => (
-            <a
-              key={section.id}
-              href={`#${section.id}`}
-              className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-[#8C6F3D] hover:bg-[#FAF8F5] rounded-lg transition-all group"
-            >
-              <span className="text-[#8C6F3D]/60 group-hover:text-[#8C6F3D] transition-colors">
-                {iconMap[section.icon]}
-              </span>
-              <span className="flex-1">{section.label}</span>
-              <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </a>
+    <aside className="order-2 lg:order-1 lg:col-span-3">
+      <nav aria-label={ui.tocTitle} className="lg:sticky lg:top-20">
+        <h2 className="border-b border-line pb-3 text-xs font-medium uppercase tracking-[0.16em] text-gold-deep">
+          {ui.tocTitle}
+        </h2>
+        <ul className="mt-1">
+          {tableOfContents.map((section: { id: string; label: string; icon: string }) => (
+            <li key={section.id}>
+              <a
+                href={`#${section.id}`}
+                className="flex min-h-11 items-center gap-2.5 border-b border-line/60 py-2 text-sm text-muted transition-colors duration-200 hover:text-gold-deep"
+              >
+                <span className="shrink-0 text-gold-deep/70">{iconMap[section.icon]}</span>
+                <span className="flex-1">{section.label}</span>
+              </a>
+            </li>
           ))}
-        </nav>
-      </div>
-    </motion.aside>
+        </ul>
+      </nav>
+    </aside>
   )
 }

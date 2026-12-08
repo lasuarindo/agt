@@ -283,7 +283,7 @@
       "icon": "Scale",
       "paragraphs": [
         "Syarat dan Ketentuan ini diatur oleh dan ditafsirkan sesuai dengan hukum Republik Indonesia, tanpa memperhatikan prinsip konflik hukum.",
-        "Para pihak sepakat untuk memilih domisili hukum yang tetap di offices Kepaniteraan Pengadilan Negeri Bandung, untuk setiap sengketa yang tidak dapat diselesaikan melalui arbitrase."
+        "Para pihak sepakat untuk memilih domisili hukum yang tetap di kantor Kepaniteraan Pengadilan Negeri Bandung, untuk setiap sengketa yang tidak dapat diselesaikan melalui arbitrase."
       ],
       "regulations": [
         "UU No. 27/2022 - Pelindungan Data Pribadi",
@@ -318,7 +318,7 @@
       "icon": "MessageCircle",
       "intro": "Jika Anda memiliki pertanyaan, kekhawatiran, atau memerlukan klarifikasi terkait Syarat dan Ketentuan ini, silakan hubungi kami melalui:",
       "teamTitle": "Tim Legal & Compliance",
-      "contactLabels": ["Email (Respon < 2x24 jam)", "Telepon", "Alamat offices"],
+      "contactLabels": ["Email (Respon < 2x24 jam)", "Telepon", "Alamat kantor"],
       "contactTypes": ["email", "phone", "address"],
       "subjectLine": "Permintaan Legal"
     },

@@ -1,52 +1,34 @@
-import { AlertCircle, CheckCircle2 } from 'lucide-react'
+import { AlertCircle, AlertTriangle, CheckCircle2 } from 'lucide-react'
 
-// ============================================================================
-// CALLOUT BOX
-// ============================================================================
+const STYLES = {
+  info: { icon: AlertCircle, border: 'border-line' },
+  warning: { icon: AlertTriangle, border: 'border-gold' },
+  success: { icon: CheckCircle2, border: 'border-ink/30' },
+} as const
+
+/**
+ * Inline note inside a policy. Type is carried by the icon and the border, never
+ * by colour alone; the ground stays cream.
+ */
 export default function CalloutBox({ type = 'info', title, children }: {
   type?: 'info' | 'warning' | 'success'
   title?: string
   children: React.ReactNode
 }) {
-  const styles = {
-    info: {
-      bg: 'bg-blue-50',
-      border: 'border-blue-200',
-      icon: <AlertCircle className="w-5 h-5 text-blue-600" />,
-      titleColor: 'text-blue-900',
-      textColor: 'text-blue-800'
-    },
-    warning: {
-      bg: 'bg-amber-50',
-      border: 'border-amber-200',
-      icon: <AlertCircle className="w-5 h-5 text-amber-600" />,
-      titleColor: 'text-amber-900',
-      textColor: 'text-amber-800'
-    },
-    success: {
-      bg: 'bg-emerald-50',
-      border: 'border-emerald-200',
-      icon: <CheckCircle2 className="w-5 h-5 text-emerald-600" />,
-      titleColor: 'text-emerald-900',
-      textColor: 'text-emerald-800'
-    }
-  }
-
-  const style = styles[type]
+  const style = STYLES[type] ?? STYLES.info
+  const Icon = style.icon
 
   return (
-    <div className={`${style.bg} ${style.border} border rounded-2xl p-5 my-6`}>
+    <aside className={`my-6 border ${style.border} bg-cream p-5`}>
       <div className="flex items-start gap-3">
-        <div className="shrink-0 mt-0.5">{style.icon}</div>
-        <div className="flex-1">
+        <Icon aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-deep" />
+        <div className="min-w-0 flex-1">
           {title && (
-            <h4 className={`font-bold ${style.titleColor} mb-2`}>{title}</h4>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-gold-deep">{title}</p>
           )}
-          <div className={`text-sm ${style.textColor} leading-relaxed`}>
-            {children}
-          </div>
+          <div className={`text-sm leading-relaxed text-muted ${title ? 'mt-2' : ''}`}>{children}</div>
         </div>
       </div>
-    </div>
+    </aside>
   )
 }

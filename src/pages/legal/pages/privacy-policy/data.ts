@@ -6,6 +6,7 @@ import { getHQOffice } from '@/entities/offices'
 // ============================================================================
 export const getPrivacyData = (t: TFunction) => {
   const office = getHQOffice()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- locale JSON is a dynamic tree
   const data = t('data', { returnObjects: true }) as any
 
   data.hakAnda.callout.contacts = [

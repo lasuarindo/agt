@@ -1,9 +1,9 @@
-import { motion } from 'motion/react'
 import iconMap from '@/pages/legal/pages/privacy-policy/components/IconMap'
 
-// ============================================================================
-// POLICY SECTION WRAPPER
-// ============================================================================
+/**
+ * One policy section: h2 first, icon in a square, body at reading measure.
+ * Square editorial surface; no card, shadow or entrance animation.
+ */
 export default function PolicySection({ id, title, icon, children }: {
   id: string
   title: string
@@ -11,25 +11,14 @@ export default function PolicySection({ id, title, icon, children }: {
   children: React.ReactNode
 }) {
   return (
-    <motion.section
-      id={id}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.5 }}
-      className="scroll-mt-28"
-    >
-      <div className="flex items-center gap-3 mb-5">
-        <div className="w-10 h-10 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-xl flex items-center justify-center shrink-0">
+    <section id={id} className="scroll-mt-24 border-t border-line pt-6">
+      <div className="flex items-center gap-3">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-line bg-cream text-gold-deep">
           {iconMap[icon]}
-        </div>
-        <h2 className="text-2xl md:text-3xl font-bold text-[#1A1A1A] tracking-tight">
-          {title}
-        </h2>
+        </span>
+        <h2 className="text-2xl font-normal tracking-tight md:text-3xl">{title}</h2>
       </div>
-      <div className="prose prose-gray max-w-none">
-        {children}
-      </div>
-    </motion.section>
+      <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted md:text-base">{children}</div>
+    </section>
   )
 }

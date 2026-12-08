@@ -1,7 +1,5 @@
-import { motion } from 'motion/react'
-import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { ArrowRight, Clock } from 'lucide-react'
+import { Clock } from 'lucide-react'
 import { getTermsData } from '@/pages/legal/pages/term-conditions/data'
 import IntroductionRenderer from '@/pages/legal/pages/term-conditions/sections/IntroductionRenderer'
 import DefinitionsRenderer from '@/pages/legal/pages/term-conditions/sections/DefinitionsRenderer'
@@ -17,21 +15,15 @@ import DisputeResolutionRenderer from '@/pages/legal/pages/term-conditions/secti
 import GoverningLawRenderer from '@/pages/legal/pages/term-conditions/sections/GoverningLawRenderer'
 import ChangesToTermsRenderer from '@/pages/legal/pages/term-conditions/sections/ChangesToTermsRenderer'
 import ContactUsRenderer from '@/pages/legal/pages/term-conditions/sections/ContactUsRenderer'
+import { Button } from '@/shared/ui/Button'
 
-// ============================================================================
-// MAIN CONTENT
-// ============================================================================
+/** The terms body: fourteen sections, the document stamp, then one action. */
 export default function TermsContent() {
   const { t } = useTranslation('terms')
   const { lastUpdated, cta } = getTermsData(t)
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5, delay: 0.1 }}
-      className="lg:col-span-9 space-y-16"
-    >
+    <div className="order-1 space-y-14 lg:order-2 lg:col-span-9">
       <IntroductionRenderer />
       <DefinitionsRenderer />
       <ServicesRenderer />
@@ -47,37 +39,21 @@ export default function TermsContent() {
       <ChangesToTermsRenderer />
       <ContactUsRenderer />
 
-      {/* LAST UPDATED */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="bg-[#FAF8F5] border border-[#E8D09E]/30 rounded-2xl p-6 text-center"
-      >
-        <div className="flex items-center justify-center gap-2 mb-3">
-          <Clock className="w-5 h-5 text-[#8C6F3D]" />
-          <p className="text-sm font-bold text-[#1A1A1A]">{lastUpdated.label}</p>
+      <div className="border border-line bg-cream p-6 text-center">
+        <div className="flex items-center justify-center gap-2 text-gold-deep">
+          <Clock aria-hidden="true" className="h-4 w-4" />
+          <p className="text-xs font-medium uppercase tracking-[0.14em]">{lastUpdated.label}</p>
         </div>
-        <p className="text-lg font-extrabold text-[#1A1A1A] mb-1">{lastUpdated.date}</p>
-        <p className="text-xs text-gray-500">{lastUpdated.version} • {lastUpdated.company}</p>
-      </motion.div>
+        <p className="mt-3 text-2xl font-normal tabular-nums tracking-tight">{lastUpdated.date}</p>
+        <p className="mt-1 text-xs text-muted">
+          {lastUpdated.version} • {lastUpdated.company}
+        </p>
+      </div>
 
-      {/* CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center"
-      >
-        <p className="text-gray-500 mb-4">{cta.question}</p>
-        <Link
-          to={cta.link}
-          className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#8C6F3D] transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
-        >
-          <span>{cta.buttonText}</span>
-          <ArrowRight className="w-4 h-4" />
-        </Link>
-      </motion.div>
-    </motion.div>
+      <div className="flex flex-col items-start gap-4 border-t border-line pt-6">
+        <p className="text-sm text-muted">{cta.question}</p>
+        <Button to={cta.link}>{cta.buttonText}</Button>
+      </div>
+    </div>
   )
 }

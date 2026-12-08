@@ -1,22 +1,20 @@
 import iconMap from '@/pages/legal/pages/privacy-policy/components/IconMap'
 
-// ============================================================================
-// DATA LIST
-// ============================================================================
+/** Flat hairline list of labelled records; icon box, title, description. */
 export default function DataList({ items }: { items: { icon: string; title: string; desc: string }[] }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 my-4">
-      {items.map((item, idx) => (
-        <div key={idx} className="flex items-start gap-3 p-4 bg-[#FAF8F5] rounded-xl border border-gray-100">
-          <div className="w-8 h-8 bg-[#E8D09E]/20 text-[#8C6F3D] rounded-lg flex items-center justify-center shrink-0">
+    <ul className="my-4 grid gap-px border border-line bg-line md:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.title} className="flex items-start gap-3 bg-paper p-4">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-line bg-cream text-gold-deep">
             {iconMap[item.icon]}
+          </span>
+          <div className="min-w-0">
+            <h4 className="text-sm font-medium">{item.title}</h4>
+            <p className="mt-1 text-xs leading-relaxed text-muted">{item.desc}</p>
           </div>
-          <div className="flex-1 min-w-0">
-            <h4 className="font-bold text-[#1A1A1A] text-sm mb-1">{item.title}</h4>
-            <p className="text-xs text-gray-600 leading-relaxed">{item.desc}</p>
-          </div>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
