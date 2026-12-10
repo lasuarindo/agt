@@ -1,23 +1,20 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare Workers
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-# Required for the official Pages deployment flow.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Avoid overlapping deployments; let an in-progress deploy finish.
 concurrency:
-  group: pages
+  group: cloudflare
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     # `logodev` environment holds VITE_API_LOGO_DEV (Environment variable).
     environment: logodev
@@ -40,21 +37,8 @@ jobs:
           # Vite inlines VITE_* at build time, so it must be present here.
           VITE_API_LOGO_DEV: ${{ vars.VITE_API_LOGO_DEV }}
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Deploy to Cloudflare Workers
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
