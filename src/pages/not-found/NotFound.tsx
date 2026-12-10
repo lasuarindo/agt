@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui/Button'
+import { useNoindex } from '@/shared/seo/use-noindex'
 
 /**
  * 404 page. One idea: the page is not here. Editorial type on a cream ground,
@@ -8,6 +9,7 @@ import { Button } from '@/shared/ui/Button'
  */
 export default function NotFound() {
   const { t } = useTranslation('notfound')
+  useNoindex()
 
   return (
     <section id="not-found" aria-labelledby="not-found-h" className="m-enter bg-cream text-ink">

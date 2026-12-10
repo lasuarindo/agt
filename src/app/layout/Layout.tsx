@@ -4,6 +4,7 @@ import HeaderMain from '@/app/layout/Header';
 import FooterMain from '@/app/layout/Footer';
 import RouteLoading from '@/app/layout/RouteLoading';
 import { ScrollToTop } from '@/shared/ui/ScrollToTop';
+import { Seo } from '@/shared/seo/Seo';
 
 
 
@@ -12,6 +13,7 @@ export default function LayoutMain() {
 
   return (
     <>
+      <Seo />
       <HeaderMain />
       
       <main id="main" className="flex-1" key={location.pathname}>
