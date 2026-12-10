@@ -181,11 +181,11 @@ export function CategoryPicker({
             onClick={() => onChange(categoryValue)}
             className={`inline-flex min-h-11 items-center gap-2 rounded-[var(--radius-card)] border px-3 py-2 text-xs transition-colors duration-200 ${
               selected
-                ? 'border-gold-deep bg-paper text-ink'
-                : 'border-line bg-paper/60 text-muted hover:border-gold hover:text-ink'
+                ? 'border-ink bg-ink font-medium text-paper'
+                : 'border-line bg-paper text-muted hover:border-gold hover:text-ink'
             }`}
           >
-            <Icon aria-hidden="true" className={`h-3.5 w-3.5 ${selected ? 'text-gold-deep' : ''}`} />
+            <Icon aria-hidden="true" className={`h-3.5 w-3.5 ${selected ? 'text-gold' : ''}`} />
             {t(`form.categories.${index}.label`)}
           </button>
         )
