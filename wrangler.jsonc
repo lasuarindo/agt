@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "authenticguards",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    // Serves dist/index.html with HTTP 200 for deep links such as /about,
+    // so React Router handles the route instead of returning a 404.
+    "not_found_handling": "single-page-application"
+  }
+  // Custom domain (uncomment once authenticguards.com is managed in this Cloudflare account):
+  // "routes": [{ "pattern": "authenticguards.com", "custom_domain": true }]
+}
