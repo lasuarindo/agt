@@ -1,8 +1,8 @@
-name: Deploy to Cloudflare Workers
+name: Deploy to Cloudflare Workers (manual)
 
 on:
-  push:
-    branches: [main]
+  # Workers Builds on Cloudflare is the primary deploy path. This workflow is
+  # kept as a manual fallback and never runs on push.
   workflow_dispatch:
 
 permissions:
